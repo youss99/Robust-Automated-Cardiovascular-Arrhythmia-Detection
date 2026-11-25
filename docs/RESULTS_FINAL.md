@@ -85,6 +85,33 @@ From the T5 rows above (mean ± SD over S1–S3). Temporal metrics: IoU, duratio
   95 % CI of the difference includes 0, T7).
 <!-- /t5_temporal -->
 
+<!-- t5c -->
+### T5c. Alarms per lead (lead II and lead V2 separately)
+
+Generated 2026-11-25 10:55:39 by `src/scripts/final/fin_step7_t5c.py` (VM) from tier 1's stored alarm files (no reruns). Each lead's alarms scored against that lead's ischemic episodes (own-lead scope): lead II 69 episodes in 14 record–lead pairs, lead V2 32 episodes in 12 pairs (excluded pairs left out). Same scorer and metrics as T5; noise seed 42; gate as T5. Learned rows: mean ± SD (ddof 1) over S1–S3; per-seed values in `Tasks/final/runs/step7_t5c/`. Monitor: not available per lead. Check: II + V2 = the T5 union TP, FP, FN and redundant in every seed row (`Tasks/final/runs/step7_t5c/CHECKS.txt`, 111 checks passed).
+
+| lead | condition | pipeline | TP | FP | FN | precision | recall | F1 | IoU | duration Se | duration +P | redundant |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| II | baseline | Fiducial | 64.0 | 23.0 | 5.0 | 0.736 | 0.928 | 0.821 | 0.673 | 0.920 | 0.715 | 4.0 |
+| II | baseline | Learned-1L (pretrained) | 54.0 ± 1.0 | 27.3 ± 4.0 | 15.0 ± 1.0 | 0.665 ± 0.032 | 0.783 ± 0.014 | 0.719 ± 0.018 | 0.751 ± 0.059 | 0.851 ± 0.040 | 0.863 ± 0.038 | 13.7 ± 1.2 |
+| II | baseline | Learned-2L (pretrained) | 56.0 ± 2.0 | 21.3 ± 1.5 | 13.0 ± 2.0 | 0.724 ± 0.011 | 0.812 ± 0.029 | 0.765 ± 0.013 | 0.663 ± 0.041 | 0.788 ± 0.038 | 0.807 ± 0.045 | 10.0 ± 2.0 |
+| II | artifact | Fiducial | 61.0 | 48.0 | 8.0 | 0.560 | 0.884 | 0.685 | 0.659 | 0.908 | 0.706 | 7.0 |
+| II | artifact | Learned-1L (pretrained) | 52.7 ± 1.2 | 35.7 ± 2.3 | 16.3 ± 1.2 | 0.596 ± 0.014 | 0.763 ± 0.017 | 0.670 ± 0.010 | 0.603 ± 0.030 | 0.663 ± 0.029 | 0.869 ± 0.028 | 65.7 ± 14.5 |
+| II | artifact | Learned-2L (pretrained) | 54.3 ± 2.5 | 46.7 ± 11.7 | 14.7 ± 2.5 | 0.542 ± 0.049 | 0.787 ± 0.036 | 0.641 ± 0.024 | 0.513 ± 0.006 | 0.578 ± 0.027 | 0.825 ± 0.045 | 86.3 ± 2.3 |
+| II | gated | Fiducial | 59.0 | 18.0 | 10.0 | 0.766 | 0.855 | 0.808 | 0.678 | 0.906 | 0.729 | 3.0 |
+| II | gated | Learned-1L (pretrained) | 55.3 ± 2.3 | 19.0 ± 2.6 | 13.7 ± 2.3 | 0.745 ± 0.018 | 0.802 ± 0.033 | 0.772 ± 0.006 | 0.717 ± 0.039 | 0.829 ± 0.022 | 0.841 ± 0.031 | 9.0 ± 1.0 |
+| II | gated | Learned-2L (pretrained) | 55.0 ± 1.0 | 16.7 ± 3.1 | 14.0 ± 1.0 | 0.769 ± 0.029 | 0.797 ± 0.014 | 0.782 ± 0.009 | 0.645 ± 0.024 | 0.776 ± 0.021 | 0.794 ± 0.035 | 8.0 ± 1.0 |
+| V2 | baseline | Fiducial | 8.0 | 3.0 | 24.0 | 0.727 | 0.250 | 0.372 | 0.172 | 0.173 | 0.965 | 8.0 |
+| V2 | baseline | Learned-1L (pretrained) | 20.7 ± 1.2 | 10.3 ± 1.2 | 11.3 ± 1.2 | 0.667 ± 0.022 | 0.646 ± 0.036 | 0.656 ± 0.021 | 0.422 ± 0.026 | 0.638 ± 0.017 | 0.555 ± 0.032 | 4.3 ± 2.1 |
+| V2 | baseline | Learned-2L (pretrained) | 21.3 ± 0.6 | 8.3 ± 1.5 | 10.7 ± 0.6 | 0.721 ± 0.031 | 0.667 ± 0.018 | 0.692 ± 0.007 | 0.455 ± 0.025 | 0.611 ± 0.032 | 0.642 ± 0.052 | 10.3 ± 2.1 |
+| V2 | artifact | Fiducial | 6.0 | 3.0 | 26.0 | 0.667 | 0.188 | 0.293 | 0.069 | 0.070 | 0.917 | 6.0 |
+| V2 | artifact | Learned-1L (pretrained) | 20.3 ± 0.6 | 10.7 ± 1.5 | 11.7 ± 0.6 | 0.657 ± 0.039 | 0.635 ± 0.018 | 0.646 ± 0.028 | 0.412 ± 0.015 | 0.571 ± 0.015 | 0.597 ± 0.015 | 7.0 ± 1.7 |
+| V2 | artifact | Learned-2L (pretrained) | 19.0 ± 1.0 | 20.0 ± 7.2 | 13.0 ± 1.0 | 0.499 ± 0.104 | 0.594 ± 0.031 | 0.539 ± 0.065 | 0.306 ± 0.053 | 0.346 ± 0.043 | 0.724 ± 0.121 | 23.3 ± 2.5 |
+| V2 | gated | Fiducial | 7.0 | 3.0 | 25.0 | 0.700 | 0.219 | 0.333 | 0.188 | 0.190 | 0.952 | 4.0 |
+| V2 | gated | Learned-1L (pretrained) | 20.0 ± 0.0 | 5.0 ± 2.0 | 12.0 ± 0.0 | 0.803 ± 0.064 | 0.625 ± 0.000 | 0.702 ± 0.025 | 0.405 ± 0.028 | 0.632 ± 0.026 | 0.529 ± 0.030 | 2.7 ± 1.5 |
+| V2 | gated | Learned-2L (pretrained) | 20.7 ± 2.1 | 3.3 ± 2.3 | 11.3 ± 2.1 | 0.865 ± 0.083 | 0.646 ± 0.065 | 0.738 ± 0.061 | 0.399 ± 0.019 | 0.577 ± 0.024 | 0.563 ± 0.017 | 6.7 ± 0.6 |
+<!-- /t5c -->
+
 <!-- t10 -->
 ## T10. Ablations A1, A2 and A4 (A3 not reported, DECISIONS.md 2026-11-24)
 
