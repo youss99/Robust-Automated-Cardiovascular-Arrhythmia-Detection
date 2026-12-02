@@ -1,0 +1,29 @@
+% T5_alarms_main: generated 2026-11-24 23:36:49 by src/scripts/final/fin_step7_tier1.py (VM). Needs \usepackage{booktabs}.
+\begin{table}[htbp]
+\centering
+\small
+\caption{NeuroKit R-peaks. Ischemic episode alarms: baseline, artifact and gated (T5).}
+\label{tab:nk_t5_alarms}
+\begin{tabular}{llrrrrrrrrrr}
+\toprule
+Condition & Pipeline & TP & FP & FN & P & R & F1 & IoU & Dur.\ Se & Dur.\ +P & Redundant \\
+\midrule
+Baseline & Monitor & 78 & 66 & 21 & 0.542 & 0.788 & 0.642 & -- & -- & -- & n/a \\
+ & Fiducial (NeuroKit peaks) & 67.0 & 34.0 & 34.0 & 0.663 & 0.663 & 0.663 & 0.416 & 0.492 & 0.731 & 13.0 \\
+ & Learned-1L (pretrained) & 74.7 $\pm$ 0.6 & 37.7 $\pm$ 3.2 & 26.3 $\pm$ 0.6 & 0.665 $\pm$ 0.018 & 0.739 $\pm$ 0.006 & 0.700 $\pm$ 0.007 & 0.552 $\pm$ 0.030 & 0.738 $\pm$ 0.022 & 0.687 $\pm$ 0.028 & 18.0 $\pm$ 2.6 \\
+ & Learned-2L (pretrained) & 77.3 $\pm$ 1.5 & 29.7 $\pm$ 2.3 & 23.7 $\pm$ 1.5 & 0.723 $\pm$ 0.016 & 0.766 $\pm$ 0.015 & 0.744 $\pm$ 0.011 & 0.546 $\pm$ 0.033 & 0.694 $\pm$ 0.034 & 0.720 $\pm$ 0.051 & 20.3 $\pm$ 0.6 \\
+\midrule
+Artifact & Monitor & 77 & 171 & 22 & 0.310 & 0.778 & 0.444 & -- & -- & -- & n/a \\
+ & Fiducial (NeuroKit peaks) & 67.0 & 43.0 & 34.0 & 0.609 & 0.663 & 0.635 & 0.389 & 0.456 & 0.725 & 15.0 \\
+ & Learned-1L (pretrained) & 73.0 $\pm$ 1.0 & 46.3 $\pm$ 2.5 & 28.0 $\pm$ 1.0 & 0.612 $\pm$ 0.010 & 0.723 $\pm$ 0.010 & 0.663 $\pm$ 0.002 & 0.491 $\pm$ 0.021 & 0.614 $\pm$ 0.021 & 0.709 $\pm$ 0.019 & 72.7 $\pm$ 13.8 \\
+ & Learned-2L (pretrained) & 73.3 $\pm$ 2.1 & 66.7 $\pm$ 18.1 & 27.7 $\pm$ 2.1 & 0.530 $\pm$ 0.061 & 0.726 $\pm$ 0.021 & 0.610 $\pm$ 0.034 & 0.402 $\pm$ 0.027 & 0.454 $\pm$ 0.022 & 0.780 $\pm$ 0.074 & 109.7 $\pm$ 1.5 \\
+\midrule
+Gated & Monitor & 76 & 54 & 23 & 0.585 & 0.768 & 0.664 & -- & -- & -- & n/a \\
+ & Fiducial (NeuroKit peaks) & 65.0 & 30.0 & 36.0 & 0.684 & 0.644 & 0.663 & 0.432 & 0.510 & 0.739 & 6.0 \\
+ & Learned-1L (pretrained) & 74.0 $\pm$ 2.6 & 27.3 $\pm$ 3.5 & 27.0 $\pm$ 2.6 & 0.731 $\pm$ 0.020 & 0.733 $\pm$ 0.026 & 0.731 $\pm$ 0.010 & 0.527 $\pm$ 0.028 & 0.697 $\pm$ 0.018 & 0.682 $\pm$ 0.031 & 13.7 $\pm$ 1.5 \\
+ & Learned-2L (pretrained) & 74.3 $\pm$ 1.5 & 25.7 $\pm$ 1.5 & 26.7 $\pm$ 1.5 & 0.743 $\pm$ 0.008 & 0.736 $\pm$ 0.015 & 0.740 $\pm$ 0.005 & 0.498 $\pm$ 0.022 & 0.641 $\pm$ 0.007 & 0.692 $\pm$ 0.041 & 18.0 $\pm$ 1.7 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\footnotesize Alarms of both leads, each scored against the gold-standard episodes of its own lead; counts pooled over the 26 evaluated record--lead pairs. Precision (P) = TP/(TP+FP); recall (R) = TP/(TP+FN). PROSE FSM, 101 ischemic episodes in 15 records (Monitor: 99 episodes, copied from Abdelazez et al.; episode counts only). Artifact: NSTDB em, seed 42; gated: SQI from NeuroKit R-peaks, 6\,dB. Dur.\ Se / +P: duration sensitivity / positive predictivity. Redundant: extra alarms inside an already-detected episode. Learned-1L (pretrained), Learned-2L (pretrained): mean $\pm$ SD over three training seeds.
+\end{table}

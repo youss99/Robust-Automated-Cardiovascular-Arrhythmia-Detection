@@ -1,0 +1,22 @@
+% T2_regression_dmy: generated 2026-11-24 23:36:50 by src/scripts/final/fin_step7_rest.py (VM). Needs \usepackage{booktabs}.
+\begin{table}[htbp]
+\centering
+\small
+\caption{NeuroKit R-peaks. ST-deviation regression on DMY beats, baseline condition (T2).}
+\label{tab:nk_t2_regression_dmy}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Lead & Pipeline & Coverage (\%) & MAE (mV) & Bias (mV) & RMSE (mV) & Slope & $r$ & p100 (\%) & $R^2$ \\
+\midrule
+II & Learned-1L (pretrained) & 100.0 $\pm$ 0.0 & 0.0303 $\pm$ 0.0008 & 0.0030 $\pm$ 0.0017 & 0.0464 $\pm$ 0.0014 & 0.704 $\pm$ 0.016 & 0.915 $\pm$ 0.006 & 4.4 $\pm$ 0.4 & 0.814 $\pm$ 0.011 \\
+II & Learned-2L (pretrained) & 100.0 $\pm$ 0.0 & 0.0311 $\pm$ 0.0020 & 0.0020 $\pm$ 0.0019 & 0.0483 $\pm$ 0.0015 & 0.664 $\pm$ 0.009 & 0.914 $\pm$ 0.008 & 4.5 $\pm$ 0.3 & 0.799 $\pm$ 0.012 \\
+II & Fiducial (NeuroKit peaks) & 82.5 & 0.0386 & $-$0.0350 & 0.0702 & 0.934 & 0.848 & 8.6 & 0.541 \\
+\midrule
+V2 & Learned-1L (pretrained) & 100.0 $\pm$ 0.0 & 0.0322 $\pm$ 0.0003 & 0.0101 $\pm$ 0.0005 & 0.0410 $\pm$ 0.0002 & 0.445 $\pm$ 0.008 & 0.578 $\pm$ 0.005 & 1.8 $\pm$ 0.3 & 0.252 $\pm$ 0.009 \\
+V2 & Learned-2L (pretrained) & 100.0 $\pm$ 0.0 & 0.0283 $\pm$ 0.0010 & 0.0037 $\pm$ 0.0004 & 0.0360 $\pm$ 0.0011 & 0.430 $\pm$ 0.030 & 0.656 $\pm$ 0.028 & 1.0 $\pm$ 0.5 & 0.424 $\pm$ 0.036 \\
+V2 & Fiducial (NeuroKit peaks) & 89.1 & 0.0447 & $-$0.0416 & 0.0586 & 0.687 & 0.647 & 9.5 & $-$0.520 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\footnotesize Label: expert ST deviation of each DMY beat; estimate: the 10\,s window containing the beat. Excluded record--lead pairs not scored; 15 records. Slope: OLS of estimate on label. p100: share with $|$error$|$ > 0.1\,mV. Learned-1L (pretrained), Learned-2L (pretrained): mean $\pm$ SD over three training seeds.
+\end{table}

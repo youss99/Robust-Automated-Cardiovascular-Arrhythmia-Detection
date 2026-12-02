@@ -1,0 +1,18 @@
+% T6_alarm_robustness: generated 2026-11-24 23:37:14 by src/scripts/final/fin_step7_rest.py (VM). Needs \usepackage{booktabs}.
+\begin{table}[htbp]
+\centering
+\small
+\caption{NeuroKit R-peaks. Ischemic episode alarms across three noise realisations, gated (T6).}
+\label{tab:nk_t6_robustness}
+\begin{tabular}{lrrrr}
+\toprule
+Pipeline & TP & FP & FN & F1 \\
+\midrule
+Learned-1L (pretrained, S1) & 74.7 $\pm$ 2.1 & 31.0 $\pm$ 3.0 & 26.3 $\pm$ 2.1 & 0.723 $\pm$ 0.018 \\
+Learned-2L (pretrained, S1) & 77.3 $\pm$ 1.5 & 25.0 $\pm$ 1.7 & 23.7 $\pm$ 1.5 & 0.761 $\pm$ 0.015 \\
+Fiducial (NeuroKit peaks) & 66.3 $\pm$ 1.2 & 28.3 $\pm$ 1.5 & 34.7 $\pm$ 1.2 & 0.678 $\pm$ 0.013 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\footnotesize NSTDB em noise, seeds 42, 43 and 44, each gated with its own SQI (NeuroKit R-peaks, 6\,dB). Alarms of both leads, each scored against the gold-standard episodes of its own lead; counts pooled over the 26 evaluated record--lead pairs. Precision (P) = TP/(TP+FP); recall (R) = TP/(TP+FN). 101 episodes, 15 records. Mean $\pm$ SD over the three noise seeds; Learned-1L (pretrained), Learned-2L (pretrained): training seed S1.
+\end{table}

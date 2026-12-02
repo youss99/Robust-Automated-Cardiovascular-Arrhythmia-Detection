@@ -1,0 +1,23 @@
+% T4_noise_robustness: generated 2026-11-24 23:37:01 by src/scripts/final/fin_step7_rest.py (VM). Needs \usepackage{booktabs}.
+\begin{table}[htbp]
+\centering
+\small
+\caption{NeuroKit R-peaks. ST-deviation error in the artifact condition, ungated and gated (T4).}
+\label{tab:nk_t4_noise}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Lead & Pipeline & \multicolumn{2}{c}{Ungated} & \multicolumn{2}{c}{Ungated, bursts} & \multicolumn{2}{c}{Gated} & \multicolumn{2}{c}{Gated, bursts} \\
+ & & MAE (mV) & $n$ & MAE (mV) & $n$ & MAE (mV) & $n$ & MAE (mV) & $n$ \\
+\midrule
+II & Learned-1L (pretrained) & 0.0349 $\pm$ 0.0003 & 110{,}783 & 0.0729 $\pm$ 0.0012 & 14{,}754 & 0.0287 $\pm$ 0.0003 & 91{,}721 & 0.1047 $\pm$ 0.0135 & 33 \\
+II & Learned-2L (pretrained) & 0.0352 $\pm$ 0.0015 & 110{,}783 & 0.0742 $\pm$ 0.0006 & 14{,}754 & 0.0291 $\pm$ 0.0017 & 91{,}721 & 0.1296 $\pm$ 0.0042 & 33 \\
+II & Fiducial (NeuroKit peaks) & 0.0638 & 91{,}131 & 0.2108 & 14{,}227 & 0.0358 & 73{,}041 & 0.1270 & 33 \\
+\midrule
+V2 & Learned-1L (pretrained) & 0.0354 $\pm$ 0.0002 & 94{,}475 & 0.0349 $\pm$ 0.0007 & 12{,}586 & 0.0359 $\pm$ 0.0004 & 72{,}593 & 0.0432 $\pm$ 0.0007 & 2{,}077 \\
+V2 & Learned-2L (pretrained) & 0.0304 $\pm$ 0.0009 & 94{,}475 & 0.0391 $\pm$ 0.0012 & 12{,}586 & 0.0293 $\pm$ 0.0013 & 72{,}593 & 0.0459 $\pm$ 0.0041 & 2{,}077 \\
+V2 & Fiducial (NeuroKit peaks) & 0.0456 & 84{,}950 & 0.0586 & 12{,}355 & 0.0441 & 64{,}215 & 0.0636 & 2{,}026 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\footnotesize NSTDB em noise, seed 42; estimates in the artifact condition against baseline labels on 10\,s windows; excluded pairs not scored. Gated: windows kept by the 6\,dB SQI gate (NeuroKit R-peaks), the same windows for every pipeline. Bursts: windows entirely inside a noise burst. $n$: windows with a value. Learned-1L (pretrained), Learned-2L (pretrained): mean $\pm$ SD over three training seeds ($n$: mean).
+\end{table}

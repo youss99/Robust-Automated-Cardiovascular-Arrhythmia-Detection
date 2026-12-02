@@ -1,0 +1,22 @@
+% T1_regression_clean: generated 2026-11-24 23:36:49 by src/scripts/final/fin_step7_tier1.py (VM). Needs \usepackage{booktabs}.
+\begin{table}[htbp]
+\centering
+\small
+\caption{NeuroKit R-peaks. ST-deviation regression on all 10\,s windows, baseline condition (T1).}
+\label{tab:nk_t1_regression}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Lead & Pipeline & Coverage (\%) & MAE (mV) & Bias (mV) & RMSE (mV) & Slope & $r$ & p100 (\%) & $R^2$ \\
+\midrule
+II & Learned-1L (pretrained) & 100.0 $\pm$ 0.0 & 0.0288 $\pm$ 0.0003 & 0.0033 $\pm$ 0.0010 & 0.0429 $\pm$ 0.0005 & 0.702 $\pm$ 0.016 & 0.928 $\pm$ 0.002 & 4.7 $\pm$ 0.8 & 0.830 $\pm$ 0.004 \\
+II & Learned-2L (pretrained) & 100.0 $\pm$ 0.0 & 0.0290 $\pm$ 0.0018 & 0.0020 $\pm$ 0.0023 & 0.0444 $\pm$ 0.0016 & 0.661 $\pm$ 0.011 & 0.931 $\pm$ 0.008 & 5.1 $\pm$ 0.3 & 0.817 $\pm$ 0.013 \\
+II & Fiducial (NeuroKit peaks) & 79.9 & 0.0354 & $-$0.0317 & 0.0644 & 0.936 & 0.845 & 7.5 & 0.532 \\
+\midrule
+V2 & Learned-1L (pretrained) & 100.0 $\pm$ 0.0 & 0.0355 $\pm$ 0.0003 & 0.0077 $\pm$ 0.0006 & 0.0444 $\pm$ 0.0002 & 0.374 $\pm$ 0.012 & 0.502 $\pm$ 0.006 & 2.6 $\pm$ 0.4 & 0.168 $\pm$ 0.006 \\
+V2 & Learned-2L (pretrained) & 100.0 $\pm$ 0.0 & 0.0290 $\pm$ 0.0011 & 0.0020 $\pm$ 0.0007 & 0.0368 $\pm$ 0.0011 & 0.389 $\pm$ 0.037 & 0.659 $\pm$ 0.027 & 0.7 $\pm$ 0.3 & 0.427 $\pm$ 0.036 \\
+V2 & Fiducial (NeuroKit peaks) & 88.4 & 0.0432 & $-$0.0404 & 0.0581 & 0.625 & 0.637 & 8.8 & $-$0.384 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\footnotesize 10\,s grid windows, label = median expert ST deviation of the window's beats; excluded record--lead pairs not scored; 15 records. Each pipeline on its own windows with a value. Slope: OLS of prediction on label. p100: share of windows with $|$error$|$ > 0.1\,mV. Learned-1L (pretrained), Learned-2L (pretrained): mean $\pm$ SD over three training seeds.
+\end{table}

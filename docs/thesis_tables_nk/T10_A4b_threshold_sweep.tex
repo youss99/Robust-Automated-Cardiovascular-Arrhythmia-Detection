@@ -1,0 +1,47 @@
+% T10_A4b_threshold_sweep: generated 2026-11-24 23:39:39 by src/scripts/final/fin_step7_t10_fig1.py (VM). Needs \usepackage{booktabs}.
+\begin{table}[htbp]
+\centering
+\small
+\caption{NeuroKit R-peaks. Ablation A4b: SQI threshold sweep, NeuroKit gate (T10d).}
+\label{tab:nk_t10_a4b}
+\begin{tabular}{rlrrrrrrrr}
+\toprule
+Thr.\ (dB) & Pipeline & TP & FP & FN & F1 & II kept (\%) & II MAE (mV) & V2 kept (\%) & V2 MAE (mV) \\
+\midrule
+$-$20 & Learned-1L (pretrained, S1) & 74 & 49 & 27 & 0.661 & 100.0 & 0.0352 & 100.0 & 0.0355 \\
+ & Learned-2L (pretrained, S1) & 75 & 86 & 26 & 0.573 & 100.0 & 0.0368 & 100.0 & 0.0315 \\
+\midrule
+$-$15 & Learned-1L (pretrained, S1) & 74 & 49 & 27 & 0.661 & 100.0 & 0.0352 & 100.0 & 0.0355 \\
+ & Learned-2L (pretrained, S1) & 75 & 86 & 26 & 0.573 & 100.0 & 0.0368 & 100.0 & 0.0314 \\
+\midrule
+$-$10 & Learned-1L (pretrained, S1) & 74 & 49 & 27 & 0.661 & 99.6 & 0.0349 & 99.9 & 0.0355 \\
+ & Learned-2L (pretrained, S1) & 75 & 86 & 26 & 0.573 & 99.6 & 0.0366 & 99.9 & 0.0314 \\
+\midrule
+$-$5 & Learned-1L (pretrained, S1) & 74 & 39 & 27 & 0.692 & 91.6 & 0.0318 & 99.7 & 0.0355 \\
+ & Learned-2L (pretrained, S1) & 75 & 62 & 26 & 0.630 & 91.6 & 0.0339 & 99.7 & 0.0314 \\
+\midrule
++0 & Learned-1L (pretrained, S1) & 74 & 36 & 27 & 0.701 & 86.0 & 0.0299 & 89.7 & 0.0354 \\
+ & Learned-2L (pretrained, S1) & 75 & 44 & 26 & 0.682 & 86.0 & 0.0320 & 89.7 & 0.0313 \\
+\midrule
++5 & Learned-1L (pretrained, S1) & 76 & 31 & 25 & 0.731 & 83.3 & 0.0291 & 79.5 & 0.0357 \\
+ & Learned-2L (pretrained, S1) & 76 & 30 & 25 & 0.734 & 83.3 & 0.0310 & 79.5 & 0.0308 \\
+\midrule
++6 & Learned-1L (pretrained, S1) & 77 & 31 & 24 & 0.737 & 82.8 & 0.0290 & 76.8 & 0.0358 \\
+ & Learned-2L (pretrained, S1) & 76 & 27 & 25 & 0.745 & 82.8 & 0.0309 & 76.8 & 0.0308 \\
+\midrule
++10 & Learned-1L (pretrained, S1) & 74 & 23 & 27 & 0.747 & 79.0 & 0.0288 & 63.3 & 0.0352 \\
+ & Learned-2L (pretrained, S1) & 74 & 20 & 27 & 0.759 & 79.0 & 0.0306 & 63.3 & 0.0303 \\
+\midrule
++15 & Learned-1L (pretrained, S1) & 57 & 2 & 44 & 0.713 & 33.6 & 0.0269 & 20.0 & 0.0289 \\
+ & Learned-2L (pretrained, S1) & 63 & 5 & 38 & 0.746 & 33.6 & 0.0304 & 20.0 & 0.0249 \\
+\midrule
++20 & Learned-1L (pretrained, S1) & 5 & 0 & 96 & 0.094 & 0.5 & 0.0148 & 0.0 & 0.0202 \\
+ & Learned-2L (pretrained, S1) & 3 & 0 & 98 & 0.058 & 0.5 & 0.0229 & 0.0 & 0.0150 \\
+\midrule
++25 & Learned-1L (pretrained, S1) & 0 & 0 & 101 & 0.000 & 0.0 & nan & 0.0 & nan \\
+ & Learned-2L (pretrained, S1) & 0 & 0 & 101 & 0.000 & 0.0 & nan & 0.0 & nan \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\footnotesize Every 5\,dB and the main threshold (6\,dB); 1\,dB steps from $-$20 to +25\,dB in the run outputs. NSTDB em, seed 42; gate on NeuroKit R-peaks. Alarms of both leads, each scored against the gold-standard episodes of its own lead; counts pooled over the 26 evaluated record--lead pairs. Precision (P) = TP/(TP+FP); recall (R) = TP/(TP+FN).
+\end{table}

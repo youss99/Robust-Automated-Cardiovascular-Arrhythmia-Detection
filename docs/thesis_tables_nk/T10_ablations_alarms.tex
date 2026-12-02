@@ -1,0 +1,30 @@
+% T10_ablations_alarms: generated 2026-11-24 23:39:39 by src/scripts/final/fin_step7_t10_fig1.py (VM). Needs \usepackage{booktabs}.
+\begin{table}[htbp]
+\centering
+\small
+\caption{NeuroKit R-peaks. Ablation A1: ischemic episode alarms (T10b).}
+\label{tab:nk_t10_alarms}
+\begin{tabular}{lllllrrrrrrr}
+\toprule
+Abl. & Condition & Pipeline & Seeds & Gate & TP & FP & FN & P & R & F1 & Redundant \\
+\midrule
+A1 & Baseline & Learned-1L (pretrained) & S1--S3 & -- & 74.7 $\pm$ 0.6 & 37.7 $\pm$ 3.2 & 26.3 $\pm$ 0.6 & 0.665 $\pm$ 0.018 & 0.739 $\pm$ 0.006 & 0.700 $\pm$ 0.007 & 18.0 $\pm$ 2.6 \\
+A1 & Artifact & Learned-1L (pretrained) & S1--S3 & -- & 73.0 $\pm$ 1.0 & 46.3 $\pm$ 2.5 & 28.0 $\pm$ 1.0 & 0.612 $\pm$ 0.010 & 0.723 $\pm$ 0.010 & 0.663 $\pm$ 0.002 & 72.7 $\pm$ 13.8 \\
+A1 & Gated & Learned-1L (pretrained) & S1--S3 & NK & 74.0 $\pm$ 2.6 & 27.3 $\pm$ 3.5 & 27.0 $\pm$ 2.6 & 0.731 $\pm$ 0.020 & 0.733 $\pm$ 0.026 & 0.731 $\pm$ 0.010 & 13.7 $\pm$ 1.5 \\
+\midrule
+A1 & Baseline & Learned-1L (supervised-only) & S1--S3 & -- & 63.7 $\pm$ 4.0 & 45.0 $\pm$ 4.6 & 37.3 $\pm$ 4.0 & 0.586 $\pm$ 0.035 & 0.630 $\pm$ 0.040 & 0.607 $\pm$ 0.035 & 22.3 $\pm$ 3.8 \\
+A1 & Artifact & Learned-1L (supervised-only) & S1--S3 & -- & 61.7 $\pm$ 4.7 & 62.0 $\pm$ 5.0 & 39.3 $\pm$ 4.7 & 0.499 $\pm$ 0.030 & 0.611 $\pm$ 0.047 & 0.549 $\pm$ 0.035 & 121.0 $\pm$ 10.8 \\
+A1 & Gated & Learned-1L (supervised-only) & S1--S3 & NK & 62.0 $\pm$ 4.4 & 26.7 $\pm$ 1.2 & 39.0 $\pm$ 4.4 & 0.699 $\pm$ 0.020 & 0.614 $\pm$ 0.043 & 0.653 $\pm$ 0.032 & 13.7 $\pm$ 3.1 \\
+\midrule
+A1 & Baseline & Learned-2L (pretrained) & S1--S3 & -- & 77.3 $\pm$ 1.5 & 29.7 $\pm$ 2.3 & 23.7 $\pm$ 1.5 & 0.723 $\pm$ 0.016 & 0.766 $\pm$ 0.015 & 0.744 $\pm$ 0.011 & 20.3 $\pm$ 0.6 \\
+A1 & Artifact & Learned-2L (pretrained) & S1--S3 & -- & 73.3 $\pm$ 2.1 & 66.7 $\pm$ 18.1 & 27.7 $\pm$ 2.1 & 0.530 $\pm$ 0.061 & 0.726 $\pm$ 0.021 & 0.610 $\pm$ 0.034 & 109.7 $\pm$ 1.5 \\
+A1 & Gated & Learned-2L (pretrained) & S1--S3 & NK & 74.3 $\pm$ 1.5 & 25.7 $\pm$ 1.5 & 26.7 $\pm$ 1.5 & 0.743 $\pm$ 0.008 & 0.736 $\pm$ 0.015 & 0.740 $\pm$ 0.005 & 18.0 $\pm$ 1.7 \\
+\midrule
+A1 & Baseline & Learned-2L (supervised-only) & S1--S3 & -- & 64.3 $\pm$ 2.5 & 30.3 $\pm$ 7.0 & 36.7 $\pm$ 2.5 & 0.682 $\pm$ 0.055 & 0.637 $\pm$ 0.025 & 0.658 $\pm$ 0.033 & 20.7 $\pm$ 5.0 \\
+A1 & Artifact & Learned-2L (supervised-only) & S1--S3 & -- & 62.3 $\pm$ 3.2 & 45.7 $\pm$ 2.5 & 38.7 $\pm$ 3.2 & 0.577 $\pm$ 0.019 & 0.617 $\pm$ 0.032 & 0.596 $\pm$ 0.023 & 75.7 $\pm$ 8.6 \\
+A1 & Gated & Learned-2L (supervised-only) & S1--S3 & NK & 63.0 $\pm$ 3.5 & 22.3 $\pm$ 2.1 & 38.0 $\pm$ 3.5 & 0.738 $\pm$ 0.018 & 0.624 $\pm$ 0.034 & 0.676 $\pm$ 0.023 & 15.0 $\pm$ 3.5 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\footnotesize Alarms of both leads, each scored against the gold-standard episodes of its own lead; counts pooled over the 26 evaluated record--lead pairs. Precision (P) = TP/(TP+FP); recall (R) = TP/(TP+FN). 101 episodes, 15 records; artifact: NSTDB em, seed 42; gate 6\,dB on NeuroKit R-peaks (NK). A1: supervised, no pre-trained backbone. S1--S3: mean $\pm$ SD over training seeds.
+\end{table}
