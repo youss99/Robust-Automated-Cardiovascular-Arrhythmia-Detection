@@ -1,0 +1,40 @@
+% T14_8h_appx_gating_alarms_per_lead: generated 2026-12-02 12:44:39 by src/scripts/final/fin_step7_t14.py (VM). Needs \usepackage{booktabs}.
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Alarms per lead in the three thesis conditions and the supplementary baseline-gated condition.}
+\label{tab:appx-gating-alarms-per-lead}
+\begin{tabular}{lllrrrrrrrrrr}
+\toprule
+Lead & Pipeline & Condition & TP & FP & FN & Redundant & P & R & F1 & Dur. Se & Dur. +P & IoU \\
+\midrule
+II & Fiducial & baseline & 64.0 & 23.0 & 5.0 & 4.0 & 0.736 & 0.928 & 0.821 & 0.920 & 0.715 & 0.673 \\
+ &  & artifact & 61.0 & 48.0 & 8.0 & 7.0 & 0.560 & 0.884 & 0.685 & 0.908 & 0.706 & 0.659 \\
+ &  & gated & 59.0 & 18.0 & 10.0 & 3.0 & 0.766 & 0.855 & 0.808 & 0.906 & 0.729 & 0.678 \\
+ &  & baseline gated (supplementary) & 61.0 & 22.0 & 8.0 & 3.0 & 0.735 & 0.884 & 0.803 & 0.910 & 0.715 & 0.667 \\
+ & Learned-1L (pretrained) & baseline & 54.0 $\pm$ 1.0 & 27.3 $\pm$ 4.0 & 15.0 $\pm$ 1.0 & 13.7 $\pm$ 1.2 & 0.665 $\pm$ 0.032 & 0.783 $\pm$ 0.014 & 0.719 $\pm$ 0.018 & 0.851 $\pm$ 0.040 & 0.863 $\pm$ 0.038 & 0.751 $\pm$ 0.059 \\
+ &  & artifact & 52.7 $\pm$ 1.2 & 35.7 $\pm$ 2.3 & 16.3 $\pm$ 1.2 & 65.7 $\pm$ 14.5 & 0.596 $\pm$ 0.014 & 0.763 $\pm$ 0.017 & 0.670 $\pm$ 0.010 & 0.663 $\pm$ 0.029 & 0.869 $\pm$ 0.028 & 0.603 $\pm$ 0.030 \\
+ &  & gated & 55.3 $\pm$ 2.3 & 19.0 $\pm$ 2.6 & 13.7 $\pm$ 2.3 & 9.0 $\pm$ 1.0 & 0.745 $\pm$ 0.018 & 0.802 $\pm$ 0.033 & 0.772 $\pm$ 0.006 & 0.829 $\pm$ 0.022 & 0.841 $\pm$ 0.031 & 0.717 $\pm$ 0.039 \\
+ &  & baseline gated (supplementary) & 55.3 $\pm$ 1.5 & 24.0 $\pm$ 2.6 & 13.7 $\pm$ 1.5 & 9.7 $\pm$ 1.5 & 0.698 $\pm$ 0.022 & 0.802 $\pm$ 0.022 & 0.746 $\pm$ 0.015 & 0.856 $\pm$ 0.042 & 0.840 $\pm$ 0.039 & 0.738 $\pm$ 0.060 \\
+ & Learned-2L (pretrained) & baseline & 56.0 $\pm$ 2.0 & 21.3 $\pm$ 1.5 & 13.0 $\pm$ 2.0 & 10.0 $\pm$ 2.0 & 0.724 $\pm$ 0.011 & 0.812 $\pm$ 0.029 & 0.765 $\pm$ 0.013 & 0.788 $\pm$ 0.038 & 0.807 $\pm$ 0.045 & 0.663 $\pm$ 0.041 \\
+ &  & artifact & 54.3 $\pm$ 2.5 & 46.7 $\pm$ 11.7 & 14.7 $\pm$ 2.5 & 86.3 $\pm$ 2.3 & 0.542 $\pm$ 0.049 & 0.787 $\pm$ 0.036 & 0.641 $\pm$ 0.024 & 0.578 $\pm$ 0.027 & 0.825 $\pm$ 0.045 & 0.513 $\pm$ 0.006 \\
+ &  & gated & 55.0 $\pm$ 1.0 & 16.7 $\pm$ 3.1 & 14.0 $\pm$ 1.0 & 8.0 $\pm$ 1.0 & 0.769 $\pm$ 0.029 & 0.797 $\pm$ 0.014 & 0.782 $\pm$ 0.009 & 0.776 $\pm$ 0.021 & 0.794 $\pm$ 0.035 & 0.645 $\pm$ 0.024 \\
+ &  & baseline gated (supplementary) & 55.0 $\pm$ 1.0 & 19.0 $\pm$ 3.0 & 14.0 $\pm$ 1.0 & 7.7 $\pm$ 2.5 & 0.744 $\pm$ 0.027 & 0.797 $\pm$ 0.014 & 0.769 $\pm$ 0.008 & 0.798 $\pm$ 0.040 & 0.798 $\pm$ 0.039 & 0.664 $\pm$ 0.041 \\
+\midrule
+V2 & Fiducial & baseline & 8.0 & 3.0 & 24.0 & 8.0 & 0.727 & 0.250 & 0.372 & 0.173 & 0.965 & 0.172 \\
+ &  & artifact & 6.0 & 3.0 & 26.0 & 6.0 & 0.667 & 0.188 & 0.293 & 0.070 & 0.917 & 0.069 \\
+ &  & gated & 7.0 & 3.0 & 25.0 & 4.0 & 0.700 & 0.219 & 0.333 & 0.190 & 0.952 & 0.188 \\
+ &  & baseline gated (supplementary) & 8.0 & 3.0 & 24.0 & 4.0 & 0.727 & 0.250 & 0.372 & 0.211 & 0.956 & 0.209 \\
+ & Learned-1L (pretrained) & baseline & 20.7 $\pm$ 1.2 & 10.3 $\pm$ 1.2 & 11.3 $\pm$ 1.2 & 4.3 $\pm$ 2.1 & 0.667 $\pm$ 0.022 & 0.646 $\pm$ 0.036 & 0.656 $\pm$ 0.021 & 0.638 $\pm$ 0.017 & 0.555 $\pm$ 0.032 & 0.422 $\pm$ 0.026 \\
+ &  & artifact & 20.3 $\pm$ 0.6 & 10.7 $\pm$ 1.5 & 11.7 $\pm$ 0.6 & 7.0 $\pm$ 1.7 & 0.657 $\pm$ 0.039 & 0.635 $\pm$ 0.018 & 0.646 $\pm$ 0.028 & 0.571 $\pm$ 0.015 & 0.597 $\pm$ 0.015 & 0.412 $\pm$ 0.015 \\
+ &  & gated & 20.0 & 5.0 $\pm$ 2.0 & 12.0 & 2.7 $\pm$ 1.5 & 0.803 $\pm$ 0.064 & 0.625 & 0.702 $\pm$ 0.025 & 0.632 $\pm$ 0.026 & 0.529 $\pm$ 0.030 & 0.405 $\pm$ 0.028 \\
+ &  & baseline gated (supplementary) & 20.3 $\pm$ 0.6 & 5.0 $\pm$ 2.0 & 11.7 $\pm$ 0.6 & 3.3 $\pm$ 2.1 & 0.806 $\pm$ 0.064 & 0.635 $\pm$ 0.018 & 0.710 $\pm$ 0.028 & 0.639 $\pm$ 0.026 & 0.518 $\pm$ 0.034 & 0.401 $\pm$ 0.030 \\
+ & Learned-2L (pretrained) & baseline & 21.3 $\pm$ 0.6 & 8.3 $\pm$ 1.5 & 10.7 $\pm$ 0.6 & 10.3 $\pm$ 2.1 & 0.721 $\pm$ 0.031 & 0.667 $\pm$ 0.018 & 0.692 $\pm$ 0.007 & 0.611 $\pm$ 0.032 & 0.642 $\pm$ 0.052 & 0.455 $\pm$ 0.025 \\
+ &  & artifact & 19.0 $\pm$ 1.0 & 20.0 $\pm$ 7.2 & 13.0 $\pm$ 1.0 & 23.3 $\pm$ 2.5 & 0.499 $\pm$ 0.104 & 0.594 $\pm$ 0.031 & 0.539 $\pm$ 0.065 & 0.346 $\pm$ 0.043 & 0.724 $\pm$ 0.121 & 0.306 $\pm$ 0.053 \\
+ &  & gated & 20.7 $\pm$ 2.1 & 3.3 $\pm$ 2.3 & 11.3 $\pm$ 2.1 & 6.7 $\pm$ 0.6 & 0.865 $\pm$ 0.083 & 0.646 $\pm$ 0.065 & 0.738 $\pm$ 0.061 & 0.577 $\pm$ 0.024 & 0.563 $\pm$ 0.017 & 0.399 $\pm$ 0.019 \\
+ &  & baseline gated (supplementary) & 21.7 $\pm$ 1.2 & 2.7 $\pm$ 0.6 & 10.3 $\pm$ 1.2 & 6.0 & 0.891 $\pm$ 0.020 & 0.677 $\pm$ 0.036 & 0.769 $\pm$ 0.022 & 0.631 $\pm$ 0.027 & 0.584 $\pm$ 0.011 & 0.435 $\pm$ 0.014 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\footnotesize As Table~\ref{tab:appx-gating-alarms}, each lead scored against its own episodes: lead II 69 episodes in 14 record--lead pairs, lead V2 32 in 12 (as Table~\ref{tab:t5c_per_lead}).
+\end{table}

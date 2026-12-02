@@ -374,3 +374,649 @@ Checked in the code (`src/scripts/final/fin_step5_nk.py`, `Tasks/C_neurokit/c13_
   not change the window a beat belongs to.
 - Not measured: how much the ≥ 5-beat rule alone would change the reference-window benchmark (it would need a benchmark run with ≥ 5 annotated beats per window).
 <!-- /reference_window_inputs -->
+
+<!-- t14_accuracy -->
+## T14 Table 6.4. Accuracy and fit (baseline)
+
+Generated 2026-12-02 12:44:39 by `src/scripts/final/fin_step7_t14.py` (VM) from `step7/T1_regression_per_seed.csv` (coverage, n, MAE, RMSE, bias, slope, r) and `step7_t12/partA_fit_all.csv` (intercept). Thesis label `tab:r-baseline-accuracy-fit`.
+
+Set A: the 10 s grid windows, label = median `.16a` `ee` of the window's beats; excluded pairs not scored; 15 records. Each pipeline on its own windows with a value (coverage = share of labelled windows with a value; n = windows with a value). Slope and intercept: OLS of estimate on label (slope and r = T1, intercept = T12a). Learned: mean ± SD over S1–S3.
+
+| Lead | Pipeline | Coverage (%) | n | MAE (mV) | RMSE (mV) | Bias (mV) | Slope | Intercept (mV) | r |
+|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| II | Learned-1L (pretrained) | 100.0 ± 0.0 | 110,783 | 0.0288 ± 0.0003 | 0.0429 ± 0.0005 | 0.0033 ± 0.0010 | 0.702 ± 0.016 | -0.0107 ± 0.0005 | 0.928 ± 0.002 |
+| II | Learned-2L (pretrained) | 100.0 ± 0.0 | 110,783 | 0.0290 ± 0.0018 | 0.0444 ± 0.0016 | 0.0020 ± 0.0023 | 0.661 ± 0.011 | -0.0140 ± 0.0028 | 0.931 ± 0.008 |
+| II | Fiducial | 80.7 | 89,372 | 0.0346 | 0.0638 | -0.0309 | 0.935 | -0.0338 | 0.851 |
+| V2 | Learned-1L (pretrained) | 100.0 ± 0.0 | 94,475 | 0.0355 ± 0.0003 | 0.0444 ± 0.0002 | 0.0077 ± 0.0006 | 0.374 ± 0.012 | 0.0649 ± 0.0017 | 0.502 ± 0.006 |
+| V2 | Learned-2L (pretrained) | 100.0 ± 0.0 | 94,475 | 0.0290 ± 0.0011 | 0.0368 ± 0.0011 | 0.0020 ± 0.0007 | 0.389 ± 0.037 | 0.0578 ± 0.0039 | 0.659 ± 0.027 |
+| V2 | Fiducial | 75.0 | 70,883 | 0.0441 | 0.0587 | -0.0415 | 0.670 | -0.0110 | 0.663 |
+<!-- /t14_accuracy -->
+
+<!-- t14_artifact_mae -->
+## T14 Table 6.5. Artifact condition: ungated vs gated MAE
+
+Generated 2026-12-02 12:44:39 by `src/scripts/final/fin_step7_t14.py` (VM) from `step7_rest/T4_noise_per_seed.csv` (table, burst line) and `step7_t13/partA3_basegate_x_artgate.csv` (gate line). Thesis label `tab:t4_noise_ug`.
+
+Artifact estimates (NSTDB `em`, seed 42) against the baseline labels, set A windows, excluded pairs not scored. Gated = windows the 6 dB SQI gate (rodrigues2021 R-peaks of the artifact signal, at the learned grid anchor) keeps, the same windows for every pipeline. n = windows with a value. Learned: mean ± SD over S1–S3 (n the same for every seed). = T4 columns 1 and 3.
+
+| Lead | Pipeline | Ungated MAE (mV) | n | Gated MAE (mV) | n |
+|---|---|--:|--:|--:|--:|
+| II | Learned-1L (pretrained) | 0.0349 ± 0.0003 | 110,783 | 0.0288 ± 0.0004 | 86,707 |
+| II | Learned-2L (pretrained) | 0.0352 ± 0.0015 | 110,783 | 0.0292 ± 0.0018 | 86,707 |
+| II | Fiducial | 0.0666 | 91,875 | 0.0341 | 69,532 |
+| V2 | Learned-1L (pretrained) | 0.0354 ± 0.0002 | 94,475 | 0.0359 ± 0.0003 | 72,704 |
+| V2 | Learned-2L (pretrained) | 0.0304 ± 0.0009 | 94,475 | 0.0303 ± 0.0010 | 72,704 |
+| V2 | Fiducial | 0.0462 | 73,823 | 0.0439 | 53,999 |
+
+Text line (below the table):
+
+- Burst-full windows, ungated (windows entirely inside a noise burst; T4 column 2): II Learned-1L (pretrained) 0.0729 ± 0.0012 mV (n 14,754); II Learned-2L (pretrained) 0.0742 ± 0.0006 mV (n 14,754); II Fiducial 0.2339 mV (n 14,202); V2 Learned-1L (pretrained) 0.0349 ± 0.0007 mV (n 12,586); V2 Learned-2L (pretrained) 0.0391 ± 0.0012 mV (n 12,586); V2 Fiducial 0.0564 mV (n 12,147).
+- Baseline-gate rejections (the same SQI gate on the baseline signal with its own rodrigues2021 R-peaks; T13c): lead II 7,285 windows; lead V2 10,921 windows.
+- Share of all artifact-gate rejections that the baseline gate also rejects (T13c): lead II 7,285 of 24,076 (30.3 %); lead V2 10,920 of 21,771 (50.2 %).
+<!-- /t14_artifact_mae -->
+
+<!-- t14_inside_outside -->
+## T14 §5.6 table 1. Error inside vs outside gold-standard episodes (baseline)
+
+Generated 2026-12-02 12:44:39 by `src/scripts/final/fin_step7_t14.py` (VM) from `step7_t12/partC_inside_outside_all.csv` (condition clean). Thesis label `tab:r-inside-outside`.
+
+Baseline, set A windows with a value (inside + outside = T1 n), excluded pairs not scored. Inside = window centre within a gold-standard episode of the same lead, [onset_breach_s, end_actual_s]. Bias = estimate − label; shrinkage = mean of −sign(label) × (estimate − label), positive when the estimate is closer to 0 than the label. Learned: mean ± SD over S1–S3. = T12e baseline rows.
+
+| Lead | Pipeline | n inside | MAE inside (mV) | Bias inside (mV) | Shrinkage inside (mV) | n outside | MAE outside (mV) | Bias outside (mV) | Shrinkage outside (mV) |
+|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| II | Learned-1L (pretrained) | 33,382 | 0.0484 ± 0.0013 | 0.0286 ± 0.0021 | 0.0390 ± 0.0016 | 77,401 | 0.0203 ± 0.0003 | -0.0076 ± 0.0006 | 0.0029 ± 0.0007 |
+| II | Learned-2L (pretrained) | 33,382 | 0.0511 ± 0.0010 | 0.0356 ± 0.0014 | 0.0435 ± 0.0010 | 77,401 | 0.0194 ± 0.0022 | -0.0125 ± 0.0036 | 0.0045 ± 0.0010 |
+| II | Fiducial | 27,020 | 0.0490 | -0.0453 | -0.0198 | 62,352 | 0.0284 | -0.0247 | -0.0057 |
+| V2 | Learned-1L (pretrained) | 39,132 | 0.0398 ± 0.0010 | -0.0175 ± 0.0012 | 0.0175 ± 0.0012 | 55,343 | 0.0324 ± 0.0008 | 0.0256 ± 0.0011 | -0.0170 ± 0.0010 |
+| V2 | Learned-2L (pretrained) | 39,132 | 0.0319 ± 0.0013 | -0.0242 ± 0.0018 | 0.0242 ± 0.0018 | 55,343 | 0.0270 ± 0.0010 | 0.0205 ± 0.0019 | -0.0131 ± 0.0015 |
+| V2 | Fiducial | 29,286 | 0.0551 | -0.0535 | 0.0535 | 41,597 | 0.0363 | -0.0330 | 0.0316 |
+<!-- /t14_inside_outside -->
+
+<!-- t14_near_threshold -->
+## T14 §5.6 table 2. Near-threshold crossings (baseline)
+
+Generated 2026-12-02 12:44:39 by `src/scripts/final/fin_step7_t14.py` (VM) from `step7_t11/part1_near_all.csv` (a; = T11c baseline) and `step7_t11/part1_crossing_all.csv` (b; region all, = T11a baseline). Thesis label `tab:r-near-threshold`.
+
+Instantaneous comparison of each window's estimate and label with the threshold (no duration); set A windows, excluded pairs not scored. Past = the label meets the threshold; wrong = missed on the past side, false on the not-past side. Label distance from the threshold, lower bound inclusive. n = windows with a value (Fiducial: its own). Learned: mean ± SD over S1–S3.
+
+### (a) By label distance from the threshold
+
+| Criterion | Side | Label distance (mV) | n (learned) | n (Fiducial) | Learned-1L (pretrained): wrong (%) | Learned-2L (pretrained): wrong (%) | Fiducial: wrong (%) |
+|---|---|---|--:|--:|--:|--:|--:|
+| lead II, ≤ −0.1 mV | past | 0–0.025 | 7,790 | 6,789 | 43.2 ± 3.6 | 51.0 ± 3.6 | 7.4 |
+| lead II, ≤ −0.1 mV | past | 0.025–0.05 | 5,859 | 5,366 | 28.1 ± 14.4 | 30.6 ± 1.4 | 0.4 |
+| lead II, ≤ −0.1 mV | past | ≥ 0.05 | 12,292 | 8,946 | 4.2 ± 4.2 | 3.2 ± 0.4 | 0.1 |
+| lead II, ≤ −0.1 mV | not past | 0–0.025 | 11,411 | 9,639 | 29.8 ± 4.1 | 34.0 ± 6.7 | 42.9 |
+| lead II, ≤ −0.1 mV | not past | 0.025–0.05 | 11,212 | 9,203 | 9.4 ± 1.0 | 10.5 ± 4.6 | 23.4 |
+| lead II, ≤ −0.1 mV | not past | ≥ 0.05 | 62,219 | 49,429 | 0.2 ± 0.0 | 0.2 ± 0.1 | 2.9 |
+| lead V2, ≥ +0.1 mV | past | 0–0.025 | 17,211 | 13,568 | 37.6 ± 2.9 | 42.3 ± 4.1 | 87.2 |
+| lead V2, ≥ +0.1 mV | past | 0.025–0.05 | 10,637 | 8,394 | 37.9 ± 3.2 | 39.8 ± 4.3 | 51.7 |
+| lead V2, ≥ +0.1 mV | past | ≥ 0.05 | 10,393 | 7,895 | 20.1 ± 4.0 | 15.7 ± 2.8 | 37.6 |
+| lead V2, ≥ +0.1 mV | not past | 0–0.025 | 21,030 | 16,227 | 58.3 ± 2.7 | 46.6 ± 2.5 | 5.6 |
+| lead V2, ≥ +0.1 mV | not past | 0.025–0.05 | 16,659 | 10,908 | 33.1 ± 3.6 | 20.9 ± 1.0 | 2.4 |
+| lead V2, ≥ +0.1 mV | not past | ≥ 0.05 | 18,545 | 13,891 | 12.1 ± 0.3 | 8.9 ± 1.9 | 0.1 |
+
+### (b) All windows: missed and false rates
+
+Missed = missed / n past; false = false / (n − n past). Past, no value: labelled windows past the threshold without a Fiducial value (skipped by the FSM, not counted as missed).
+
+| Criterion | Pipeline | n | n past | Missed (%) | False (%) | Past, no value |
+|---|---|--:|--:|--:|--:|--:|
+| lead II, ≤ −0.1 mV | Learned-1L (pretrained) | 110,783 | 25,941 | 21.3 ± 4.4 | 5.4 ± 0.7 | – |
+| lead II, ≤ −0.1 mV | Learned-2L (pretrained) | 110,783 | 25,941 | 23.7 ± 1.1 | 6.1 ± 1.6 | – |
+| lead II, ≤ −0.1 mV | Fiducial | 89,372 | 21,101 | 2.5 | 11.3 | 4,840 |
+| lead V2, ≥ +0.1 mV | Learned-1L (pretrained) | 94,475 | 38,241 | 32.9 ± 1.6 | 35.6 ± 2.1 | – |
+| lead V2, ≥ +0.1 mV | Learned-2L (pretrained) | 94,475 | 38,241 | 34.4 ± 3.3 | 26.5 ± 1.2 | – |
+| lead V2, ≥ +0.1 mV | Fiducial | 70,883 | 29,857 | 64.1 | 2.9 | 8,384 |
+<!-- /t14_near_threshold -->
+
+<!-- t14_tp_fn -->
+## T14 §5.6 table 3. Detected vs missed episodes (baseline)
+
+Generated 2026-12-02 12:44:39 by `src/scripts/final/fin_step7_t14.py` (VM) from `step7_t11/part2a_episodes_all.csv` (TP, FN, label persists, persistence; = T11d) and `step7_t12/partD1_summary.csv` (criterion columns; = T12f). Thesis label `tab:r-tp-fn`.
+
+Baseline. All 101 gold-standard episodes (II 69, V2 32), outcome from the stored tier-1 alarm files (= T5c). FN, label persists: FN episodes in which the window labels stay past the episode's threshold for the criterion's duration (T11d "FN where label reaches"). FN persistence: median over FN episodes of the estimate's longest run past the threshold inside the episode, 10 s × (consecutive windows − 1), windows without a value skipped. Right part: the dominant criterion only (lead II ≤ −0.1 mV · 1 min, 65 episodes; lead V2 ≥ +0.1 mV · 10 min, 30 episodes): TP / FN count, median depth = median over episodes of the median signed label distance past the threshold (positive = past), median near share = share of the episode's labelled windows within 0.025 mV of the threshold. Learned: per-seed value, mean ± SD over S1–S3 (one number when the seeds agree).
+
+| Lead | Pipeline | TP | FN | FN, label persists | FN persistence (s) | Criterion TP / FN | Depth TP (mV) | Depth FN (mV) | Near share TP | Near share FN |
+|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| II | Learned-1L (pretrained) | 54.0 ± 1.0 | 15.0 ± 1.0 | 13.0 ± 1.0 | 22 ± 3 | 51.0 ± 1.0 / 14.0 ± 1.0 | 0.008 | 0.001 ± 0.002 | 0.55 ± 0.00 | 0.60 ± 0.02 |
+| II | Learned-2L (pretrained) | 56.0 ± 2.0 | 13.0 ± 2.0 | 12.0 ± 2.0 | 10 ± 10 | 53.0 ± 2.0 / 12.0 ± 2.0 | 0.008 | 0.000 ± 0.003 | 0.56 ± 0.01 | 0.55 ± 0.02 |
+| II | Fiducial | 64.0 | 5.0 | 5.0 | 0 | 63.0 / 2.0 | 0.008 | -0.006 | 0.56 | 0.75 |
+| V2 | Learned-1L (pretrained) | 20.7 ± 1.2 | 11.3 ± 1.2 | 11.3 ± 1.2 | 42 ± 25 | 18.7 ± 1.2 / 11.3 ± 1.2 | 0.026 ± 0.000 | 0.006 | 0.44 ± 0.01 | 0.74 |
+| V2 | Learned-2L (pretrained) | 21.3 ± 0.6 | 10.7 ± 0.6 | 10.7 ± 0.6 | 107 ± 60 | 19.3 ± 0.6 / 10.7 ± 0.6 | 0.026 | 0.011 ± 0.004 | 0.47 ± 0.02 | 0.65 ± 0.07 |
+| V2 | Fiducial | 8.0 | 24.0 | 24.0 | 20 | 7.0 / 23.0 | 0.036 | 0.021 | 0.25 | 0.55 |
+<!-- /t14_tp_fn -->
+
+<!-- t14_fp -->
+## T14 §5.6 text numbers: false positives and the ≥ +0.2 mV criterion (baseline)
+
+Generated 2026-12-02 12:44:39 by `src/scripts/final/fin_step7_t14.py` (VM). Text numbers only (no thesis table). Learned: mean ± SD over S1–S3 (one number when the seeds agree).
+
+### FP alarms (T11f)
+
+Source: `step7_t11/part2b_fp_alarms_all.csv` (condition clean). Share = fraction of the alarm's labelled windows whose baseline label meets the alarm's criterion; per-seed median over the FP alarms.
+
+| lead | pipeline | FP | median share label meets |
+|---|---|--:|--:|
+| II | Learned-1L (pretrained) | 27.3 ± 4.0 | 0.032 ± 0.029 |
+| II | Learned-2L (pretrained) | 21.3 ± 1.5 | 0.042 ± 0.025 |
+| II | Fiducial | 23.0 | 0.033 |
+| V2 | Learned-1L (pretrained) | 10.3 ± 1.2 | 0.001 ± 0.001 |
+| V2 | Learned-2L (pretrained) | 8.3 ± 1.5 | 0.016 ± 0.026 |
+| V2 | Fiducial | 3.0 | 0.000 |
+
+### s20061 lead V2 (no gold-standard episode; T12h)
+
+Source: `step7_t12/partD3_fp_per_pair_all.csv` (condition clean; a seed with no FP row counts as 0).
+
+| pipeline | FP | total FP duration (s) |
+|---|--:|--:|
+| Learned-1L (pretrained) | 8.0 ± 1.0 | 50250 ± 8829 |
+| Learned-2L (pretrained) | 6.7 ± 1.2 | 49677 ± 19946 |
+| Fiducial | 0.0 | 0 |
+
+### The ≥ +0.2 mV · 1 min criterion (T11a; T11 part 2c)
+
+Crossing windows: source `step7_t11/part1_crossing_all.csv` (condition clean, region all, threshold ge0.2). Missed rate = windows with a value whose label is ≥ +0.2 mV and whose estimate is not, over windows with a value whose label is ≥ +0.2 mV.
+
+| lead | pipeline | windows with label ≥ +0.2 mV (with a value) | missed rate % | label ≥ +0.2 mV, no value |
+|---|---|--:|--:|--:|
+| II | Learned-1L (pretrained) | 1,005 | 100.0 | – |
+| II | Learned-2L (pretrained) | 1,005 | 100.0 | – |
+| II | Fiducial | 975 | 100.0 | 30 |
+| V2 | Learned-1L (pretrained) | 2,582 | 99.7 ± 0.1 | – |
+| V2 | Learned-2L (pretrained) | 2,582 | 100.0 ± 0.0 | – |
+| V2 | Fiducial | 2,317 | 99.7 | 265 |
+
+Episodes with the ≥ +0.2 mV · 1 min criterion and their credited alarm (source `step7_t11/part2c_tp_alarms_all.csv`, condition clean; episode counts from `part2a_episodes_all.csv`). Onset delay = alarm onset − episode onset (s), range over the credited alarms of all seeds.
+
+| lead | episodes | pipeline | detected (per seed) | criterion of the credited alarm | onset delay range (s) |
+|---|--:|---|---|---|---|
+| II | 1 | Learned-1L (pretrained) | 1 / 1 / 1 | ≥ +0.1 mV · 10 min | 1,797 to 2,547 |
+| II | 1 | Learned-2L (pretrained) | 1 / 1 / 1 | ≥ +0.1 mV · 10 min | 377 to 2,547 |
+| II | 1 | Fiducial | 0 | – | – |
+| V2 | 2 | Learned-1L (pretrained) | 2 / 2 / 2 | ≥ +0.1 mV · 10 min | 240 to 30,477 |
+| V2 | 2 | Learned-2L (pretrained) | 2 / 2 / 2 | ≥ +0.1 mV · 10 min | 150 to 1,007 |
+| V2 | 2 | Fiducial | 1 | ≥ +0.1 mV · 10 min | 1,257 to 1,257 |
+<!-- /t14_fp -->
+
+<!-- t14_text -->
+## T14 single numbers quoted in the text (baseline)
+
+Generated 2026-12-02 12:44:39 by `src/scripts/final/fin_step7_t14.py` (VM). Learned: mean ± SD over S1–S3 (one number when the seeds agree).
+
+### Pretrained vs supervised-only, lead II ≤ −0.1 mV (T11a, T11d)
+
+Sources: `step7_t11/part1_crossing_all.csv` (clean, region all, II, le-0.1; missed rate = missed / windows with label ≤ −0.1 mV) and `step7_t11/part2a_episodes_all.csv` (clean, lead II, all 69 episodes).
+
+| pipeline | missed rate % (≤ −0.1 mV windows) | lead II FN (of 69) |
+|---|--:|--:|
+| Learned-1L (pretrained) | 21.3 ± 4.4 | 15.0 ± 1.0 |
+| Learned-1L (supervised-only) | 26.7 ± 2.6 | 22.3 ± 3.8 |
+| Learned-2L (pretrained) | 23.7 ± 1.1 | 13.0 ± 2.0 |
+| Learned-2L (supervised-only) | 34.7 ± 1.2 | 19.3 ± 2.1 |
+
+### Fiducial lead V2 timing (T11g)
+
+Source: `step7_t11/part2c_tp_alarms_all.csv` (clean, Fiducial, V2): the credited alarm of each detected episode.
+
+- Detected V2 episodes: 8; median onset delay (alarm onset − episode onset) +1,120 s; median offset difference (alarm end − episode end) -8,473 s.
+
+### Where the |ref| ≥ 0.20 mV windows are (T12b)
+
+Source: `step7_t12/partB_ge020_share_by_record.csv`. Top 3 records per lead.
+
+| lead | record | windows with \|ref\| ≥ 0.20 mV | share of the lead's % |
+|---|---|--:|--:|
+| II | s20221 | 6,512 | 69.8 |
+| II | s20131 | 1,320 | 14.2 |
+| II | s20201 | 1,062 | 11.4 |
+| II | top 3 together | 8,894 of 9,328 | 95.3 |
+| V2 | s20141 | 2,393 | 92.6 |
+| V2 | s20201 | 143 | 5.5 |
+| V2 | s20211 | 34 | 1.3 |
+| V2 | top 3 together | 2,570 of 2,583 | 99.5 |
+
+### Detection of the s20221 lead II and s20141 lead V2 episodes (T12d)
+
+Source: `step7_t12/partB_per_pair_all.csv` (baseline). TP / FN per seed.
+
+| pair | GS episodes | pipeline | TP (S1 / S2 / S3) | FN (S1 / S2 / S3) |
+|---|--:|---|---|---|
+| s20221 II | 5 | Learned-1L (pretrained) | 5 / 5 / 5 | 0 / 0 / 0 |
+| s20221 II | 5 | Learned-2L (pretrained) | 5 / 5 / 5 | 0 / 0 / 0 |
+| s20221 II | 5 | Fiducial | 5 | 0 |
+| s20141 V2 | 3 | Learned-1L (pretrained) | 3 / 3 / 3 | 0 / 0 / 0 |
+| s20141 V2 | 3 | Learned-2L (pretrained) | 3 / 3 / 3 | 0 / 0 / 0 |
+| s20141 V2 | 3 | Fiducial | 2 | 1 |
+<!-- /t14_text -->
+
+<!-- t14_appendix_gating -->
+## T14 Appendix: gating 2 × 2 (supplementary)
+
+Generated 2026-12-02 12:44:39 by `src/scripts/final/fin_step7_t14.py` (VM) from `Tasks/final/runs/step7_t13/` (T13). Supplementary analysis for the appendix only (DECISIONS.md 2026-12-02): the "baseline gated" condition appears in no main-text alarm table. Seed-42 contamination log; gates at the learned grid anchor in the window tables (one window set for every pipeline).
+
+### T13a. Burst overlap (`tab:appx-gating-burst`)
+
+Labelled set A windows, excluded record–lead pairs not scored, 15 records (II 14 pairs, V2 12). Full = the 10 s window lies entirely inside an added burst; partial = 0 < overlap < 10 s; none = no overlap. Source `partA1_burst_overlap.csv` (= T13a).
+
+| Lead | Windows | Full | Partial | None |
+|---|--:|--:|--:|--:|
+| II | 110,783 | 14,754 (13.3 %) | 2,152 (1.9 %) | 93,877 (84.7 %) |
+| V2 | 94,475 | 12,586 (13.3 %) | 1,834 (1.9 %) | 80,055 (84.7 %) |
+
+### T13b. Burst overlap × artifact gate (`tab:appx-gating-burst-artgate`)
+
+Labelled set A windows, excluded record–lead pairs not scored, 15 records (II 14 pairs, V2 12). Artifact gate = the thesis gate (6 dB SQI from rodrigues2021 R-peaks of the artifact signal, learned grid anchor; no SQI = not kept). Source `partA2_burst_x_artgate.csv` (= T13b).
+
+| Lead | Burst overlap | Windows | Kept | Rejected | Rejected (%) |
+|---|---|--:|--:|--:|--:|
+| II | full | 14,754 | 11 | 14,743 | 99.9 |
+| II | partial | 2,152 | 528 | 1,624 | 75.5 |
+| II | none | 93,877 | 86,168 | 7,709 | 8.2 |
+| II | all | 110,783 | 86,707 | 24,076 | 21.7 |
+| V2 | full | 12,586 | 1,801 | 10,785 | 85.7 |
+| V2 | partial | 1,834 | 770 | 1,064 | 58.0 |
+| V2 | none | 80,055 | 70,133 | 9,922 | 12.4 |
+| V2 | all | 94,475 | 72,704 | 21,771 | 23.0 |
+
+### T13c. Baseline gate × artifact gate (`tab:appx-gating-base-artgate`)
+
+Labelled set A windows, excluded record–lead pairs not scored, 15 records (II 14 pairs, V2 12). Baseline gate = the same SQI and threshold on the baseline (original) signal with the rodrigues2021 R-peaks of the baseline signal, same anchor. Sources `partA3_basegate_x_artgate.csv` (all) and `partA3_by_burst.csv` (= T13c).
+
+| Lead | Burst overlap | Windows | Base kept, art kept | Base kept, art rejected | Base rejected, art kept | Base rejected, art rejected | Baseline gate rejects |
+|---|---|--:|--:|--:|--:|--:|--:|
+| II | all | 110,783 | 86,707 | 16,791 | 0 | 7,285 | 7,285 (6.6 %) |
+| II | full | 14,754 | 11 | 13,854 | 0 | 889 | 889 (6.0 %) |
+| II | partial | 2,152 | 528 | 1,492 | 0 | 132 | 132 (6.1 %) |
+| II | none | 93,877 | 86,168 | 1,445 | 0 | 6,264 | 6,264 (6.7 %) |
+| V2 | all | 94,475 | 72,703 | 10,851 | 1 | 10,920 | 10,921 (11.6 %) |
+| V2 | full | 12,586 | 1,800 | 9,277 | 1 | 1,508 | 1,509 (12.0 %) |
+| V2 | partial | 1,834 | 770 | 856 | 0 | 208 | 208 (11.3 %) |
+| V2 | none | 80,055 | 70,133 | 718 | 0 | 9,204 | 9,204 (11.5 %) |
+
+### T13d. Per record–lead pair (`tab:appx-gating-per-pair`)
+
+Labelled set A windows, excluded record–lead pairs not scored, 15 records (II 14 pairs, V2 12). No SQI = the baseline SQI is undefined (fewer than 3 usable beats in the 30 s look-back, or the look-back starts before the record); those windows are rejected. Source `partA4_per_pair.csv` (= T13d).
+
+| Lead | Record | Windows | Baseline gate rejects | % | Of which no SQI | Artifact gate rejects | %  |
+|---|---|--:|--:|--:|--:|--:|--:|
+| II | s20011 | 8,229 | 1 | 0.0 | 0 | 1,288 | 15.7 |
+| II | s20051 | 7,668 | 272 | 3.5 | 0 | 1,488 | 19.4 |
+| II | s20061 | 8,166 | 74 | 0.9 | 0 | 1,388 | 17.0 |
+| II | s20071 | 7,583 | 45 | 0.6 | 0 | 1,260 | 16.6 |
+| II | s20081 | 8,205 | 1,490 | 18.2 | 0 | 2,627 | 32.0 |
+| II | s20101 | 7,212 | 2,118 | 29.4 | 0 | 2,994 | 41.5 |
+| II | s20111 | 7,979 | 476 | 6.0 | 0 | 1,704 | 21.4 |
+| II | s20131 | 7,458 | 26 | 0.3 | 0 | 1,210 | 16.2 |
+| II | s20141 | 7,839 | 106 | 1.4 | 0 | 1,364 | 17.4 |
+| II | s20201 | 7,545 | 615 | 8.2 | 0 | 1,769 | 23.4 |
+| II | s20211 | 8,292 | 940 | 11.3 | 0 | 2,115 | 25.5 |
+| II | s20221 | 7,794 | 929 | 11.9 | 0 | 2,045 | 26.2 |
+| II | s20231 | 8,409 | 167 | 2.0 | 0 | 1,474 | 17.5 |
+| II | s20241 | 8,404 | 26 | 0.3 | 0 | 1,350 | 16.1 |
+| V2 | s20011 | 8,229 | 200 | 2.4 | 0 | 948 | 11.5 |
+| V2 | s20051 | 7,668 | 15 | 0.2 | 0 | 1,214 | 15.8 |
+| V2 | s20061 | 8,166 | 2,566 | 31.4 | 0 | 3,482 | 42.6 |
+| V2 | s20071 | 7,582 | 1,175 | 15.5 | 0 | 2,134 | 28.1 |
+| V2 | s20091 | 8,096 | 563 | 7.0 | 0 | 1,521 | 18.8 |
+| V2 | s20101 | 7,213 | 1,954 | 27.1 | 0 | 2,620 | 36.3 |
+| V2 | s20111 | 7,979 | 255 | 3.2 | 0 | 1,450 | 18.2 |
+| V2 | s20131 | 7,458 | 2,178 | 29.2 | 0 | 3,011 | 40.4 |
+| V2 | s20141 | 7,839 | 513 | 6.5 | 0 | 1,343 | 17.1 |
+| V2 | s20201 | 7,545 | 34 | 0.5 | 0 | 569 | 7.5 |
+| V2 | s20211 | 8,292 | 1,082 | 13.0 | 0 | 2,173 | 26.2 |
+| V2 | s20231 | 8,408 | 386 | 4.6 | 0 | 1,306 | 15.5 |
+
+### T13f. Estimation error, 2 × 2 (`tab:appx-gating-mae`)
+
+Labelled set A windows, excluded record–lead pairs not scored, 15 records (II 14 pairs, V2 12). Estimates against the baseline labels. Baseline ungated = T1; artifact ungated, gated and burst full = T4. Baseline gated: baseline estimates on the windows the baseline gate keeps. Supplementary last row: baseline estimates on the windows the artifact gate keeps. n = windows with a value (Fiducial: its own). Learned: mean ± SD over S1–S3 (one number when the seeds agree). Source `partB_error_2x2_all.csv` (= T13f).
+
+| Lead | Pipeline | Signal | Condition | Windows | n | MAE (mV) | Bias (mV) | RMSE (mV) |
+|---|---|---|---|--:|--:|--:|--:|--:|
+| II | Fiducial | baseline | ungated | 110,783 | 89,372 | 0.0346 | -0.0309 | 0.0638 |
+| II | Fiducial | baseline | gated (baseline gate) | 103,498 | 82,985 | 0.0340 | -0.0307 | 0.0624 |
+| II | Fiducial | artifact | ungated | 110,783 | 91,875 | 0.0666 | -0.0444 | 0.1419 |
+| II | Fiducial | artifact | gated | 86,707 | 69,532 | 0.0341 | -0.0307 | 0.0626 |
+| II | Fiducial | artifact | ungated, burst full | 14,754 | 14,202 | 0.2339 | -0.1158 | 0.3228 |
+| II | Fiducial | artifact | ungated, burst partial | 2,152 | 1,934 | 0.0921 | -0.0503 | 0.1775 |
+| II | Fiducial | artifact | ungated, burst none | 93,877 | 75,739 | 0.0346 | -0.0309 | 0.0640 |
+| II | Fiducial | baseline | on artifact-gate-kept windows (supplementary) | 86,707 | 69,506 | 0.0340 | -0.0307 | 0.0624 |
+| II | Learned-1L (pretrained) | baseline | ungated | 110,783 | 110,783 | 0.0288 ± 0.0003 | 0.0033 ± 0.0010 | 0.0429 ± 0.0005 |
+| II | Learned-1L (pretrained) | baseline | gated (baseline gate) | 103,498 | 103,498 | 0.0287 ± 0.0004 | 0.0026 ± 0.0009 | 0.0430 ± 0.0005 |
+| II | Learned-1L (pretrained) | artifact | ungated | 110,783 | 110,783 | 0.0349 ± 0.0003 | 0.0015 ± 0.0018 | 0.0529 ± 0.0003 |
+| II | Learned-1L (pretrained) | artifact | gated | 86,707 | 86,707 | 0.0288 ± 0.0004 | 0.0026 ± 0.0009 | 0.0431 ± 0.0005 |
+| II | Learned-1L (pretrained) | artifact | ungated, burst full | 14,754 | 14,754 | 0.0729 ± 0.0012 | -0.0101 ± 0.0073 | 0.0937 ± 0.0009 |
+| II | Learned-1L (pretrained) | artifact | ungated, burst partial | 2,152 | 2,152 | 0.0403 ± 0.0003 | 0.0037 ± 0.0035 | 0.0577 ± 0.0007 |
+| II | Learned-1L (pretrained) | artifact | ungated, burst none | 93,877 | 93,877 | 0.0288 ± 0.0003 | 0.0033 ± 0.0010 | 0.0429 ± 0.0005 |
+| II | Learned-1L (pretrained) | baseline | on artifact-gate-kept windows (supplementary) | 86,707 | 86,707 | 0.0287 ± 0.0004 | 0.0026 ± 0.0009 | 0.0431 ± 0.0005 |
+| II | Learned-2L (pretrained) | baseline | ungated | 110,783 | 110,783 | 0.0290 ± 0.0018 | 0.0020 ± 0.0023 | 0.0444 ± 0.0016 |
+| II | Learned-2L (pretrained) | baseline | gated (baseline gate) | 103,498 | 103,498 | 0.0292 ± 0.0018 | 0.0021 ± 0.0022 | 0.0449 ± 0.0016 |
+| II | Learned-2L (pretrained) | artifact | ungated | 110,783 | 110,783 | 0.0352 ± 0.0015 | 0.0044 ± 0.0022 | 0.0544 ± 0.0010 |
+| II | Learned-2L (pretrained) | artifact | gated | 86,707 | 86,707 | 0.0292 ± 0.0018 | 0.0022 ± 0.0022 | 0.0450 ± 0.0016 |
+| II | Learned-2L (pretrained) | artifact | ungated, burst full | 14,754 | 14,754 | 0.0742 ± 0.0006 | 0.0193 ± 0.0022 | 0.0958 ± 0.0007 |
+| II | Learned-2L (pretrained) | artifact | ungated, burst partial | 2,152 | 2,152 | 0.0406 ± 0.0010 | 0.0073 ± 0.0033 | 0.0593 ± 0.0004 |
+| II | Learned-2L (pretrained) | artifact | ungated, burst none | 93,877 | 93,877 | 0.0289 ± 0.0018 | 0.0020 ± 0.0023 | 0.0444 ± 0.0016 |
+| II | Learned-2L (pretrained) | baseline | on artifact-gate-kept windows (supplementary) | 86,707 | 86,707 | 0.0292 ± 0.0018 | 0.0021 ± 0.0022 | 0.0449 ± 0.0016 |
+| V2 | Fiducial | baseline | ungated | 94,475 | 70,883 | 0.0441 | -0.0415 | 0.0587 |
+| V2 | Fiducial | baseline | gated (baseline gate) | 83,554 | 61,682 | 0.0429 | -0.0411 | 0.0560 |
+| V2 | Fiducial | artifact | ungated | 94,475 | 73,823 | 0.0462 | -0.0419 | 0.0608 |
+| V2 | Fiducial | artifact | gated | 72,704 | 53,999 | 0.0439 | -0.0420 | 0.0574 |
+| V2 | Fiducial | artifact | ungated, burst full | 12,586 | 12,147 | 0.0564 | -0.0439 | 0.0717 |
+| V2 | Fiducial | artifact | ungated, burst partial | 1,834 | 1,615 | 0.0486 | -0.0417 | 0.0639 |
+| V2 | Fiducial | artifact | ungated, burst none | 80,055 | 60,061 | 0.0440 | -0.0415 | 0.0582 |
+| V2 | Fiducial | baseline | on artifact-gate-kept windows (supplementary) | 72,704 | 53,496 | 0.0434 | -0.0417 | 0.0567 |
+| V2 | Learned-1L (pretrained) | baseline | ungated | 94,475 | 94,475 | 0.0355 ± 0.0003 | 0.0077 ± 0.0006 | 0.0444 ± 0.0002 |
+| V2 | Learned-1L (pretrained) | baseline | gated (baseline gate) | 83,554 | 83,554 | 0.0357 ± 0.0003 | 0.0064 ± 0.0007 | 0.0442 ± 0.0001 |
+| V2 | Learned-1L (pretrained) | artifact | ungated | 94,475 | 94,475 | 0.0354 ± 0.0002 | 0.0067 ± 0.0005 | 0.0447 ± 0.0000 |
+| V2 | Learned-1L (pretrained) | artifact | gated | 72,704 | 72,704 | 0.0359 ± 0.0003 | 0.0052 ± 0.0006 | 0.0445 ± 0.0001 |
+| V2 | Learned-1L (pretrained) | artifact | ungated, burst full | 12,586 | 12,586 | 0.0349 ± 0.0007 | 0.0005 ± 0.0007 | 0.0458 ± 0.0007 |
+| V2 | Learned-1L (pretrained) | artifact | ungated, burst partial | 1,834 | 1,834 | 0.0348 ± 0.0003 | 0.0050 ± 0.0003 | 0.0444 ± 0.0003 |
+| V2 | Learned-1L (pretrained) | artifact | ungated, burst none | 80,055 | 80,055 | 0.0355 ± 0.0003 | 0.0078 ± 0.0007 | 0.0445 ± 0.0002 |
+| V2 | Learned-1L (pretrained) | baseline | on artifact-gate-kept windows (supplementary) | 72,704 | 72,704 | 0.0357 ± 0.0003 | 0.0054 ± 0.0006 | 0.0444 ± 0.0001 |
+| V2 | Learned-2L (pretrained) | baseline | ungated | 94,475 | 94,475 | 0.0290 ± 0.0011 | 0.0020 ± 0.0007 | 0.0368 ± 0.0011 |
+| V2 | Learned-2L (pretrained) | baseline | gated (baseline gate) | 83,554 | 83,554 | 0.0295 ± 0.0011 | 0.0012 ± 0.0007 | 0.0373 ± 0.0012 |
+| V2 | Learned-2L (pretrained) | artifact | ungated | 94,475 | 94,475 | 0.0304 ± 0.0009 | -0.0007 ± 0.0005 | 0.0388 ± 0.0011 |
+| V2 | Learned-2L (pretrained) | artifact | gated | 72,704 | 72,704 | 0.0303 ± 0.0010 | -0.0004 ± 0.0006 | 0.0385 ± 0.0012 |
+| V2 | Learned-2L (pretrained) | artifact | ungated, burst full | 12,586 | 12,586 | 0.0391 ± 0.0012 | -0.0177 ± 0.0026 | 0.0496 ± 0.0015 |
+| V2 | Learned-2L (pretrained) | artifact | ungated, burst partial | 1,834 | 1,834 | 0.0321 ± 0.0009 | -0.0005 ± 0.0004 | 0.0408 ± 0.0011 |
+| V2 | Learned-2L (pretrained) | artifact | ungated, burst none | 80,055 | 80,055 | 0.0290 ± 0.0011 | 0.0020 ± 0.0007 | 0.0368 ± 0.0011 |
+| V2 | Learned-2L (pretrained) | baseline | on artifact-gate-kept windows (supplementary) | 72,704 | 72,704 | 0.0298 ± 0.0011 | 0.0002 ± 0.0006 | 0.0376 ± 0.0012 |
+
+### T13g. Alarms, both leads (`tab:appx-gating-alarms`)
+
+PROSE FSM, alarms of both leads, each scored against the gold-standard episodes of its own lead; counts pooled over the 26 evaluated record–lead pairs; 101 episodes. Baseline, artifact and gated: the stored tier-1 alarm files (= T5). Baseline gated (supplementary): baseline estimates through the same FSM call with each pipeline's own gate computed on the baseline signal. Learned: mean ± SD over S1–S3 (one number when the seeds agree). Source `partC_alarms_all.csv` scope union (= T13g).
+
+| Pipeline | Condition | TP | FP | FN | Redundant | P | R | F1 | Dur. Se | Dur. +P | IoU |
+|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Fiducial | baseline | 72.0 | 26.0 | 29.0 | 12.0 | 0.735 | 0.713 | 0.724 | 0.523 | 0.749 | 0.445 |
+| Fiducial | artifact | 67.0 | 51.0 | 34.0 | 13.0 | 0.568 | 0.663 | 0.612 | 0.462 | 0.719 | 0.392 |
+| Fiducial | gated | 66.0 | 21.0 | 35.0 | 7.0 | 0.759 | 0.653 | 0.702 | 0.526 | 0.763 | 0.452 |
+| Fiducial | baseline gated (supplementary) | 69.0 | 25.0 | 32.0 | 7.0 | 0.734 | 0.683 | 0.708 | 0.538 | 0.754 | 0.458 |
+| Learned-1L (pretrained) | baseline | 74.7 ± 0.6 | 37.7 ± 3.2 | 26.3 ± 0.6 | 18.0 ± 2.6 | 0.665 ± 0.018 | 0.739 ± 0.006 | 0.700 ± 0.007 | 0.738 ± 0.022 | 0.687 ± 0.028 | 0.552 ± 0.030 |
+| Learned-1L (pretrained) | artifact | 73.0 ± 1.0 | 46.3 ± 2.5 | 28.0 ± 1.0 | 72.7 ± 13.8 | 0.612 ± 0.010 | 0.723 ± 0.010 | 0.663 ± 0.002 | 0.614 ± 0.021 | 0.709 ± 0.019 | 0.491 ± 0.021 |
+| Learned-1L (pretrained) | gated | 75.3 ± 2.3 | 24.0 ± 4.6 | 25.7 ± 2.3 | 11.7 ± 2.5 | 0.760 ± 0.029 | 0.746 ± 0.023 | 0.752 ± 0.006 | 0.724 ± 0.020 | 0.660 ± 0.023 | 0.528 ± 0.025 |
+| Learned-1L (pretrained) | baseline gated (supplementary) | 75.7 ± 1.2 | 29.0 ± 4.6 | 25.3 ± 1.2 | 13.0 ± 3.5 | 0.724 ± 0.030 | 0.749 ± 0.011 | 0.736 ± 0.012 | 0.741 ± 0.022 | 0.654 ± 0.020 | 0.532 ± 0.024 |
+| Learned-2L (pretrained) | baseline | 77.3 ± 1.5 | 29.7 ± 2.3 | 23.7 ± 1.5 | 20.3 ± 0.6 | 0.723 ± 0.016 | 0.766 ± 0.015 | 0.744 ± 0.011 | 0.694 ± 0.034 | 0.720 ± 0.051 | 0.546 ± 0.033 |
+| Learned-2L (pretrained) | artifact | 73.3 ± 2.1 | 66.7 ± 18.1 | 27.7 ± 2.1 | 109.7 ± 1.5 | 0.530 ± 0.061 | 0.726 ± 0.021 | 0.610 ± 0.034 | 0.454 ± 0.022 | 0.780 ± 0.074 | 0.402 ± 0.027 |
+| Learned-2L (pretrained) | gated | 75.7 ± 1.2 | 20.0 ± 3.5 | 25.3 ± 1.2 | 14.7 ± 1.2 | 0.791 ± 0.032 | 0.749 ± 0.011 | 0.770 ± 0.021 | 0.670 ± 0.016 | 0.668 ± 0.022 | 0.503 ± 0.019 |
+| Learned-2L (pretrained) | baseline gated (supplementary) | 76.7 ± 0.6 | 21.7 ± 2.5 | 24.3 ± 0.6 | 13.7 ± 2.5 | 0.780 ± 0.020 | 0.759 ± 0.006 | 0.769 ± 0.011 | 0.709 ± 0.032 | 0.680 ± 0.023 | 0.532 ± 0.024 |
+| Learned-1L (supervised-only) | baseline | 63.7 ± 4.0 | 45.0 ± 4.6 | 37.3 ± 4.0 | 22.3 ± 3.8 | 0.586 ± 0.035 | 0.630 ± 0.040 | 0.607 ± 0.035 | 0.599 ± 0.014 | 0.689 ± 0.041 | 0.471 ± 0.025 |
+| Learned-1L (supervised-only) | artifact | 61.7 ± 4.7 | 62.0 ± 5.0 | 39.3 ± 4.7 | 121.0 ± 10.8 | 0.499 ± 0.030 | 0.611 ± 0.047 | 0.549 ± 0.035 | 0.442 ± 0.042 | 0.689 ± 0.033 | 0.369 ± 0.038 |
+| Learned-1L (supervised-only) | gated | 64.0 ± 4.4 | 21.7 ± 1.5 | 37.0 ± 4.4 | 13.0 ± 2.6 | 0.747 ± 0.026 | 0.634 ± 0.043 | 0.685 ± 0.036 | 0.577 ± 0.047 | 0.647 ± 0.034 | 0.439 ± 0.043 |
+| Learned-1L (supervised-only) | baseline gated (supplementary) | 66.3 ± 4.2 | 28.0 ± 2.6 | 34.7 ± 4.2 | 16.3 ± 2.1 | 0.703 ± 0.023 | 0.657 ± 0.041 | 0.679 ± 0.029 | 0.617 ± 0.018 | 0.656 ± 0.027 | 0.467 ± 0.023 |
+| Learned-2L (supervised-only) | baseline | 64.3 ± 2.5 | 30.3 ± 7.0 | 36.7 ± 2.5 | 20.7 ± 5.0 | 0.682 ± 0.055 | 0.637 ± 0.025 | 0.658 ± 0.033 | 0.465 ± 0.035 | 0.641 ± 0.019 | 0.369 ± 0.024 |
+| Learned-2L (supervised-only) | artifact | 62.3 ± 3.2 | 45.7 ± 2.5 | 38.7 ± 3.2 | 75.7 ± 8.6 | 0.577 ± 0.019 | 0.617 ± 0.032 | 0.596 ± 0.023 | 0.387 ± 0.041 | 0.656 ± 0.013 | 0.321 ± 0.030 |
+| Learned-2L (supervised-only) | gated | 63.3 ± 4.0 | 17.0 ± 3.0 | 37.7 ± 4.0 | 15.0 ± 4.6 | 0.789 ± 0.021 | 0.627 ± 0.040 | 0.698 ± 0.019 | 0.453 ± 0.056 | 0.595 ± 0.020 | 0.346 ± 0.039 |
+| Learned-2L (supervised-only) | baseline gated (supplementary) | 64.3 ± 3.2 | 19.7 ± 4.2 | 36.7 ± 3.2 | 16.3 ± 3.5 | 0.767 ± 0.035 | 0.637 ± 0.032 | 0.695 ± 0.019 | 0.470 ± 0.036 | 0.607 ± 0.012 | 0.360 ± 0.024 |
+
+### T13h. Alarms per lead (`tab:appx-gating-alarms-per-lead`)
+
+As T13g, per lead: lead II 69 episodes (14 pairs), lead V2 32 episodes (12 pairs). Source `partC_alarms_all.csv` scope II / V2 (= T13h).
+
+| Lead | Pipeline | Condition | TP | FP | FN | Redundant | P | R | F1 | Dur. Se | Dur. +P | IoU |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| II | Fiducial | baseline | 64.0 | 23.0 | 5.0 | 4.0 | 0.736 | 0.928 | 0.821 | 0.920 | 0.715 | 0.673 |
+| II | Fiducial | artifact | 61.0 | 48.0 | 8.0 | 7.0 | 0.560 | 0.884 | 0.685 | 0.908 | 0.706 | 0.659 |
+| II | Fiducial | gated | 59.0 | 18.0 | 10.0 | 3.0 | 0.766 | 0.855 | 0.808 | 0.906 | 0.729 | 0.678 |
+| II | Fiducial | baseline gated (supplementary) | 61.0 | 22.0 | 8.0 | 3.0 | 0.735 | 0.884 | 0.803 | 0.910 | 0.715 | 0.667 |
+| II | Learned-1L (pretrained) | baseline | 54.0 ± 1.0 | 27.3 ± 4.0 | 15.0 ± 1.0 | 13.7 ± 1.2 | 0.665 ± 0.032 | 0.783 ± 0.014 | 0.719 ± 0.018 | 0.851 ± 0.040 | 0.863 ± 0.038 | 0.751 ± 0.059 |
+| II | Learned-1L (pretrained) | artifact | 52.7 ± 1.2 | 35.7 ± 2.3 | 16.3 ± 1.2 | 65.7 ± 14.5 | 0.596 ± 0.014 | 0.763 ± 0.017 | 0.670 ± 0.010 | 0.663 ± 0.029 | 0.869 ± 0.028 | 0.603 ± 0.030 |
+| II | Learned-1L (pretrained) | gated | 55.3 ± 2.3 | 19.0 ± 2.6 | 13.7 ± 2.3 | 9.0 ± 1.0 | 0.745 ± 0.018 | 0.802 ± 0.033 | 0.772 ± 0.006 | 0.829 ± 0.022 | 0.841 ± 0.031 | 0.717 ± 0.039 |
+| II | Learned-1L (pretrained) | baseline gated (supplementary) | 55.3 ± 1.5 | 24.0 ± 2.6 | 13.7 ± 1.5 | 9.7 ± 1.5 | 0.698 ± 0.022 | 0.802 ± 0.022 | 0.746 ± 0.015 | 0.856 ± 0.042 | 0.840 ± 0.039 | 0.738 ± 0.060 |
+| II | Learned-2L (pretrained) | baseline | 56.0 ± 2.0 | 21.3 ± 1.5 | 13.0 ± 2.0 | 10.0 ± 2.0 | 0.724 ± 0.011 | 0.812 ± 0.029 | 0.765 ± 0.013 | 0.788 ± 0.038 | 0.807 ± 0.045 | 0.663 ± 0.041 |
+| II | Learned-2L (pretrained) | artifact | 54.3 ± 2.5 | 46.7 ± 11.7 | 14.7 ± 2.5 | 86.3 ± 2.3 | 0.542 ± 0.049 | 0.787 ± 0.036 | 0.641 ± 0.024 | 0.578 ± 0.027 | 0.825 ± 0.045 | 0.513 ± 0.006 |
+| II | Learned-2L (pretrained) | gated | 55.0 ± 1.0 | 16.7 ± 3.1 | 14.0 ± 1.0 | 8.0 ± 1.0 | 0.769 ± 0.029 | 0.797 ± 0.014 | 0.782 ± 0.009 | 0.776 ± 0.021 | 0.794 ± 0.035 | 0.645 ± 0.024 |
+| II | Learned-2L (pretrained) | baseline gated (supplementary) | 55.0 ± 1.0 | 19.0 ± 3.0 | 14.0 ± 1.0 | 7.7 ± 2.5 | 0.744 ± 0.027 | 0.797 ± 0.014 | 0.769 ± 0.008 | 0.798 ± 0.040 | 0.798 ± 0.039 | 0.664 ± 0.041 |
+| V2 | Fiducial | baseline | 8.0 | 3.0 | 24.0 | 8.0 | 0.727 | 0.250 | 0.372 | 0.173 | 0.965 | 0.172 |
+| V2 | Fiducial | artifact | 6.0 | 3.0 | 26.0 | 6.0 | 0.667 | 0.188 | 0.293 | 0.070 | 0.917 | 0.069 |
+| V2 | Fiducial | gated | 7.0 | 3.0 | 25.0 | 4.0 | 0.700 | 0.219 | 0.333 | 0.190 | 0.952 | 0.188 |
+| V2 | Fiducial | baseline gated (supplementary) | 8.0 | 3.0 | 24.0 | 4.0 | 0.727 | 0.250 | 0.372 | 0.211 | 0.956 | 0.209 |
+| V2 | Learned-1L (pretrained) | baseline | 20.7 ± 1.2 | 10.3 ± 1.2 | 11.3 ± 1.2 | 4.3 ± 2.1 | 0.667 ± 0.022 | 0.646 ± 0.036 | 0.656 ± 0.021 | 0.638 ± 0.017 | 0.555 ± 0.032 | 0.422 ± 0.026 |
+| V2 | Learned-1L (pretrained) | artifact | 20.3 ± 0.6 | 10.7 ± 1.5 | 11.7 ± 0.6 | 7.0 ± 1.7 | 0.657 ± 0.039 | 0.635 ± 0.018 | 0.646 ± 0.028 | 0.571 ± 0.015 | 0.597 ± 0.015 | 0.412 ± 0.015 |
+| V2 | Learned-1L (pretrained) | gated | 20.0 | 5.0 ± 2.0 | 12.0 | 2.7 ± 1.5 | 0.803 ± 0.064 | 0.625 | 0.702 ± 0.025 | 0.632 ± 0.026 | 0.529 ± 0.030 | 0.405 ± 0.028 |
+| V2 | Learned-1L (pretrained) | baseline gated (supplementary) | 20.3 ± 0.6 | 5.0 ± 2.0 | 11.7 ± 0.6 | 3.3 ± 2.1 | 0.806 ± 0.064 | 0.635 ± 0.018 | 0.710 ± 0.028 | 0.639 ± 0.026 | 0.518 ± 0.034 | 0.401 ± 0.030 |
+| V2 | Learned-2L (pretrained) | baseline | 21.3 ± 0.6 | 8.3 ± 1.5 | 10.7 ± 0.6 | 10.3 ± 2.1 | 0.721 ± 0.031 | 0.667 ± 0.018 | 0.692 ± 0.007 | 0.611 ± 0.032 | 0.642 ± 0.052 | 0.455 ± 0.025 |
+| V2 | Learned-2L (pretrained) | artifact | 19.0 ± 1.0 | 20.0 ± 7.2 | 13.0 ± 1.0 | 23.3 ± 2.5 | 0.499 ± 0.104 | 0.594 ± 0.031 | 0.539 ± 0.065 | 0.346 ± 0.043 | 0.724 ± 0.121 | 0.306 ± 0.053 |
+| V2 | Learned-2L (pretrained) | gated | 20.7 ± 2.1 | 3.3 ± 2.3 | 11.3 ± 2.1 | 6.7 ± 0.6 | 0.865 ± 0.083 | 0.646 ± 0.065 | 0.738 ± 0.061 | 0.577 ± 0.024 | 0.563 ± 0.017 | 0.399 ± 0.019 |
+| V2 | Learned-2L (pretrained) | baseline gated (supplementary) | 21.7 ± 1.2 | 2.7 ± 0.6 | 10.3 ± 1.2 | 6.0 | 0.891 ± 0.020 | 0.677 ± 0.036 | 0.769 ± 0.022 | 0.631 ± 0.027 | 0.584 ± 0.011 | 0.435 ± 0.014 |
+<!-- /t14_appendix_gating -->
+
+<!-- t14_appendix_records -->
+## T14 Appendix: per record–lead pair (baseline)
+
+Generated 2026-12-02 12:44:39 by `src/scripts/final/fin_step7_t14.py` (VM) from `Tasks/final/runs/step7_t12/` (T12, baseline rows only). The 26 evaluated record–lead pairs (II 14, V2 12); excluded pairs not scored. Learned: mean ± SD over S1–S3 (one number when the seeds agree).
+
+### T12b. Reference and gold standard (`tab:appx-records-reference`)
+
+Reference = the window label (median expert ST of the window's beats); |ref| statistics over the labelled windows. Share = the pair's share of all the lead's |ref| ≥ 0.20 mV windows. Fiducial coverage = share of labelled windows with a Fiducial value (learned: 100 %). Sources `partB_per_pair_all.csv` and `partB_ge020_share_by_record.csv` (= T12b).
+
+| Lead | Record | Labelled windows | \|ref\| median (mV) | \|ref\| p95 (mV) | \|ref\| max (mV) | n \|ref\| ≥ 0.10 | n \|ref\| ≥ 0.20 | Share of lead's \|ref\| ≥ 0.20 (%) | GS episodes | Fiducial coverage (%) |
+|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| II | s20011 | 8,229 | 0.097 | 0.170 | 0.357 | 3,906 | 154 | 1.7 | 4 | 72.0 |
+| II | s20051 | 7,668 | 0.032 | 0.094 | 0.211 | 225 | 1 | 0.0 | 3 | 98.4 |
+| II | s20061 | 8,166 | 0.022 | 0.096 | 0.218 | 351 | 1 | 0.0 | 6 | 97.3 |
+| II | s20071 | 7,583 | 0.027 | 0.054 | 0.191 | 70 | 0 | 0.0 | 1 | 82.6 |
+| II | s20081 | 8,205 | 0.094 | 0.160 | 0.265 | 3,732 | 35 | 0.4 | 5 | 88.8 |
+| II | s20101 | 7,212 | 0.077 | 0.113 | 0.202 | 985 | 1 | 0.0 | 10 | 98.9 |
+| II | s20111 | 7,979 | 0.043 | 0.125 | 0.318 | 768 | 53 | 0.6 | 7 | 22.4 |
+| II | s20131 | 7,458 | 0.140 | 0.283 | 0.832 | 6,102 | 1,320 | 14.2 | 8 | 98.6 |
+| II | s20141 | 7,839 | 0.081 | 0.109 | 0.223 | 1,073 | 2 | 0.0 | 1 | 88.2 |
+| II | s20201 | 7,545 | 0.088 | 0.232 | 0.285 | 3,096 | 1,062 | 11.4 | 13 | 70.2 |
+| II | s20211 | 8,292 | 0.042 | 0.087 | 0.192 | 121 | 0 | 0.0 | 2 | 98.9 |
+| II | s20221 | 7,794 | 0.301 | 0.404 | 0.487 | 7,488 | 6,512 | 69.8 | 5 | 60.4 |
+| II | s20231 | 8,409 | 0.020 | 0.141 | 0.365 | 492 | 187 | 2.0 | 2 | 99.0 |
+| II | s20241 | 8,404 | 0.035 | 0.081 | 0.192 | 171 | 0 | 0.0 | 2 | 55.9 |
+| V2 | s20011 | 8,229 | 0.060 | 0.104 | 0.240 | 577 | 4 | 0.2 | 2 | 95.8 |
+| V2 | s20051 | 7,668 | 0.023 | 0.048 | 0.059 | 0 | 0 | 0.0 | 0 | 79.7 |
+| V2 | s20061 | 8,166 | 0.071 | 0.103 | 0.130 | 636 | 0 | 0.0 | 0 | 98.0 |
+| V2 | s20071 | 7,582 | 0.110 | 0.143 | 0.179 | 6,294 | 0 | 0.0 | 5 | 73.0 |
+| V2 | s20091 | 8,096 | 0.092 | 0.131 | 0.229 | 2,332 | 7 | 0.3 | 3 | 98.9 |
+| V2 | s20101 | 7,213 | 0.055 | 0.093 | 0.143 | 178 | 0 | 0.0 | 0 | 59.7 |
+| V2 | s20111 | 7,979 | 0.085 | 0.124 | 0.202 | 1,935 | 1 | 0.0 | 5 | 62.5 |
+| V2 | s20131 | 7,458 | 0.065 | 0.099 | 0.182 | 367 | 0 | 0.0 | 0 | 34.5 |
+| V2 | s20141 | 7,839 | 0.175 | 0.234 | 0.288 | 7,271 | 2,393 | 92.6 | 3 | 91.2 |
+| V2 | s20201 | 7,545 | 0.129 | 0.183 | 0.242 | 5,367 | 143 | 5.5 | 2 | 22.0 |
+| V2 | s20211 | 8,292 | 0.119 | 0.175 | 0.675 | 5,905 | 34 | 1.3 | 8 | 84.8 |
+| V2 | s20231 | 8,408 | 0.123 | 0.160 | 0.240 | 7,382 | 1 | 0.0 | 4 | 90.9 |
+
+### T12c (1). Error: MAE and bias (`tab:appx-records-error`)
+
+Windows with a value. Slope = OLS of estimate on reference; r = Pearson. No pair has an undefined slope or r. Source `partB_per_pair_all.csv` (= T12c).
+
+| Lead | Record | ref SD (mV) | Fiducial: MAE (mV) | Fiducial: bias (mV) | Learned-1L (pretrained): MAE (mV) | Learned-1L (pretrained): bias (mV) | Learned-2L (pretrained): MAE (mV) | Learned-2L (pretrained): bias (mV) |
+|---|---|--:|--:|--:|--:|--:|--:|--:|
+| II | s20011 | 0.038 | 0.0354 | -0.0305 | 0.0131 ± 0.0012 | -0.0053 ± 0.0049 | 0.0201 ± 0.0023 | 0.0126 ± 0.0053 |
+| II | s20051 | 0.051 | 0.0269 | -0.0262 | 0.0343 ± 0.0044 | 0.0087 ± 0.0097 | 0.0236 ± 0.0049 | -0.0197 ± 0.0059 |
+| II | s20061 | 0.035 | 0.0072 | -0.0053 | 0.0132 ± 0.0004 | 0.0022 ± 0.0033 | 0.0131 ± 0.0015 | -0.0062 ± 0.0033 |
+| II | s20071 | 0.027 | 0.0089 | -0.0040 | 0.0085 ± 0.0020 | 0.0057 ± 0.0048 | 0.0077 ± 0.0009 | 0.0010 ± 0.0009 |
+| II | s20081 | 0.049 | 0.0165 | -0.0141 | 0.0167 ± 0.0023 | 0.0128 ± 0.0031 | 0.0164 ± 0.0025 | 0.0118 ± 0.0041 |
+| II | s20101 | 0.024 | 0.0108 | 0.0009 | 0.0308 ± 0.0006 | -0.0084 ± 0.0012 | 0.0249 ± 0.0071 | -0.0219 ± 0.0093 |
+| II | s20111 | 0.060 | 0.0917 | -0.0913 | 0.0165 ± 0.0006 | -0.0036 ± 0.0031 | 0.0155 ± 0.0041 | -0.0016 ± 0.0102 |
+| II | s20131 | 0.079 | 0.0335 | -0.0320 | 0.0496 ± 0.0138 | 0.0477 ± 0.0150 | 0.0498 ± 0.0025 | 0.0492 ± 0.0029 |
+| II | s20141 | 0.033 | 0.0406 | -0.0396 | 0.0533 ± 0.0014 | -0.0531 ± 0.0015 | 0.0561 ± 0.0057 | -0.0561 ± 0.0058 |
+| II | s20201 | 0.122 | 0.2072 | -0.2072 | 0.0347 ± 0.0047 | -0.0269 ± 0.0075 | 0.0291 ± 0.0018 | -0.0246 ± 0.0023 |
+| II | s20211 | 0.036 | 0.0177 | -0.0123 | 0.0124 ± 0.0013 | -0.0036 ± 0.0013 | 0.0191 ± 0.0016 | -0.0125 ± 0.0030 |
+| II | s20221 | 0.088 | 0.0153 | -0.0092 | 0.0943 ± 0.0110 | 0.0942 ± 0.0110 | 0.1086 ± 0.0037 | 0.1075 ± 0.0041 |
+| II | s20231 | 0.045 | 0.0261 | -0.0224 | 0.0113 ± 0.0018 | -0.0014 ± 0.0046 | 0.0107 ± 0.0001 | -0.0013 ± 0.0034 |
+| II | s20241 | 0.042 | 0.0315 | -0.0253 | 0.0204 ± 0.0020 | -0.0191 ± 0.0026 | 0.0158 ± 0.0044 | -0.0095 ± 0.0094 |
+| V2 | s20011 | 0.028 | 0.0347 | -0.0347 | 0.0162 ± 0.0004 | 0.0035 ± 0.0038 | 0.0220 ± 0.0013 | 0.0155 ± 0.0007 |
+| V2 | s20051 | 0.024 | 0.0085 | -0.0031 | 0.0558 ± 0.0024 | 0.0546 ± 0.0026 | 0.0484 ± 0.0042 | 0.0484 ± 0.0042 |
+| V2 | s20061 | 0.023 | 0.0372 | -0.0372 | 0.0453 ± 0.0025 | 0.0452 ± 0.0026 | 0.0419 ± 0.0050 | 0.0419 ± 0.0050 |
+| V2 | s20071 | 0.019 | 0.0606 | -0.0606 | 0.0195 ± 0.0008 | 0.0016 ± 0.0056 | 0.0151 ± 0.0011 | -0.0047 ± 0.0035 |
+| V2 | s20091 | 0.022 | 0.0384 | -0.0384 | 0.0323 ± 0.0024 | 0.0318 ± 0.0026 | 0.0221 ± 0.0047 | 0.0209 ± 0.0055 |
+| V2 | s20101 | 0.025 | 0.0725 | -0.0724 | 0.0151 ± 0.0007 | -0.0018 ± 0.0025 | 0.0166 ± 0.0037 | -0.0016 ± 0.0128 |
+| V2 | s20111 | 0.019 | 0.0433 | -0.0433 | 0.0213 ± 0.0005 | 0.0015 ± 0.0042 | 0.0162 ± 0.0017 | 0.0033 ± 0.0033 |
+| V2 | s20131 | 0.021 | 0.0196 | 0.0150 | 0.0292 ± 0.0061 | 0.0278 ± 0.0067 | 0.0164 ± 0.0004 | 0.0077 ± 0.0037 |
+| V2 | s20141 | 0.044 | 0.0918 | -0.0918 | 0.0699 ± 0.0025 | -0.0665 ± 0.0029 | 0.0546 ± 0.0013 | -0.0483 ± 0.0018 |
+| V2 | s20201 | 0.039 | 0.1061 | -0.1061 | 0.0300 ± 0.0010 | -0.0084 ± 0.0019 | 0.0425 ± 0.0061 | -0.0279 ± 0.0035 |
+| V2 | s20211 | 0.032 | 0.0204 | -0.0136 | 0.0417 ± 0.0018 | 0.0395 ± 0.0021 | 0.0154 ± 0.0004 | 0.0010 ± 0.0009 |
+| V2 | s20231 | 0.026 | 0.0395 | -0.0380 | 0.0470 ± 0.0050 | -0.0362 ± 0.0047 | 0.0366 ± 0.0075 | -0.0331 ± 0.0075 |
+
+### T12c (2). Fit: slope and r (`tab:appx-records-fit`)
+
+Windows with a value. Slope = OLS of estimate on reference; r = Pearson. No pair has an undefined slope or r. Source `partB_per_pair_all.csv` (= T12c).
+
+| Lead | Record | ref SD (mV) | Fiducial: slope | Fiducial: r | Learned-1L (pretrained): slope | Learned-1L (pretrained): r | Learned-2L (pretrained): slope | Learned-2L (pretrained): r |
+|---|---|--:|--:|--:|--:|--:|--:|--:|
+| II | s20011 | 0.038 | 1.334 | 0.746 | 1.108 ± 0.036 | 0.931 ± 0.001 | 1.097 ± 0.062 | 0.910 ± 0.004 |
+| II | s20051 | 0.051 | 0.779 | 0.942 | 1.532 ± 0.018 | 0.932 ± 0.019 | 1.221 ± 0.055 | 0.956 ± 0.007 |
+| II | s20061 | 0.035 | 1.100 | 0.969 | 1.315 ± 0.065 | 0.957 ± 0.006 | 1.324 ± 0.013 | 0.969 ± 0.003 |
+| II | s20071 | 0.027 | 1.024 | 0.916 | 0.822 ± 0.012 | 0.953 ± 0.004 | 0.726 ± 0.073 | 0.922 ± 0.017 |
+| II | s20081 | 0.049 | 1.063 | 0.932 | 0.920 ± 0.029 | 0.943 ± 0.010 | 0.821 ± 0.052 | 0.940 ± 0.010 |
+| II | s20101 | 0.024 | 0.909 | 0.817 | 0.980 ± 0.017 | 0.528 ± 0.013 | 0.974 ± 0.007 | 0.772 ± 0.016 |
+| II | s20111 | 0.060 | 1.099 | 0.790 | 0.709 ± 0.005 | 0.957 ± 0.004 | 0.757 ± 0.042 | 0.969 ± 0.006 |
+| II | s20131 | 0.079 | 0.947 | 0.924 | 0.486 ± 0.063 | 0.911 ± 0.014 | 0.480 ± 0.038 | 0.931 ± 0.004 |
+| II | s20141 | 0.033 | 1.035 | 0.788 | 0.653 ± 0.052 | 0.923 ± 0.008 | 0.871 ± 0.055 | 0.920 ± 0.007 |
+| II | s20201 | 0.122 | 0.873 | 0.856 | 0.719 ± 0.007 | 0.977 ± 0.001 | 0.810 ± 0.010 | 0.982 ± 0.001 |
+| II | s20211 | 0.036 | 1.106 | 0.908 | 0.761 ± 0.002 | 0.902 ± 0.024 | 0.635 ± 0.011 | 0.835 ± 0.006 |
+| II | s20221 | 0.088 | 1.053 | 0.975 | 0.586 ± 0.083 | 0.967 ± 0.003 | 0.434 ± 0.018 | 0.969 ± 0.005 |
+| II | s20231 | 0.045 | 0.886 | 0.862 | 0.927 ± 0.035 | 0.939 ± 0.013 | 1.104 ± 0.023 | 0.958 ± 0.002 |
+| II | s20241 | 0.042 | 1.045 | 0.849 | 0.962 ± 0.048 | 0.933 ± 0.001 | 0.936 ± 0.148 | 0.932 ± 0.015 |
+| V2 | s20011 | 0.028 | 0.845 | 0.654 | 0.383 ± 0.039 | 0.721 ± 0.020 | 0.365 ± 0.057 | 0.614 ± 0.076 |
+| V2 | s20051 | 0.024 | 1.046 | 0.922 | -0.049 ± 0.020 | -0.058 ± 0.023 | 0.093 ± 0.068 | 0.234 ± 0.172 |
+| V2 | s20061 | 0.023 | 0.804 | 0.716 | 0.563 ± 0.044 | 0.665 ± 0.023 | 0.466 ± 0.046 | 0.673 ± 0.044 |
+| V2 | s20071 | 0.019 | 0.922 | 0.485 | 0.456 ± 0.017 | 0.411 ± 0.008 | 0.508 ± 0.030 | 0.526 ± 0.035 |
+| V2 | s20091 | 0.022 | 0.346 | 0.390 | 0.776 ± 0.037 | 0.723 ± 0.011 | 0.683 ± 0.043 | 0.751 ± 0.031 |
+| V2 | s20101 | 0.025 | 1.055 | 0.643 | 0.411 ± 0.010 | 0.694 ± 0.030 | 0.458 ± 0.086 | 0.723 ± 0.055 |
+| V2 | s20111 | 0.019 | 0.903 | 0.645 | 0.311 ± 0.016 | 0.277 ± 0.015 | 0.489 ± 0.057 | 0.503 ± 0.041 |
+| V2 | s20131 | 0.021 | 0.799 | 0.754 | 0.843 ± 0.030 | 0.645 ± 0.027 | 0.450 ± 0.044 | 0.528 ± 0.044 |
+| V2 | s20141 | 0.044 | 0.799 | 0.616 | 0.178 ± 0.022 | 0.424 ± 0.041 | 0.290 ± 0.032 | 0.575 ± 0.036 |
+| V2 | s20201 | 0.039 | 0.058 | 0.053 | 0.170 ± 0.032 | 0.469 ± 0.090 | 0.011 ± 0.133 | 0.059 ± 0.322 |
+| V2 | s20211 | 0.032 | 0.849 | 0.492 | 0.637 ± 0.021 | 0.617 ± 0.008 | 0.587 ± 0.022 | 0.740 ± 0.013 |
+| V2 | s20231 | 0.026 | 0.830 | 0.670 | -0.136 ± 0.049 | -0.122 ± 0.038 | 0.265 ± 0.072 | 0.443 ± 0.117 |
+
+### T12d. Alarms (`tab:appx-records-alarms`)
+
+From the stored tier-1 alarm files; TP / FN per gold-standard episode, FP = alarms on that pair overlapping no episode; summed per lead = T5c. Source `partB_per_pair_all.csv` (= T12d).
+
+| Lead | Record | GS episodes | Fiducial: TP | Fiducial: FN | Fiducial: FP | Learned-1L (pretrained): TP | Learned-1L (pretrained): FN | Learned-1L (pretrained): FP | Learned-2L (pretrained): TP | Learned-2L (pretrained): FN | Learned-2L (pretrained): FP |
+|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| II | s20011 | 4 | 4.0 | 0.0 | 3.0 | 3.3 ± 0.6 | 0.7 ± 0.6 | 0.3 ± 0.6 | 3.0 | 1.0 | 0.0 |
+| II | s20051 | 3 | 3.0 | 0.0 | 0.0 | 3.0 | 0.0 | 3.0 ± 1.0 | 3.0 | 0.0 | 0.3 ± 0.6 |
+| II | s20061 | 6 | 6.0 | 0.0 | 1.0 | 6.0 | 0.0 | 5.3 ± 1.5 | 6.0 | 0.0 | 9.0 ± 1.0 |
+| II | s20071 | 1 | 1.0 | 0.0 | 0.0 | 1.0 | 0.0 | 0.0 | 1.0 | 0.0 | 0.0 |
+| II | s20081 | 5 | 5.0 | 0.0 | 0.0 | 4.0 | 1.0 | 0.0 | 4.0 | 1.0 | 0.0 |
+| II | s20101 | 10 | 8.0 | 2.0 | 4.0 | 7.0 | 3.0 | 12.3 ± 1.2 | 9.7 ± 0.6 | 0.3 ± 0.6 | 7.0 |
+| II | s20111 | 7 | 7.0 | 0.0 | 4.0 | 4.3 ± 0.6 | 2.7 ± 0.6 | 0.0 | 5.0 ± 1.7 | 2.0 ± 1.7 | 0.3 ± 0.6 |
+| II | s20131 | 8 | 8.0 | 0.0 | 0.0 | 4.7 ± 0.6 | 3.3 ± 0.6 | 0.0 | 3.3 ± 0.6 | 4.7 ± 0.6 | 0.0 |
+| II | s20141 | 1 | 0.0 | 1.0 | 1.0 | 0.0 | 1.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| II | s20201 | 13 | 11.0 | 2.0 | 1.0 | 11.7 ± 1.2 | 1.3 ± 1.2 | 0.0 | 12.0 | 1.0 | 0.0 |
+| II | s20211 | 2 | 2.0 | 0.0 | 2.0 | 0.0 | 2.0 | 0.0 | 0.0 | 2.0 | 0.0 |
+| II | s20221 | 5 | 5.0 | 0.0 | 0.0 | 5.0 | 0.0 | 0.0 | 5.0 | 0.0 | 0.0 |
+| II | s20231 | 2 | 2.0 | 0.0 | 2.0 | 2.0 | 0.0 | 1.0 | 2.0 | 0.0 | 0.0 |
+| II | s20241 | 2 | 2.0 | 0.0 | 5.0 | 2.0 | 0.0 | 5.3 ± 1.2 | 2.0 | 0.0 | 3.7 ± 1.2 |
+| V2 | s20011 | 2 | 0.0 | 2.0 | 1.0 | 0.0 | 2.0 | 0.0 | 0.0 | 2.0 | 0.3 ± 0.6 |
+| V2 | s20051 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| V2 | s20061 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 8.0 ± 1.0 | 0.0 | 0.0 | 6.7 ± 1.2 |
+| V2 | s20071 | 5 | 0.0 | 5.0 | 0.0 | 3.3 ± 0.6 | 1.7 ± 0.6 | 0.0 | 3.7 ± 0.6 | 1.3 ± 0.6 | 0.3 ± 0.6 |
+| V2 | s20091 | 3 | 0.0 | 3.0 | 0.0 | 3.0 | 0.0 | 0.0 | 3.0 | 0.0 | 0.3 ± 0.6 |
+| V2 | s20101 | 0 | 0.0 | 0.0 | 1.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| V2 | s20111 | 5 | 0.0 | 5.0 | 0.0 | 0.3 ± 0.6 | 4.7 ± 0.6 | 1.0 ± 1.0 | 1.7 ± 0.6 | 3.3 ± 0.6 | 0.3 ± 0.6 |
+| V2 | s20131 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 1.3 ± 0.6 | 0.0 | 0.0 | 0.0 |
+| V2 | s20141 | 3 | 2.0 | 1.0 | 1.0 | 3.0 | 0.0 | 0.0 | 3.0 | 0.0 | 0.0 |
+| V2 | s20201 | 2 | 0.0 | 2.0 | 0.0 | 2.0 | 0.0 | 0.0 | 1.0 | 1.0 | 0.0 |
+| V2 | s20211 | 8 | 5.0 | 3.0 | 0.0 | 8.0 | 0.0 | 0.0 | 8.0 | 0.0 | 0.3 ± 0.6 |
+| V2 | s20231 | 4 | 1.0 | 3.0 | 0.0 | 1.0 | 3.0 | 0.0 | 1.0 ± 1.0 | 3.0 ± 1.0 | 0.0 |
+
+### T12g. FN episodes (`tab:appx-records-fn`)
+
+Pairs with at least one gold-standard episode. Source `partD2_fn_per_pair_all.csv` (condition clean; = T12g baseline columns).
+
+| Lead | Record | GS episodes | Fiducial | Learned-1L (pretrained): S1 / S2 / S3 (mean) | Learned-2L (pretrained): S1 / S2 / S3 (mean) |
+|---|---|--:|--:|--:|--:|
+| II | s20011 | 4 | 0 | 0 / 1 / 1 (0.7) | 1 / 1 / 1 (1.0) |
+| II | s20051 | 3 | 0 | 0 / 0 / 0 (0.0) | 0 / 0 / 0 (0.0) |
+| II | s20061 | 6 | 0 | 0 / 0 / 0 (0.0) | 0 / 0 / 0 (0.0) |
+| II | s20071 | 1 | 0 | 0 / 0 / 0 (0.0) | 0 / 0 / 0 (0.0) |
+| II | s20081 | 5 | 0 | 1 / 1 / 1 (1.0) | 1 / 1 / 1 (1.0) |
+| II | s20101 | 10 | 2 | 3 / 3 / 3 (3.0) | 0 / 1 / 0 (0.3) |
+| II | s20111 | 7 | 0 | 3 / 3 / 2 (2.7) | 0 / 3 / 3 (2.0) |
+| II | s20131 | 8 | 0 | 4 / 3 / 3 (3.3) | 5 / 5 / 4 (4.7) |
+| II | s20141 | 1 | 1 | 1 / 1 / 1 (1.0) | 1 / 1 / 1 (1.0) |
+| II | s20201 | 13 | 2 | 0 / 2 / 2 (1.3) | 1 / 1 / 1 (1.0) |
+| II | s20211 | 2 | 0 | 2 / 2 / 2 (2.0) | 2 / 2 / 2 (2.0) |
+| II | s20221 | 5 | 0 | 0 / 0 / 0 (0.0) | 0 / 0 / 0 (0.0) |
+| II | s20231 | 2 | 0 | 0 / 0 / 0 (0.0) | 0 / 0 / 0 (0.0) |
+| II | s20241 | 2 | 0 | 0 / 0 / 0 (0.0) | 0 / 0 / 0 (0.0) |
+| V2 | s20011 | 2 | 2 | 2 / 2 / 2 (2.0) | 2 / 2 / 2 (2.0) |
+| V2 | s20071 | 5 | 5 | 2 / 1 / 2 (1.7) | 1 / 2 / 1 (1.3) |
+| V2 | s20091 | 3 | 3 | 0 / 0 / 0 (0.0) | 0 / 0 / 0 (0.0) |
+| V2 | s20111 | 5 | 5 | 5 / 4 / 5 (4.7) | 3 / 3 / 4 (3.3) |
+| V2 | s20141 | 3 | 1 | 0 / 0 / 0 (0.0) | 0 / 0 / 0 (0.0) |
+| V2 | s20201 | 2 | 2 | 0 / 0 / 0 (0.0) | 1 / 1 / 1 (1.0) |
+| V2 | s20211 | 8 | 3 | 0 / 0 / 0 (0.0) | 0 / 0 / 0 (0.0) |
+| V2 | s20231 | 4 | 3 | 3 / 3 / 3 (3.0) | 4 / 2 / 3 (3.0) |
+
+### T12h (1). FP alarms (`tab:appx-records-fp`)
+
+Count and total duration (s) of FP alarms (stored tier-1 alarm files). Pairs with no FP in any pipeline omitted. A seed with no FP on a pair counts as 0. Source `partD3_fp_per_pair_all.csv` (condition clean; = T12h baseline rows).
+
+| Lead | Record | Fiducial: FP | Fiducial: total (s) | Learned-1L (pretrained): FP | Learned-1L (pretrained): total (s) | Learned-2L (pretrained): FP | Learned-2L (pretrained): total (s) |
+|---|---|--:|--:|--:|--:|--:|--:|
+| II | s20011 | 3.0 | 7560 | 0.3 ± 0.6 | 447 ± 774 | 0.0 | 0 |
+| II | s20051 | 0.0 | 0 | 3.0 ± 1.0 | 3190 ± 2213 | 0.3 ± 0.6 | 123 ± 214 |
+| II | s20061 | 1.0 | 730 | 5.3 ± 1.5 | 1897 ± 1077 | 9.0 ± 1.0 | 4437 ± 1366 |
+| II | s20101 | 4.0 | 2560 | 12.3 ± 1.2 | 8520 ± 105 | 7.0 | 13983 ± 5170 |
+| II | s20111 | 4.0 | 14060 | 0.0 | 0 | 0.3 ± 0.6 | 380 ± 658 |
+| II | s20141 | 1.0 | 670 | 0.0 | 0 | 1.0 | 620 ± 40 |
+| II | s20201 | 1.0 | 15540 | 0.0 | 0 | 0.0 | 0 |
+| II | s20211 | 2.0 | 820 | 0.0 | 0 | 0.0 | 0 |
+| II | s20231 | 2.0 | 740 | 1.0 | 470 ± 80 | 0.0 | 0 |
+| II | s20241 | 5.0 | 4470 | 5.3 ± 1.2 | 3187 ± 624 | 3.7 ± 1.2 | 2230 ± 2173 |
+| V2 | s20011 | 1.0 | 820 | 0.0 | 0 | 0.3 ± 0.6 | 2540 ± 4399 |
+| V2 | s20061 | 0.0 | 0 | 8.0 ± 1.0 | 50250 ± 8829 | 6.7 ± 1.2 | 49677 ± 19946 |
+| V2 | s20071 | 0.0 | 0 | 0.0 | 0 | 0.3 ± 0.6 | 650 ± 1126 |
+| V2 | s20091 | 0.0 | 0 | 0.0 | 0 | 0.3 ± 0.6 | 4933 ± 8545 |
+| V2 | s20101 | 1.0 | 970 | 0.0 | 0 | 0.0 | 0 |
+| V2 | s20111 | 0.0 | 0 | 1.0 ± 1.0 | 6447 ± 7376 | 0.3 ± 0.6 | 2103 ± 3643 |
+| V2 | s20131 | 0.0 | 0 | 1.3 ± 0.6 | 39993 ± 20773 | 0.0 | 0 |
+| V2 | s20141 | 1.0 | 580 | 0.0 | 0 | 0.0 | 0 |
+| V2 | s20211 | 0.0 | 0 | 0.0 | 0 | 0.3 ± 0.6 | 100 ± 173 |
+
+### T12h (2). FP alarms longer than 3,600 s (`tab:appx-records-fp-long`)
+
+Every baseline FP alarm longer than 3,600 s. Mean label over the alarm's labelled windows; mean estimate over the windows the FSM used (with a value). Source `partD3_fp_longer_3600s.csv` (condition clean; = T12h baseline rows).
+
+| Lead | Record | Pipeline | Seed | Criterion | Onset (s) | Duration (s) | Mean label (mV) | Mean estimate (mV) |
+|---|---|---|---|---|--:|--:|--:|--:|
+| II | s20011 | Fiducial | – | ≤ −0.1 mV · 1 min | 2,270 | 4,120 | -0.053 | -0.140 |
+| II | s20101 | Learned-2L (pretrained) | S1 | ≤ −0.1 mV · 1 min | 8,180 | 10,000 | -0.074 | -0.114 |
+| II | s20101 | Learned-2L (pretrained) | S3 | ≤ −0.1 mV · 1 min | 13,360 | 4,820 | -0.076 | -0.112 |
+| II | s20111 | Fiducial | – | ≤ −0.1 mV · 1 min | 51,710 | 6,190 | +0.040 | -0.114 |
+| II | s20111 | Fiducial | – | ≤ −0.1 mV · 1 min | 70,050 | 7,280 | -0.031 | -0.092 |
+| II | s20201 | Fiducial | – | ≤ −0.1 mV · 1 min | 27,520 | 15,540 | -0.059 | -0.229 |
+| V2 | s20011 | Learned-2L (pretrained) | S2 | ≥ +0.1 mV · 10 min | 28,260 | 7,620 | +0.055 | +0.085 |
+| V2 | s20061 | Learned-1L (pretrained) | S1 | ≥ +0.1 mV · 10 min | 3,650 | 4,820 | +0.084 | +0.118 |
+| V2 | s20061 | Learned-1L (pretrained) | S1 | ≥ +0.1 mV · 10 min | 19,380 | 16,490 | +0.090 | +0.122 |
+| V2 | s20061 | Learned-1L (pretrained) | S1 | ≥ +0.1 mV · 10 min | 37,120 | 5,870 | +0.083 | +0.123 |
+| V2 | s20061 | Learned-1L (pretrained) | S1 | ≥ +0.1 mV · 10 min | 70,980 | 10,910 | +0.069 | +0.116 |
+| V2 | s20061 | Learned-1L (pretrained) | S2 | ≥ +0.1 mV · 10 min | 4,540 | 3,930 | +0.083 | +0.118 |
+| V2 | s20061 | Learned-1L (pretrained) | S2 | ≥ +0.1 mV · 10 min | 11,640 | 6,170 | +0.077 | +0.107 |
+| V2 | s20061 | Learned-1L (pretrained) | S2 | ≥ +0.1 mV · 10 min | 18,820 | 24,170 | +0.088 | +0.123 |
+| V2 | s20061 | Learned-1L (pretrained) | S2 | ≥ +0.1 mV · 10 min | 69,000 | 12,890 | +0.065 | +0.116 |
+| V2 | s20061 | Learned-1L (pretrained) | S3 | ≥ +0.1 mV · 10 min | 4,540 | 5,250 | +0.079 | +0.118 |
+| V2 | s20061 | Learned-1L (pretrained) | S3 | ≥ +0.1 mV · 10 min | 20,280 | 22,710 | +0.088 | +0.127 |
+| V2 | s20061 | Learned-1L (pretrained) | S3 | ≥ +0.1 mV · 10 min | 44,280 | 9,080 | +0.047 | +0.105 |
+| V2 | s20061 | Learned-1L (pretrained) | S3 | ≥ +0.1 mV · 10 min | 66,910 | 14,980 | +0.062 | +0.117 |
+| V2 | s20061 | Learned-2L (pretrained) | S1 | ≥ +0.1 mV · 10 min | 3,650 | 6,150 | +0.080 | +0.117 |
+| V2 | s20061 | Learned-2L (pretrained) | S1 | ≥ +0.1 mV · 10 min | 11,170 | 31,820 | +0.086 | +0.123 |
+| V2 | s20061 | Learned-2L (pretrained) | S1 | ≥ +0.1 mV · 10 min | 44,150 | 8,710 | +0.047 | +0.105 |
+| V2 | s20061 | Learned-2L (pretrained) | S1 | ≥ +0.1 mV · 10 min | 56,870 | 25,020 | +0.053 | +0.114 |
+| V2 | s20061 | Learned-2L (pretrained) | S2 | ≥ +0.1 mV · 10 min | 4,390 | 4,080 | +0.084 | +0.111 |
+| V2 | s20061 | Learned-2L (pretrained) | S2 | ≥ +0.1 mV · 10 min | 22,750 | 13,120 | +0.092 | +0.117 |
+| V2 | s20061 | Learned-2L (pretrained) | S2 | ≥ +0.1 mV · 10 min | 37,120 | 5,870 | +0.083 | +0.117 |
+| V2 | s20061 | Learned-2L (pretrained) | S2 | ≥ +0.1 mV · 10 min | 74,040 | 7,320 | +0.074 | +0.109 |
+| V2 | s20061 | Learned-2L (pretrained) | S3 | ≥ +0.1 mV · 10 min | 4,400 | 4,070 | +0.084 | +0.112 |
+| V2 | s20061 | Learned-2L (pretrained) | S3 | ≥ +0.1 mV · 10 min | 13,180 | 4,630 | +0.077 | +0.103 |
+| V2 | s20061 | Learned-2L (pretrained) | S3 | ≥ +0.1 mV · 10 min | 23,090 | 19,900 | +0.089 | +0.116 |
+| V2 | s20061 | Learned-2L (pretrained) | S3 | ≥ +0.1 mV · 10 min | 73,150 | 8,740 | +0.073 | +0.113 |
+| V2 | s20091 | Learned-2L (pretrained) | S2 | ≥ +0.1 mV · 10 min | 4,610 | 14,800 | +0.091 | +0.114 |
+| V2 | s20111 | Learned-1L (pretrained) | S1 | ≥ +0.1 mV · 10 min | 65,200 | 4,850 | +0.071 | +0.109 |
+| V2 | s20111 | Learned-1L (pretrained) | S2 | ≥ +0.1 mV · 10 min | 63,490 | 6,560 | +0.073 | +0.111 |
+| V2 | s20111 | Learned-1L (pretrained) | S2 | ≥ +0.1 mV · 10 min | 71,940 | 7,930 | +0.076 | +0.104 |
+| V2 | s20111 | Learned-2L (pretrained) | S1 | ≥ +0.1 mV · 10 min | 45,260 | 6,310 | +0.086 | +0.103 |
+| V2 | s20131 | Learned-1L (pretrained) | S1 | ≥ +0.1 mV · 10 min | 2,290 | 53,570 | +0.071 | +0.109 |
+| V2 | s20131 | Learned-1L (pretrained) | S2 | ≥ +0.1 mV · 10 min | 2,300 | 50,330 | +0.072 | +0.101 |
+| V2 | s20131 | Learned-1L (pretrained) | S3 | ≥ +0.1 mV · 10 min | 17,620 | 12,590 | +0.079 | +0.099 |
+<!-- /t14_appendix_records -->

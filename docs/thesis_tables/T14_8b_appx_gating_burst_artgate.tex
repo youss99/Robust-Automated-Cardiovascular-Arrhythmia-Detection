@@ -1,0 +1,24 @@
+% T14_8b_appx_gating_burst_artgate: generated 2026-12-02 12:44:39 by src/scripts/final/fin_step7_t14.py (VM). Needs \usepackage{booktabs}.
+\begin{table}[htbp]
+\centering
+\small
+\caption{Burst overlap and the artifact-signal SQI gate.}
+\label{tab:appx-gating-burst-artgate}
+\begin{tabular}{llrrrr}
+\toprule
+Lead & Burst overlap & Windows & Kept & Rejected & Rejected (\%) \\
+\midrule
+II & full & 14{,}754 & 11 & 14{,}743 & 99.9 \\
+ & partial & 2{,}152 & 528 & 1{,}624 & 75.5 \\
+ & none & 93{,}877 & 86{,}168 & 7{,}709 & 8.2 \\
+ & all & 110{,}783 & 86{,}707 & 24{,}076 & 21.7 \\
+\midrule
+V2 & full & 12{,}586 & 1{,}801 & 10{,}785 & 85.7 \\
+ & partial & 1{,}834 & 770 & 1{,}064 & 58.0 \\
+ & none & 80{,}055 & 70{,}133 & 9{,}922 & 12.4 \\
+ & all & 94{,}475 & 72{,}704 & 21{,}771 & 23.0 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\footnotesize Labelled 10\,s grid windows, excluded record--lead pairs not scored, 15 records (lead II 14 pairs, lead V2 12). Artifact gate: the thesis SQI gate (6\,dB, rodrigues2021 R-peaks of the artifact signal; no SQI = not kept), as Table~\ref{tab:t4_noise}.
+\end{table}

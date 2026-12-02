@@ -1,0 +1,24 @@
+% T14_8c_appx_gating_base_artgate: generated 2026-12-02 12:44:39 by src/scripts/final/fin_step7_t14.py (VM). Needs \usepackage{booktabs}.
+\begin{table}[htbp]
+\centering
+\small
+\caption{SQI gate on the baseline signal vs SQI gate on the artifact signal.}
+\label{tab:appx-gating-base-artgate}
+\begin{tabular}{llrrrrrr}
+\toprule
+Lead & Burst overlap & Windows & Base kept, art kept & Base kept, art rejected & Base rejected, art kept & Base rejected, art rejected & Baseline gate rejects \\
+\midrule
+II & all & 110{,}783 & 86{,}707 & 16{,}791 & 0 & 7{,}285 & 7{,}285 (6.6 \%) \\
+ & full & 14{,}754 & 11 & 13{,}854 & 0 & 889 & 889 (6.0 \%) \\
+ & partial & 2{,}152 & 528 & 1{,}492 & 0 & 132 & 132 (6.1 \%) \\
+ & none & 93{,}877 & 86{,}168 & 1{,}445 & 0 & 6{,}264 & 6{,}264 (6.7 \%) \\
+\midrule
+V2 & all & 94{,}475 & 72{,}703 & 10{,}851 & 1 & 10{,}920 & 10{,}921 (11.6 \%) \\
+ & full & 12{,}586 & 1{,}800 & 9{,}277 & 1 & 1{,}508 & 1{,}509 (12.0 \%) \\
+ & partial & 1{,}834 & 770 & 856 & 0 & 208 & 208 (11.3 \%) \\
+ & none & 80{,}055 & 70{,}133 & 718 & 0 & 9{,}204 & 9{,}204 (11.5 \%) \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\footnotesize Labelled 10\,s grid windows, excluded record--lead pairs not scored, 15 records (lead II 14 pairs, lead V2 12). Base: the SQI gate (6\,dB) on the baseline (original) signal with its own rodrigues2021 R-peaks; art: the same gate on the artifact signal (NSTDB em, seed 42).
+\end{table}

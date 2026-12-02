@@ -1,0 +1,22 @@
+% T14_2_artifact_mae: generated 2026-12-02 12:44:39 by src/scripts/final/fin_step7_t14.py (VM). Needs \usepackage{booktabs}.
+\begin{table}[htbp]
+\centering
+\small
+\caption{ST-deviation error in the artifact condition, ungated and gated.}
+\label{tab:t4_noise_ug}
+\begin{tabular}{llrrrr}
+\toprule
+Lead & Pipeline & Ungated MAE (mV) & n & Gated MAE (mV) & n \\
+\midrule
+II & Learned-1L (pretrained) & 0.0349 $\pm$ 0.0003 & 110{,}783 & 0.0288 $\pm$ 0.0004 & 86{,}707 \\
+ & Learned-2L (pretrained) & 0.0352 $\pm$ 0.0015 & 110{,}783 & 0.0292 $\pm$ 0.0018 & 86{,}707 \\
+ & Fiducial & 0.0666 & 91{,}875 & 0.0341 & 69{,}532 \\
+\midrule
+V2 & Learned-1L (pretrained) & 0.0354 $\pm$ 0.0002 & 94{,}475 & 0.0359 $\pm$ 0.0003 & 72{,}704 \\
+ & Learned-2L (pretrained) & 0.0304 $\pm$ 0.0009 & 94{,}475 & 0.0303 $\pm$ 0.0010 & 72{,}704 \\
+ & Fiducial & 0.0462 & 73{,}823 & 0.0439 & 53{,}999 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\footnotesize NSTDB em noise, seed 42; estimates in the artifact condition against baseline labels on 10\,s windows; excluded pairs not scored. Gated: windows kept by the 6\,dB SQI gate (rodrigues2021 R-peaks), the same windows for every pipeline. $n$: windows with a value. Learned-1L (pretrained), Learned-2L (pretrained): mean $\pm$ SD over three training seeds.
+\end{table}

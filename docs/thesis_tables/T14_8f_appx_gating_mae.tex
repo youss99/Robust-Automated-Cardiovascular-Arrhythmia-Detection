@@ -1,0 +1,64 @@
+% T14_8f_appx_gating_mae: generated 2026-12-02 12:44:39 by src/scripts/final/fin_step7_t14.py (VM). Needs \usepackage{booktabs}.
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Estimation error in the 2\,$\times$\,2 of signal and gate, with the artifact condition split by burst overlap.}
+\label{tab:appx-gating-mae}
+\begin{tabular}{llllrrrrr}
+\toprule
+Lead & Pipeline & Signal & Condition & Windows & n & MAE (mV) & Bias (mV) & RMSE (mV) \\
+\midrule
+II & Fiducial & baseline & ungated & 110{,}783 & 89{,}372 & 0.0346 & $-$0.0309 & 0.0638 \\
+ &  & baseline & gated (baseline gate) & 103{,}498 & 82{,}985 & 0.0340 & $-$0.0307 & 0.0624 \\
+ &  & artifact & ungated & 110{,}783 & 91{,}875 & 0.0666 & $-$0.0444 & 0.1419 \\
+ &  & artifact & gated & 86{,}707 & 69{,}532 & 0.0341 & $-$0.0307 & 0.0626 \\
+ &  & artifact & ungated, burst full & 14{,}754 & 14{,}202 & 0.2339 & $-$0.1158 & 0.3228 \\
+ &  & artifact & ungated, burst partial & 2{,}152 & 1{,}934 & 0.0921 & $-$0.0503 & 0.1775 \\
+ &  & artifact & ungated, burst none & 93{,}877 & 75{,}739 & 0.0346 & $-$0.0309 & 0.0640 \\
+ &  & baseline & on artifact-gate-kept windows (supplementary) & 86{,}707 & 69{,}506 & 0.0340 & $-$0.0307 & 0.0624 \\
+ & Learned-1L (pretrained) & baseline & ungated & 110{,}783 & 110{,}783 & 0.0288 $\pm$ 0.0003 & 0.0033 $\pm$ 0.0010 & 0.0429 $\pm$ 0.0005 \\
+ &  & baseline & gated (baseline gate) & 103{,}498 & 103{,}498 & 0.0287 $\pm$ 0.0004 & 0.0026 $\pm$ 0.0009 & 0.0430 $\pm$ 0.0005 \\
+ &  & artifact & ungated & 110{,}783 & 110{,}783 & 0.0349 $\pm$ 0.0003 & 0.0015 $\pm$ 0.0018 & 0.0529 $\pm$ 0.0003 \\
+ &  & artifact & gated & 86{,}707 & 86{,}707 & 0.0288 $\pm$ 0.0004 & 0.0026 $\pm$ 0.0009 & 0.0431 $\pm$ 0.0005 \\
+ &  & artifact & ungated, burst full & 14{,}754 & 14{,}754 & 0.0729 $\pm$ 0.0012 & $-$0.0101 $\pm$ 0.0073 & 0.0937 $\pm$ 0.0009 \\
+ &  & artifact & ungated, burst partial & 2{,}152 & 2{,}152 & 0.0403 $\pm$ 0.0003 & 0.0037 $\pm$ 0.0035 & 0.0577 $\pm$ 0.0007 \\
+ &  & artifact & ungated, burst none & 93{,}877 & 93{,}877 & 0.0288 $\pm$ 0.0003 & 0.0033 $\pm$ 0.0010 & 0.0429 $\pm$ 0.0005 \\
+ &  & baseline & on artifact-gate-kept windows (supplementary) & 86{,}707 & 86{,}707 & 0.0287 $\pm$ 0.0004 & 0.0026 $\pm$ 0.0009 & 0.0431 $\pm$ 0.0005 \\
+ & Learned-2L (pretrained) & baseline & ungated & 110{,}783 & 110{,}783 & 0.0290 $\pm$ 0.0018 & 0.0020 $\pm$ 0.0023 & 0.0444 $\pm$ 0.0016 \\
+ &  & baseline & gated (baseline gate) & 103{,}498 & 103{,}498 & 0.0292 $\pm$ 0.0018 & 0.0021 $\pm$ 0.0022 & 0.0449 $\pm$ 0.0016 \\
+ &  & artifact & ungated & 110{,}783 & 110{,}783 & 0.0352 $\pm$ 0.0015 & 0.0044 $\pm$ 0.0022 & 0.0544 $\pm$ 0.0010 \\
+ &  & artifact & gated & 86{,}707 & 86{,}707 & 0.0292 $\pm$ 0.0018 & 0.0022 $\pm$ 0.0022 & 0.0450 $\pm$ 0.0016 \\
+ &  & artifact & ungated, burst full & 14{,}754 & 14{,}754 & 0.0742 $\pm$ 0.0006 & 0.0193 $\pm$ 0.0022 & 0.0958 $\pm$ 0.0007 \\
+ &  & artifact & ungated, burst partial & 2{,}152 & 2{,}152 & 0.0406 $\pm$ 0.0010 & 0.0073 $\pm$ 0.0033 & 0.0593 $\pm$ 0.0004 \\
+ &  & artifact & ungated, burst none & 93{,}877 & 93{,}877 & 0.0289 $\pm$ 0.0018 & 0.0020 $\pm$ 0.0023 & 0.0444 $\pm$ 0.0016 \\
+ &  & baseline & on artifact-gate-kept windows (supplementary) & 86{,}707 & 86{,}707 & 0.0292 $\pm$ 0.0018 & 0.0021 $\pm$ 0.0022 & 0.0449 $\pm$ 0.0016 \\
+\midrule
+V2 & Fiducial & baseline & ungated & 94{,}475 & 70{,}883 & 0.0441 & $-$0.0415 & 0.0587 \\
+ &  & baseline & gated (baseline gate) & 83{,}554 & 61{,}682 & 0.0429 & $-$0.0411 & 0.0560 \\
+ &  & artifact & ungated & 94{,}475 & 73{,}823 & 0.0462 & $-$0.0419 & 0.0608 \\
+ &  & artifact & gated & 72{,}704 & 53{,}999 & 0.0439 & $-$0.0420 & 0.0574 \\
+ &  & artifact & ungated, burst full & 12{,}586 & 12{,}147 & 0.0564 & $-$0.0439 & 0.0717 \\
+ &  & artifact & ungated, burst partial & 1{,}834 & 1{,}615 & 0.0486 & $-$0.0417 & 0.0639 \\
+ &  & artifact & ungated, burst none & 80{,}055 & 60{,}061 & 0.0440 & $-$0.0415 & 0.0582 \\
+ &  & baseline & on artifact-gate-kept windows (supplementary) & 72{,}704 & 53{,}496 & 0.0434 & $-$0.0417 & 0.0567 \\
+ & Learned-1L (pretrained) & baseline & ungated & 94{,}475 & 94{,}475 & 0.0355 $\pm$ 0.0003 & 0.0077 $\pm$ 0.0006 & 0.0444 $\pm$ 0.0002 \\
+ &  & baseline & gated (baseline gate) & 83{,}554 & 83{,}554 & 0.0357 $\pm$ 0.0003 & 0.0064 $\pm$ 0.0007 & 0.0442 $\pm$ 0.0001 \\
+ &  & artifact & ungated & 94{,}475 & 94{,}475 & 0.0354 $\pm$ 0.0002 & 0.0067 $\pm$ 0.0005 & 0.0447 $\pm$ 0.0000 \\
+ &  & artifact & gated & 72{,}704 & 72{,}704 & 0.0359 $\pm$ 0.0003 & 0.0052 $\pm$ 0.0006 & 0.0445 $\pm$ 0.0001 \\
+ &  & artifact & ungated, burst full & 12{,}586 & 12{,}586 & 0.0349 $\pm$ 0.0007 & 0.0005 $\pm$ 0.0007 & 0.0458 $\pm$ 0.0007 \\
+ &  & artifact & ungated, burst partial & 1{,}834 & 1{,}834 & 0.0348 $\pm$ 0.0003 & 0.0050 $\pm$ 0.0003 & 0.0444 $\pm$ 0.0003 \\
+ &  & artifact & ungated, burst none & 80{,}055 & 80{,}055 & 0.0355 $\pm$ 0.0003 & 0.0078 $\pm$ 0.0007 & 0.0445 $\pm$ 0.0002 \\
+ &  & baseline & on artifact-gate-kept windows (supplementary) & 72{,}704 & 72{,}704 & 0.0357 $\pm$ 0.0003 & 0.0054 $\pm$ 0.0006 & 0.0444 $\pm$ 0.0001 \\
+ & Learned-2L (pretrained) & baseline & ungated & 94{,}475 & 94{,}475 & 0.0290 $\pm$ 0.0011 & 0.0020 $\pm$ 0.0007 & 0.0368 $\pm$ 0.0011 \\
+ &  & baseline & gated (baseline gate) & 83{,}554 & 83{,}554 & 0.0295 $\pm$ 0.0011 & 0.0012 $\pm$ 0.0007 & 0.0373 $\pm$ 0.0012 \\
+ &  & artifact & ungated & 94{,}475 & 94{,}475 & 0.0304 $\pm$ 0.0009 & $-$0.0007 $\pm$ 0.0005 & 0.0388 $\pm$ 0.0011 \\
+ &  & artifact & gated & 72{,}704 & 72{,}704 & 0.0303 $\pm$ 0.0010 & $-$0.0004 $\pm$ 0.0006 & 0.0385 $\pm$ 0.0012 \\
+ &  & artifact & ungated, burst full & 12{,}586 & 12{,}586 & 0.0391 $\pm$ 0.0012 & $-$0.0177 $\pm$ 0.0026 & 0.0496 $\pm$ 0.0015 \\
+ &  & artifact & ungated, burst partial & 1{,}834 & 1{,}834 & 0.0321 $\pm$ 0.0009 & $-$0.0005 $\pm$ 0.0004 & 0.0408 $\pm$ 0.0011 \\
+ &  & artifact & ungated, burst none & 80{,}055 & 80{,}055 & 0.0290 $\pm$ 0.0011 & 0.0020 $\pm$ 0.0007 & 0.0368 $\pm$ 0.0011 \\
+ &  & baseline & on artifact-gate-kept windows (supplementary) & 72{,}704 & 72{,}704 & 0.0298 $\pm$ 0.0011 & 0.0002 $\pm$ 0.0006 & 0.0376 $\pm$ 0.0012 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\footnotesize Labelled 10\,s grid windows, excluded record--lead pairs not scored, 15 records (lead II 14 pairs, lead V2 12). Estimates against the baseline labels. Baseline, ungated = Table~\ref{tab:t1_regression}; artifact, ungated / gated / burst full = Table~\ref{tab:t4_noise}. Baseline, gated: baseline estimates on the windows the SQI gate computed on the baseline signal keeps. Last row of each block (supplementary): baseline estimates on the windows the artifact-signal gate keeps. $n$: windows with a value. Learned-1L (pretrained), Learned-2L (pretrained): mean $\pm$ SD over three training seeds.
+\end{table}

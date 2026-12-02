@@ -1,0 +1,22 @@
+% T14_1_accuracy_baseline: generated 2026-12-02 12:44:39 by src/scripts/final/fin_step7_t14.py (VM). Needs \usepackage{booktabs}.
+\begin{table}[htbp]
+\centering
+\small
+\caption{ST-deviation estimation accuracy and fit, baseline condition.}
+\label{tab:r-baseline-accuracy-fit}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Lead & Pipeline & Coverage (\%) & $n$ & MAE (mV) & RMSE (mV) & Bias (mV) & Slope & Intercept (mV) & $r$ \\
+\midrule
+II & Learned-1L (pretrained) & 100.0 $\pm$ 0.0 & 110{,}783 & 0.0288 $\pm$ 0.0003 & 0.0429 $\pm$ 0.0005 & 0.0033 $\pm$ 0.0010 & 0.702 $\pm$ 0.016 & $-$0.0107 $\pm$ 0.0005 & 0.928 $\pm$ 0.002 \\
+ & Learned-2L (pretrained) & 100.0 $\pm$ 0.0 & 110{,}783 & 0.0290 $\pm$ 0.0018 & 0.0444 $\pm$ 0.0016 & 0.0020 $\pm$ 0.0023 & 0.661 $\pm$ 0.011 & $-$0.0140 $\pm$ 0.0028 & 0.931 $\pm$ 0.008 \\
+ & Fiducial & 80.7 & 89{,}372 & 0.0346 & 0.0638 & $-$0.0309 & 0.935 & $-$0.0338 & 0.851 \\
+\midrule
+V2 & Learned-1L (pretrained) & 100.0 $\pm$ 0.0 & 94{,}475 & 0.0355 $\pm$ 0.0003 & 0.0444 $\pm$ 0.0002 & 0.0077 $\pm$ 0.0006 & 0.374 $\pm$ 0.012 & 0.0649 $\pm$ 0.0017 & 0.502 $\pm$ 0.006 \\
+ & Learned-2L (pretrained) & 100.0 $\pm$ 0.0 & 94{,}475 & 0.0290 $\pm$ 0.0011 & 0.0368 $\pm$ 0.0011 & 0.0020 $\pm$ 0.0007 & 0.389 $\pm$ 0.037 & 0.0578 $\pm$ 0.0039 & 0.659 $\pm$ 0.027 \\
+ & Fiducial & 75.0 & 70{,}883 & 0.0441 & 0.0587 & $-$0.0415 & 0.670 & $-$0.0110 & 0.663 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\footnotesize 10\,s grid windows, label = median expert ST deviation of the window's beats; excluded record--lead pairs not scored; 15 records. Each pipeline on its own windows with a value ($n$). Slope and intercept: OLS of estimate on label; $r$: Pearson. Learned-1L (pretrained), Learned-2L (pretrained): mean $\pm$ SD over three training seeds.
+\end{table}
