@@ -32,6 +32,7 @@ P, K = T.P, T.K
 REPO = P.REPO
 OUT = Path("/home/student/GIT/Tasks/final/runs/step7_appendix")
 SCRIPT = "src/scripts/final/fin_step7_appendix.py"
+PR_DET = "rodrigues2021"  # pr_loss: the delineation's R-peak detector (fin_nk_detector.py sets "neurokit")
 FT = REPO / "results/fine-tune/saved_models/patient-segment-regression"
 BB = REPO / "results/pre-train/saved_models/unified"
 
@@ -326,7 +327,7 @@ def pr_loss():
             for lead, L in ((0, "II"), (1, "V2")):
                 if (rec, L) in T.MASK:
                     continue
-                w = pd.read_csv(B.DEL / f"delin_{tag}_nofilter_rodrigues2021" / f"lead_{lead}" / f"waves_{rec}_lead{lead}.csv",
+                w = pd.read_csv(B.DEL / f"delin_{tag}_nofilter_{PR_DET}" / f"lead_{lead}" / f"waves_{rec}_lead{lead}.csv",
                                 usecols=["r_peak", "ECG_P_Offsets", "ECG_R_Onsets", "J_plus_60ms"])
                 rp, po, ro, j = (w[c].to_numpy(float) for c in ["r_peak", "ECG_P_Offsets", "ECG_R_Onsets", "J_plus_60ms"])
                 j_ok = ~np.isnan(j) & (rp < j)
@@ -336,7 +337,7 @@ def pr_loss():
                 use = pres & ~order_bad
                 if cond == "clean" and rec == "s20011":
                     x = wfdb.rdrecord(str(T.T1.RECORDS_DIR / rec / rec)).p_signal[:, lead]
-                    d = pd.read_csv(B.DEL / f"delin_raw_nofilter_rodrigues2021/lead_{lead}/waves_{rec}_lead{lead}.csv")
+                    d = pd.read_csv(B.DEL / f"delin_raw_nofilter_{PR_DET}/lead_{lead}/waves_{rec}_lead{lead}.csv")
                     st, iso = PR.paper_beats(x, d, 2)  # 5 samples, as step 5 in every condition (DECISIONS.md 2026-11-24)
                     same = np.array_equal(np.isfinite(st) & np.isfinite(iso), use)
                     ok &= same
@@ -380,7 +381,7 @@ def pr_loss():
              "Windows & " + " & ".join(f"{int(G.loc[k].windows):,}".replace(",", "{,}") for k in cols)]
     for lab, key in (("\\textbf{With a value} ($\\geq$\\,5 usable beats)", "windows_value"), ("1--4 usable beats (no value)", "windows_1_4"), ("No usable beat", "windows_0")):
         body.append(f"{lab} & " + " & ".join(cell(c, L, key, "windows") for c, L in cols))
-    tex_write("appendix_fiducial_pr_loss", "Fiducial-PR: beats and 10\\,s windows lost at each step (rodrigues2021 R-peaks, NeuroKit DWT delineation).",
+    tex_write("appendix_fiducial_pr_loss", f"Fiducial-PR: beats and 10\\,s windows lost at each step ({PR_DET} R-peaks, NeuroKit DWT delineation).",
               "tab:appendix_fiducial_pr_loss", "lrrrr",
               "& \\multicolumn{2}{c}{Lead II} & \\multicolumn{2}{c}{Lead V2} \\\\\n\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\n & Baseline & Artifact & Baseline & Artifact",
               body,

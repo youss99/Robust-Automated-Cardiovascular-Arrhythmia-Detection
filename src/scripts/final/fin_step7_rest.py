@@ -61,7 +61,7 @@ def t2():
     D = P.dmy_table()
     D = D[~np.array([(r, l) in MASK for r, l in zip(D.record, D.lead)], bool)].copy()
     D["k"] = D.sample_16a // WIN
-    Vc = pd.read_csv(T.S5 / "nk_values_clean.csv.gz", usecols=["record", "lead", "k", "nk_window", "NKPR", "NKFP"])
+    Vc = pd.read_csv(T.S5 / "nk_values_clean.csv.gz", usecols=["record", "lead", "k", "nk_window", *T.NK.values()])  # the scored NK columns only (NKPR, NKFP by default)
     rows = []
     for L in LEADS:
         q = D[D.lead == L][["record", "k", "dmy_ee_mV"]].rename(columns={"dmy_ee_mV": "y"})

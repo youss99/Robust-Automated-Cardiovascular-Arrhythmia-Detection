@@ -215,8 +215,10 @@ def reg_sums(f, recs):
 
 
 # ------------------------------------------------------------------ T7
-def t7(C, Fg):
-    pairs = [("L2", "L1"), ("L2", "NK-PR"), ("L1", "L1supE2E"), ("L2", "L2supE2E")]  # NK-FP comparisons dropped (DECISIONS.md 2026-11-24)
+def t7(C, Fg, pairs=None):
+    """pairs=None: the thesis comparisons. fin_nk_detector.py passes its own list (adds L1 - NK-PR); nothing else differs."""
+    if pairs is None:
+        pairs = [("L2", "L1"), ("L2", "NK-PR"), ("L1", "L1supE2E"), ("L2", "L2supE2E")]  # NK-FP comparisons dropped (DECISIONS.md 2026-11-24)
     idx15 = np.random.default_rng(BSEED).integers(0, len(RECS), size=(NB, len(RECS)))
     cg = C[C.condition == "gated"]
 
