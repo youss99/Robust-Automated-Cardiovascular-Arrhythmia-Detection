@@ -362,10 +362,14 @@ def b_tpfn(S):
                   "(positive = past); near share = median share of the episode's labelled windows within 0.025\\,mV of the threshold. Learned-1L (pretrained), Learned-2L (pretrained): "
                   "mean $\\pm$ SD over three training seeds (one value when the seeds agree).")
     t.write_tex()
+    note = []
+    if (OUT / "fn_persist_counts.csv").exists():  # Table 6 check (2026-12-03), fin_step7_t14_fn_persist.py: kept when this block is regenerated
+        import fin_step7_t14_fn_persist as FNP
+        note = FNP.note()
     md = ["## T14 §5.6 table 3. Detected vs missed episodes (baseline)", "",
           f"{GEN} from `step7_t11/part2a_episodes_all.csv` (TP, FN, label persists, persistence; = T11d) and `step7_t12/partD1_summary.csv` (criterion columns; = T12f). "
           "Thesis label `tab:r-tp-fn`.", ""]
-    return md + t.md("TP vs FN")[2:]
+    return md + t.md("TP vs FN")[2:] + note
 
 
 # ------------------------------------------------------------------ 6. FP text numbers

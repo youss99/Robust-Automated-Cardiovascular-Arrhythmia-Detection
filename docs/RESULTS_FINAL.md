@@ -485,6 +485,29 @@ Baseline. All 101 gold-standard episodes (II 69, V2 32), outcome from the stored
 | V2 | Learned-1L (pretrained) | 20.7 ± 1.2 | 11.3 ± 1.2 | 11.3 ± 1.2 | 42 ± 25 | 18.7 ± 1.2 / 11.3 ± 1.2 | 0.026 ± 0.000 | 0.006 | 0.44 ± 0.01 | 0.74 |
 | V2 | Learned-2L (pretrained) | 21.3 ± 0.6 | 10.7 ± 0.6 | 10.7 ± 0.6 | 107 ± 60 | 19.3 ± 0.6 / 10.7 ± 0.6 | 0.026 | 0.011 ± 0.004 | 0.47 ± 0.02 | 0.65 ± 0.07 |
 | V2 | Fiducial | 8.0 | 24.0 | 24.0 | 20 | 7.0 / 23.0 | 0.036 | 0.021 | 0.25 | 0.55 |
+
+### Note: estimate persistence in missed episodes (Table 6 check, 2026-12-03)
+
+Definition (as T11d): for each missed (FN) gold-standard episode in the baseline condition, all three criteria, the estimate's longest run past the episode's own threshold inside the episode = 10 s × (consecutive windows whose estimate meets the criterion − 1); windows without a value are skipped (they neither count nor reset). Episode = FSM windows whose centre (k × 10 s + 5 s) lies in [`onset_breach_s`, `end_actual_s`] (first breach to the actual end of the gold-standard episode). Meets = longest run ≥ the criterion's required duration (60 s for ≤ −0.1 mV · 1 min and ≥ +0.2 mV · 1 min; 600 s for ≥ +0.1 mV · 10 min). Outcome from the stored tier-1 alarm files (= T5c). Source: `step7_t11/part2a_episodes_all.csv` (`est_persist_s`, `required_s`; T11, commit bc607f8); script `src/scripts/final/fin_step7_t14_fn_persist.py`. FN counts = T12g and T5c in every row.
+
+| lead | pipeline | seed | FN | meeting | max longest run (s) | max run, ≤ −0.1 mV · 1 min (s) | max run, ≥ +0.1 mV · 10 min (s) | max run, ≥ +0.2 mV · 1 min (s) |
+|---|---|---|--:|--:|--:|--:|--:|--:|
+| II | Fiducial | – | 5 | 0 | 40 | 40 (2) | 0 (2) | 0 (1) |
+| II | Learned-1L (pretrained) | S1 | 14 | 0 | 50 | 50 (13) | 0 (1) | – (0) |
+| II | Learned-1L (pretrained) | S2 | 16 | 0 | 50 | 50 (15) | 0 (1) | – (0) |
+| II | Learned-1L (pretrained) | S3 | 15 | 0 | 50 | 50 (14) | 0 (1) | – (0) |
+| II | Learned-2L (pretrained) | S1 | 11 | 0 | 40 | 40 (10) | 0 (1) | – (0) |
+| II | Learned-2L (pretrained) | S2 | 15 | 0 | 50 | 50 (14) | 0 (1) | – (0) |
+| II | Learned-2L (pretrained) | S3 | 13 | 0 | 50 | 50 (12) | 0 (1) | – (0) |
+| V2 | Fiducial | – | 24 | 0 | 280 | – (0) | 280 (23) | 0 (1) |
+| V2 | Learned-1L (pretrained) | S1 | 12 | 0 | 440 | – (0) | 440 (12) | – (0) |
+| V2 | Learned-1L (pretrained) | S2 | 10 | 0 | 220 | – (0) | 220 (10) | – (0) |
+| V2 | Learned-1L (pretrained) | S3 | 12 | 0 | 190 | – (0) | 190 (12) | – (0) |
+| V2 | Learned-2L (pretrained) | S1 | 11 | 0 | 550 | – (0) | 550 (11) | – (0) |
+| V2 | Learned-2L (pretrained) | S2 | 10 | 0 | 520 | – (0) | 520 (10) | – (0) |
+| V2 | Learned-2L (pretrained) | S3 | 11 | 0 | 550 | – (0) | 550 (11) | – (0) |
+
+Per-criterion columns: maximum longest run (FN episodes with that criterion in brackets). Meeting = 0 in all 14 groups: in no missed episode does the estimate stay past the threshold for the required duration.
 <!-- /t14_tp_fn -->
 
 <!-- t14_fp -->

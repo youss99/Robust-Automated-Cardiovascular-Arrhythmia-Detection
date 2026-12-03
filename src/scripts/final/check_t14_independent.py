@@ -223,7 +223,66 @@ def e_tpfn():
                 dtp.append(np.nanmedian(d[d.outcome == "TP"].median_past)); dfn.append(np.nanmedian(d[d.outcome == "FN"].median_past))
                 ntp.append(np.nanmedian(d[d.outcome == "TP"].near_share)); nfn.append(np.nanmedian(d[d.outcome == "FN"].near_share))
             ex.append([L, NM[p], [tp], [fn], [A(lr)], [A(per)], [A(ctp), A(cfn)], [A(dtp)], [A(dfn)], [A(ntp)], [A(nfn)]])
-    return [[[x if isinstance(x, (str, list)) else [x] for x in r] for r in ex]]
+    return [[[x if isinstance(x, (str, list)) else [x] for x in r] for r in ex], e_fn_persist()]
+
+
+# Table 6 check (2026-12-03): estimate persistence in FN episodes, recomputed from the raw inputs (not from the T11 episode file):
+# gold standard gs_per_beat.csv; outcome = own overlap test against the stored tier-1 baseline alarm files (as check_t13_independent.py);
+# estimates = step-6 baseline predictions (learned) and step-5 baseline NKPR values (Fiducial); own run code.
+CRIT_OWN = {"≤ -0.1 mV · 1 min": (lambda v: v <= -0.10, 60.0), "≥ 0.1 mV · 10 min": (lambda v: v >= 0.10, 600.0), "≥ 0.2 mV · 1 min": (lambda v: v >= 0.20, 60.0)}
+MODE = {"L1": {"II": "lead_II", "V2": "lead_V2"}, "L2": {"II": "two_lead", "V2": "two_lead"}}
+FN_OWN = []
+
+
+def own_estimates(p, s, L):
+    if p == "NK-PR":
+        v = pd.read_csv(RUNS / "step5/nk_values_clean.csv.gz", usecols=["record", "lead", "k", "nk_window", "NKPR"])
+        v = v[(v.lead == L) & v.nk_window]
+        return {r: (g.k.to_numpy(int), g.NKPR.to_numpy(float)) for r, g in v.groupby("record")}
+    f = pd.read_csv(RUNS / f"step6/predictions_clean/FIN_{p}_{MODE[p][L]}_{s}__grid.csv.gz", usecols=["record", "anchor_samp", f"pred_{L}_mV"])
+    f["k"] = (f.anchor_samp - 2499) // 2500
+    return {r: (g.k.to_numpy(int), g[f"pred_{L}_mV"].to_numpy(float)) for r, g in f.groupby("record")}
+
+
+def own_run(ok, val):
+    best = cur = 0
+    for o, v in zip(ok, val):
+        if v:
+            cur = cur + 1 if o else 0
+            best = max(best, cur)
+    return 10.0 * (best - 1) if best else 0.0
+
+
+def e_fn_persist():
+    gsd = pd.read_csv("/home/student/GIT/transfer_bundle/gs_per_beat.csv")
+    rows = []
+    for L in LEADS:
+        g = gsd[(gsd.lead_paper == L) & gsd.record.isin(set(Ep.record))]
+        for p in ["NK-PR", "L1", "L2"]:
+            for s in sd(p):
+                al = pd.read_csv(RUNS / "step7/alarms" / ("NK-PR_clean.csv" if p == "NK-PR" else f"{p}_{s}_clean.csv"))
+                al = al[al.lead_paper == L]
+                est = own_estimates(p, s, L)
+                runs, nfn = {c: [] for c in CRIT_OWN}, 0
+                for e in g.itertuples():
+                    a = al[al.record == e.record]
+                    if ((np.minimum(a.end_actual_s, e.end_actual_s) - np.maximum(a.onset_actual_s, e.onset_actual_s)) > 0).any():
+                        continue
+                    nfn += 1
+                    k, v = est.get(e.record, (np.array([], int), np.array([])))
+                    c = 10.0 * k + 5.0
+                    m = (c >= e.onset_breach_s) & (c <= e.end_actual_s)
+                    vv = v[m]
+                    fin = np.isfinite(vv)
+                    with np.errstate(invalid="ignore"):
+                        run = own_run(CRIT_OWN[e.criterion][0](vv), fin)
+                    runs[e.criterion].append(run)
+                    FN_OWN.append((L, p, s, e.record, e.criterion, e.onset_breach_s, run, CRIT_OWN[e.criterion][1]))
+                allr = [x for c in runs for x in runs[c]]
+                meet = sum(x >= CRIT_OWN[c][1] for c in runs for x in runs[c])
+                rows.append([L, NM[p], "–" if s == "-" else s, [float(nfn)], [float(meet)], [max(allr)]] +
+                            [[max(runs[c]), float(len(runs[c]))] if runs[c] else [0.0] for c in CRIT_OWN])
+    return rows
 
 
 def e_fp():
@@ -409,6 +468,13 @@ for tag, fn in EXP.items():
         rep(ok, msg)
         MDT[(tag, i)] = (hdr, rows)
 
+# Table 6 check, per episode: own runs from the raw inputs = est_persist_s of the T11 episode file for every FN episode
+o = pd.DataFrame(FN_OWN, columns=["lead", "pipeline", "seed", "record", "criterion", "onset_breach_s", "run_own", "need"])
+q = Ep[(Ep.outcome == "FN") & Ep.pipeline.isin(["NK-PR", "L1", "L2"])].merge(o, on=["lead", "pipeline", "seed", "record", "criterion", "onset_breach_s"], how="outer", indicator=True)
+rep((q._merge == "both").all() and np.allclose(q.run_own, q.est_persist_s, rtol=0, atol=1e-9) and not (o.run_own >= o.need).any(),
+    f"Table 6 check: {len(o)} FN episode-runs (all groups) recomputed from step-6 / step-5 baseline values and own matching on the stored alarms "
+    f"= the T11 episode file's FN set and est_persist_s, episode by episode; none reaches its duration (max run/required {(o.run_own / o.need).max():.3f})")
+
 # text lines outside the tables
 b = blocks["t14_artifact_mae"]
 for L in LEADS:
@@ -495,14 +561,24 @@ for name, refs in TEXMAP.items():
     rep(ok, f"{name}.tex: {sum(len(t[2]) for t in tts)} rows, every cell = the Markdown table (blank = repeated group label); ASCII; booktabs + footnote format")
 
 # ---------------------------------------------------------------- (3) existing content unchanged
-head = subprocess.run(["git", "-C", str(REPO), "show", "HEAD:docs/RESULTS_FINAL.md"], capture_output=True, text=True, check=True).stdout
+BASE = "204270e"  # the last commit before T14 (T13)
+gshow = lambda rev, f: subprocess.run(["git", "-C", str(REPO), "show", f"{rev}:{f}"], capture_output=True, check=True).stdout
+head = gshow(BASE, "docs/RESULTS_FINAL.md").decode()
 pre, post = md.split("<!-- t14_accuracy -->", 1)
-rep(pre.rstrip("\n") == head.rstrip("\n"), "RESULTS_FINAL.md: everything before the first t14 block is byte-identical to HEAD (12 existing blocks included)")
+rep(pre.rstrip("\n") == head.rstrip("\n"), f"RESULTS_FINAL.md: everything before the first t14 block is byte-identical to {BASE} (before T14; 12 existing blocks included)")
+hb = dict(re.findall(r"<!-- (t14_\w+) -->\n(.*?)<!-- /\1 -->", gshow("HEAD", "docs/RESULTS_FINAL.md").decode(), flags=re.S))
+ok = all(blocks[k] == v for k, v in hb.items() if k != "t14_tp_fn") and len(hb) == 9
+ok &= blocks["t14_tp_fn"] == hb["t14_tp_fn"] or (blocks["t14_tp_fn"].startswith(hb["t14_tp_fn"].rstrip("\n")) and
+                                                  blocks["t14_tp_fn"][len(hb["t14_tp_fn"].rstrip("\n")):].lstrip("\n").startswith("### Note: estimate persistence in missed episodes"))
+rep(ok, "RESULTS_FINAL.md: the t14 blocks equal HEAD's, except that t14_tp_fn may only have the FN-persistence note appended")
 rest = re.sub(r"<!-- (t14_\w+) -->\n.*?<!-- /\1 -->", "", "<!-- t14_accuracy -->" + post, flags=re.S)
 rep(rest.strip() == "", "RESULTS_FINAL.md: after that only t14 blocks")
-tracked = subprocess.run(["git", "-C", str(REPO), "ls-tree", "--name-only", "HEAD", "docs/thesis_tables/"], capture_output=True, text=True, check=True).stdout.split()
-same = [subprocess.run(["git", "-C", str(REPO), "show", f"HEAD:{f}"], capture_output=True, check=True).stdout == (REPO / f).read_bytes() for f in tracked]
-rep(all(same) and len(tracked) == 19, f"docs/thesis_tables: all {len(tracked)} tracked tables byte-identical to HEAD")
+tracked = subprocess.run(["git", "-C", str(REPO), "ls-tree", "--name-only", BASE, "docs/thesis_tables/"], capture_output=True, text=True, check=True).stdout.split()
+same = [gshow(BASE, f) == (REPO / f).read_bytes() for f in tracked]
+rep(all(same) and len(tracked) == 19, f"docs/thesis_tables: all {len(tracked)} tables of {BASE} (before T14) byte-identical")
+t14t = [f"docs/thesis_tables/{k}.tex" for k in TEXMAP]
+hd = subprocess.run(["git", "-C", str(REPO), "ls-tree", "--name-only", "HEAD", "docs/thesis_tables/"], capture_output=True, text=True, check=True).stdout.split()
+rep(set(hd) == set(tracked) | set(t14t) and all(gshow("HEAD", f) == (REPO / f).read_bytes() for f in t14t), "docs/thesis_tables: the 19 T14 tables byte-identical to HEAD, no other table")
 if len(sys.argv) == 3:
     sec = lambda t: dict(re.findall(r"^% ===== (\S+) =====\n(.*?)(?=^% ===== |\Z)", t, flags=re.S | re.M))
     old, new = Path(sys.argv[1]).read_text(), Path(sys.argv[2]).read_text()
@@ -690,9 +766,13 @@ rep(not cmp_table("x", 0, bad, norm_exp(e_gating()[6]), "")[0], "fault injection
 tt = tex_tables((TEXD / "T14_5_tp_fn.tex").read_text())[0]
 tt[2][0][2] = tt[2][0][2].replace("54.0", "55.0")
 rep(not tex_vs_md(tt, *MDT[("t14_tp_fn", 0)]), "fault injection: one changed TeX cell is detected by the TeX = Markdown comparison")
+hdr, rows = MDT[("t14_tp_fn", 1)]
+bad = [list(r) for r in rows]
+bad[0][4] = "1"  # II Fiducial: meeting 0 -> 1
+rep(not cmp_table("x", 1, bad, norm_exp(e_tpfn()[1]), "")[0], "fault injection: one changed 'meeting' count in the FN-persistence note is detected")
 t, k0 = 8, tuple(int(fsw.loc[8, k]) for k in ("TP", "FP", "FN"))
 rep(own[t] != (k0[0], k0[1] + 1, k0[2]), "fault injection: one extra Fiducial FP at 8 dB would be detected by the sweep re-score")
-rep(pre.rstrip("\n").replace("0.0288 ± 0.0003", "0.0289 ± 0.0003", 1) != head.rstrip("\n"), "fault injection: a changed number in an existing block breaks the HEAD comparison")
+rep(pre.rstrip("\n").replace("0.0288 ± 0.0003", "0.0289 ± 0.0003", 1) != head.rstrip("\n"), "fault injection: a changed number in an existing block breaks the comparison with " + BASE)
 
 (OUT / "INDEPENDENT_CHECKS.txt").write_text("\n".join(lines) + "\n" + ("ALL PASS" if not fails else f"{fails} FAIL") + "\n")
 print("ALL PASS" if not fails else f"{fails} FAIL")
