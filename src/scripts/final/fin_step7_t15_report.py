@@ -166,6 +166,11 @@ def t_e(out):
     nd, nde = int((E.cls != E.cls_window_rule).sum()), int((ER.cls != ER.cls_window_rule).sum())
     out += [f"Span rule vs window rule (touching if any counted window's centre is inside an episode): the two disagree on {nd} of {len(E):,} estimate runs "
             f"(all conditions, estimators and seeds) and {nde} of {len(ER):,} reference runs.", ""]
+    ar = ES[(ES.condition == "clean") & (ES.pipeline == "L2") & (ES.lead == "II") & (ES.threshold == "le-0.1")].alarm_runs
+    fpn = XT[(XT.condition == "clean") & (XT.pipeline == "L2") & (XT.lead == "II") & (XT.threshold == "le-0.1")].groupby("seed").size().reindex(["S1", "S2", "S3"], fill_value=0)
+    out += [f"Alarm-capable run counts are not alarm counts: several runs can fall into one alarm (for example Learned-2L lead II ≤ −0.1 mV, baseline: "
+            f"{pm(ar, 1)} outside alarm-capable runs against {pm(fpn, 1)} false-positive alarms per seed, T11 part 2b). The one-to-one result is only that "
+            "every false-positive alarm contains such a run (T15e-x).", ""]
     out += ["### T15e-x. False-positive alarms against the outside alarm-capable runs of their criterion", "",
             "FP alarms: T11 part 2b (estimators) and the reference-window benchmark's alarms (`step7_extra/ceiling_alarms_baseline.csv`, FP by the scorer's "
             "matcher). An alarm contains a run when the run's window span ([first centre − 5 s, last centre + 5 s]) overlaps the alarm span "
@@ -203,6 +208,9 @@ def t_f(out):
                 q = F[(F.lead == L) & (F.set == sn) & (F.pipeline == p)]
                 out.append(f"| {L if j == 0 else ''} | {SN[L][sn] if j == 0 else ''} | {NAME[p]} | {pm(q.n, 0)} | {pm(q.slope, 3)} | {pm(q.r, 3)} | {q.t.iloc[0]:+.2f} | {pm(q.fitted_at_t, 4)} |")
     out.append("")
+    fl = F[(F.pipeline == "NK-PR") & (F.lead == "II")].set_index("set").slope
+    out += [f"Fiducial lead II slopes to six decimals: all {fl['all']:.6f}, ≥ +0.2 {fl['ge0.2']:.6f}, past {fl['past']:.6f}, not past {fl['not_past']:.6f} "
+            "(all and ≥ +0.2 agree to three decimals only).", ""]
 
 
 def t_g(out):
@@ -225,13 +233,13 @@ def h_previews(out):
     """H.1 / H.2 previews (existing data, nothing computed): for Youss to approve before they become RESULTS_FINAL blocks."""
     A = pd.read_csv(RUNS / "step7_t10/T10_A4b_sweep.csv")
     Fd = pd.read_csv(RUNS / "step7_t14/T14_fiducial_sweep.csv")
-    TH = [-20, -15, -10, -5, 0, 5, 6, 8, 9, 10, 15, 20]
+    TH = [-20, -15, -10, -5, 0, 5, 6, 8, 9, 10, 15, 20, 25]
     exp = {6: (66, 21, 35, 0.702), 8: (71, 13, 30, 0.768), 10: (66, 5, 35, 0.767)}
     got = {t: tuple(Fd[Fd.threshold_db == t][["TP", "FP", "FN"]].iloc[0].astype(int)) + (round(float(Fd[Fd.threshold_db == t].F1.iloc[0]), 3),) for t in exp}
     assert got == exp, got
     out += ["## Previews of the bundled RESULTS_FINAL additions (H.1, H.2; existing data, nothing computed)", "",
             "### H.1. T10d with Fiducial added: SQI threshold sweep (rodrigues2021 gate)", "",
-            "Every 5 dB from −20 to +20 (as T10d) plus 6 (main), 8 and 9 dB. Learned rows: `step7_t10/T10_A4b_sweep.csv` (S1, as T10d); Fiducial rows: "
+            "Every 5 dB from −20 to +25 plus 6 (main), 8 and 9 dB (the existing T10d shows −20 to +20 and 6 dB; +25, 8 and 9 dB are added here). Learned rows: `step7_t10/T10_A4b_sweep.csv` (S1, as T10d); Fiducial rows: "
             "`step7_t14/T14_fiducial_sweep.csv` (= the Fiducial rows of `docs/figdata/sqi_sweep.csv`). Kept %: share of the labelled windows the gate keeps; "
             "learned rows at the learned grid anchor (sqi_grid), Fiducial rows with its own gate at the NeuroKit anchor (sqi_nk), so the two kept % columns are not "
             "computed on the same anchors (the gate decisions differ on 7 of 238,490 NeuroKit windows, T15 CHECKS). Fiducial gated MAE was never computed: –. "
@@ -241,7 +249,8 @@ def h_previews(out):
         lab = f"{t:+d}" + (" (main)" if t == 6 else "")
         for p in ("L1", "L2"):
             r = A[(A.threshold_db == t) & (A.pipeline == p)].iloc[0]
-            out.append(f"| {lab} | {NAME[p]}, S1 | {r.TP} | {r.FP} | {r.FN} | {r.F1:.3f} | {r.kept_pct_II:.1f} | {r.MAE_gated_II:.4f} | {r.kept_pct_V2:.1f} | {r.MAE_gated_V2:.4f} |")
+            f4 = lambda v: f"{v:.4f}" if np.isfinite(v) else "–"
+            out.append(f"| {lab} | {NAME[p]}, S1 | {r.TP} | {r.FP} | {r.FN} | {r.F1:.3f} | {r.kept_pct_II:.1f} | {f4(r.MAE_gated_II)} | {r.kept_pct_V2:.1f} | {f4(r.MAE_gated_V2)} |")
         r = Fd[Fd.threshold_db == t].iloc[0]
         out.append(f"| {lab} | Fiducial | {r.TP} | {r.FP} | {r.FN} | {r.F1:.3f} | {r.kept_pct_II:.1f} | – | {r.kept_pct_V2:.1f} | – |")
     out.append("")
@@ -249,7 +258,8 @@ def h_previews(out):
     N = N[N.condition == "clean"]
     out += ["### H.2. T11c mean error by label distance (baseline), next to `t14_near_threshold` (a)", "",
             "New block (the t14 block stays unchanged). Source `step7_t11/part1_near_all.csv`, condition clean (= T11c baseline). Mean error = estimate − label (mV), "
-            "on the windows of each bin with a value; n as in `t14_near_threshold` (a). Learned: mean ± SD over S1–S3.", "",
+            "on the windows of each bin with a value; n as in `t14_near_threshold` (a). As in T11c: for ≥ conditions a positive error moves the estimate toward "
+            "meeting the threshold; for ≤ −0.1 a negative error does. Learned: mean ± SD over S1–S3.", "",
             "| criterion | side | label distance (mV) | n (learned) | n (Fiducial) | Learned-1L (pretrained): mean error | Learned-2L (pretrained): mean error | Fiducial: mean error |",
             "|---|---|---|--:|--:|--:|--:|--:|"]
     for L, t, cl in (("II", "le-0.1", "lead II, ≤ −0.1 mV"), ("V2", "ge0.1", "lead V2, ≥ +0.1 mV")):

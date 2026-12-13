@@ -21,10 +21,10 @@ Updated 2026-12-12 by the T15 chat (VM). Read with `~/GIT/handover_t15_2026-12-1
 1. DONE 2026-12-12: hand-written part (observations 1–20, checks) written and checked against the tables.
 2. DONE 2026-12-12: footnote ¹ under T15e for the gated Fiducial s20141 V2 alarm (run touches the episode, alarm starts after its end); span rule kept (Youss).
 3. DONE 2026-12-12: report state committed (scripts, report, figdata, definitions, this file, run_t15.sh). Nothing promoted.
-4. WAITING: Youss uploads the report to the writing chat, which checks every number in the observations against the tables, and H.1 / H.2 against their sources.
-5. After that check (Youss 2026-12-12): promote B, D, E, F, G as `t15_*` summary blocks in RESULTS_FINAL.md (per-episode and per-run rows stay CSVs), plus H.1
-   (T10d with Fiducial, new block + TeX) and H.2 (new block next to `t14_near_threshold`). Put the report commit hash in the promotion block. Commit,
-   list files, run `~/GIT/sync_thesis.sh` (the T15 files are already in its explicit lists), give Youss the push command.
+4. DONE 2026-12-12: the writing chat checked every number (all match). Fixes 1–7 and obs 17 applied (report section "Revisions after the writing chat's check");
+   part F added to the independent check (ALL PASS). Obs 17 contradicts correction 1 of the definitions (the definitions file is not edited; flagged to Youss).
+5. IN PROGRESS: commit the fixes, then `fin_step7_t15_promote.py <that commit>` -> t15_* blocks (appended after the t14 blocks) + T15_*.tex; check_t14_independent.py
+   ignores T15 content (patched); sync_thesis.sh appends T15 tables after T14 in all_thesis_tables.tex. Commit, list files, sync, push command.
 
 ## Rerun everything
 `setsid nohup bash /home/student/GIT/Robust-Automated-Cardiovascular-Arrhythmia-Detection/src/scripts/final/run_t15.sh > /dev/null 2>&1 < /dev/null &` writes `CHAIN_DONE` with the exit codes when finished. The hand-written report head is kept on rerun.

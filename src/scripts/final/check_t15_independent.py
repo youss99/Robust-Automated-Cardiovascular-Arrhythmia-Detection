@@ -5,8 +5,9 @@ gate table, the gold-standard episode file). Own run code (a plain loop, not the
 learned estimators and from the noisy row's own sqi_nk for Fiducial (the driver reads them by anchor).
 Recomputes: (1) A/B n and MAE per lead x set x basis x estimator x seed (baseline); (2) D per episode: estimate and reference windows past, runs,
 time past, longest run, alarm-capable runs (baseline and gated); (3) E outside runs and outside alarm-capable runs per lead x threshold, span rule,
-for every estimator-seed-condition and the reference. Differences must be 0 (MAE: |diff| <= 1e-12 mV).
-Fault injections: one changed label must change a part-B value; one flipped past window must change a run count.
+for every estimator-seed-condition and the reference; (4) F per set: slope, intercept, r, fitted value at t (closed-form OLS, not np.polyfit;
+|diff| <= 1e-9; added 2026-12-12 after the writing chat's check). Differences must be 0 (MAE: |diff| <= 1e-12 mV).
+Fault injections: one changed label must change a part-B and a part-F value; one flipped past window must change a run count.
 Usage: <repo .venv>/bin/python check_t15_independent.py -> prints and writes Tasks/final/runs/step7_t15/INDEPENDENT_CHECKS.txt"""
 import numpy as np
 import pandas as pd
@@ -84,6 +85,40 @@ def ab_rows(lab_override=None):
                         out.append(dict(pipeline=pipe, seed=s, lead=L, set=sn, basis=basis, n=int(m.sum()), MAE=float(np.mean(np.abs(p[m] - y[m])))))
     return pd.DataFrame(out)
 
+
+def f_rows(lab_override=None):
+    """part F, own basis: closed-form OLS of estimate on reference per set (not np.polyfit), r, fitted value at t."""
+    out = []
+    for L in ("II", "V2"):
+        lab = labelled(L) if lab_override is None else lab_override[L]
+        nk = V["clean"][(V["clean"].lead == L) & V["clean"].nk_window][["record", "k", "NKPR"]]
+        base = lab.merge(nk, on=["record", "k"], how="left")
+        y = base.y.to_numpy(float)
+        sets = {"all": np.ones(len(y), bool), "past": meet(y, MAINT[L]), "not_past": ~meet(y, MAINT[L]), "ge0.2": y >= 0.2}
+        tmain = TH[MAINT[L]][0]
+        for pipe in PIPES:
+            for s in seeds(pipe):
+                p = base.NKPR.to_numpy(float) if pipe == "NK-PR" else base[["record", "k"]].merge(pred(pipe, s, L, "clean"), on=["record", "k"], how="left").p.to_numpy(float)
+                for sn, sm in sets.items():
+                    m = sm & ~np.isnan(p)
+                    yy, pp = y[m], p[m]
+                    dy, dp = yy - yy.mean(), pp - pp.mean()
+                    b1 = (dy * dp).sum() / (dy * dy).sum()
+                    b0 = pp.mean() - b1 * yy.mean()
+                    t = 0.2 if sn == "ge0.2" else tmain
+                    out.append(dict(pipeline=pipe, seed=s, lead=L, set=sn, n=int(m.sum()), slope=b1, intercept=b0,
+                                    r=(dy * dp).sum() / np.sqrt((dy * dy).sum() * (dp * dp).sum()), fitted_at_t=b1 * t + b0))
+    return pd.DataFrame(out)
+
+
+FD = pd.read_csv(f"{OUT}/partF_fit_all.csv").astype({"seed": str})
+MF = f_rows()
+JF = MF.merge(FD, on=["pipeline", "seed", "lead", "set"], suffixes=("_ind", "_drv"), validate="1:1")
+fcols = ["slope", "intercept", "r", "fitted_at_t"]
+fmax = {c: float((JF[c + "_ind"] - JF[c + "_drv"]).abs().max()) for c in fcols}
+rep(len(JF) == len(MF) == len(FD) == 7 * 2 * 4 and (JF.n_ind == JF.n_drv).all() and max(fmax.values()) <= 1e-9,
+    f"F per set (slope, intercept, r, fitted at t) recomputed with closed-form OLS: {len(JF)} rows; n identical; max |diff| "
+    + ", ".join(f"{c} {v:.1e}" for c, v in fmax.items()) + " (tolerance 1e-9)")
 
 AB = pd.read_csv(f"{OUT}/partAB_error_all.csv").astype({"seed": str})
 M = ab_rows()
@@ -217,6 +252,9 @@ labs["II"].loc[i, "y"] = 0.5  # one label moved from past to the >= +0.2 set
 Mf = ab_rows(labs).merge(AB, on=["pipeline", "seed", "lead", "set", "basis"], suffixes=("_ind", "_drv"))
 caught = int(((Mf.n_ind != Mf.n_drv) | ((Mf.MAE_ind - Mf.MAE_drv).abs() > 1e-12)).sum())
 rep(caught > 0, f"fault injection: one changed lead II label changes part-B values ({caught} rows differ)")
+Ff = f_rows(labs).merge(FD, on=["pipeline", "seed", "lead", "set"], suffixes=("_ind", "_drv"))
+caughtf = int(((Ff.n_ind != Ff.n_drv) | ((Ff.slope_ind - Ff.slope_drv).abs() > 1e-9)).sum())
+rep(caughtf > 0, f"fault injection: the same changed label changes part-F values ({caughtf} rows differ)")
 # one reference window outside every episode, not past <= -0.1 but between two past windows, flipped to past: two outside runs merge into one,
 # so the recomputed reference outside run count must now differ from the driver's partE_summary_all row
 found = None

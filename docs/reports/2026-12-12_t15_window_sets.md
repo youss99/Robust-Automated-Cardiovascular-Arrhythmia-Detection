@@ -15,7 +15,7 @@
   - `CHECKS.txt`, `INDEPENDENT_CHECKS.txt`;
   - `run_t15.sh` and `T15_STATUS.md`: symlinks to `src/scripts/final/run_t15.sh` (reruns the whole chain detached) and `src/scripts/final/T15_STATUS.md` (resume point).
 - **Figure data:** `docs/figdata/ref_hist_inside_outside.csv`.
-- **Commit:** report state first committed on `update-initial-changes-with-Mitch` before promotion (`git log -- docs/reports/2026-12-12_t15_window_sets.md`); the hash goes into the promotion block.
+- **Commit:** first committed as `8a62028`, before the writing chat's check. This version, with the check's fixes, is the commit named in the `t15_*` blocks of `RESULTS_FINAL.md`.
 
 Estimators: Fiducial, Learned-1L (pretrained) and Learned-2L (pretrained). Learned rows are computed per seed (S1–S3) and reported as mean ± SD (ddof 1).
 
@@ -31,6 +31,18 @@ Conditions:
 - **H.1:** every 5 dB plus 6, 8 and 9 dB, for all three estimators (learned at S1), from `T14_fiducial_sweep.csv`. Keep the note on the kept % anchors. Fiducial gated MAE stays "–".
 - **H.2:** a new block; `t14_near_threshold` is unchanged.
 - **Second reader:** none. The writing chat checks every number against the tables.
+
+## Revisions after the writing chat's check (2026-12-12)
+
+The writing chat confirmed every number in observations 1–20 against the tables, and H.1 and H.2 against their sources. Changes made after that check:
+1. **Observation 6:** reworded. Within-set slopes are flatter in the past and ≥ +0.2 sets only; the learned not-past slopes are steeper. A new line under T15f gives Fiducial's lead II slopes to six decimals: ≥ +0.2 and all agree to three decimals only.
+2. **Independent check:** now also recomputes part F (slope, intercept, r, fitted value at t) per set, with its own closed-form OLS.
+3. **H.2:** T11c's sign note added to the header.
+4. **Observation 13:** "matches" → "consistent with". New sentence under T15e: alarm-capable run counts are not alarm counts.
+5. **Observation 11:** "inside this episode" added.
+6. **H.1:** +25 dB row added; the header says which rows are new against T10d.
+7. **Commit line:** updated.
+8. **Observation 17 (optional check):** rewritten. Learned-1L's two outside V2 ≥ +0.2 runs do start a ≥ +0.2 alarm, one per seed at baseline. It is scored TP because it lasts into a V2 ≥ +0.1 episode. This contradicts correction 1 of the definitions.
 
 ## Definitions in short
 
@@ -79,11 +91,12 @@ Descriptive and hand-written. Each number is taken from the tables below. Baseli
 5. **Fitted estimate at the V2 threshold (+0.1 mV):**
    - Full-range line: 0.1023 ± 0.0006 (Learned-1L), 0.0967 ± 0.0005 (Learned-2L), 0.0560 mV (Fiducial).
    - Past-set fit: 0.1149 ± 0.0030, 0.1012 ± 0.0014, 0.0648 mV.
-6. **Slopes within the sets are flatter than over the full range.** (r is lowered by the cut, so it is not comparable across sets.)
-   - Lead II past: 0.494 ± 0.067, 0.418 ± 0.027, Fiducial 0.879.
-   - V2 past: 0.071 ± 0.054, 0.265 ± 0.014, Fiducial 0.465.
-   - ≥ +0.2, lead II: 0.064 ± 0.007, −0.047 ± 0.060, Fiducial 0.935.
-   - ≥ +0.2, V2: 0.115 ± 0.043, 0.101 ± 0.018, Fiducial 0.147.
+6. **Within-set slopes against the full-range slope** (r is lowered by the cut, so it is not comparable across sets):
+   - **Past sets, flatter for every estimator.** Lead II: Learned-1L 0.494 ± 0.067 vs 0.702 ± 0.016, Learned-2L 0.418 ± 0.027 vs 0.661 ± 0.011, Fiducial 0.879 vs 0.935. V2: 0.071 ± 0.054 vs 0.374 ± 0.012, 0.265 ± 0.014 vs 0.389 ± 0.037, Fiducial 0.465 vs 0.670.
+   - **≥ +0.2 sets, flatter.** Lead II: 0.064 ± 0.007, −0.047 ± 0.060, Fiducial 0.935. V2: 0.115 ± 0.043, 0.101 ± 0.018, Fiducial 0.147.
+     - Fiducial's lead II ≥ +0.2 slope (0.934585) matches its full-range slope (0.934880) to three decimals only; to six decimals they differ (line under T15f).
+   - **Not-past sets, steeper for the learned models.** Lead II 0.813 ± 0.004 and 0.811 ± 0.015 vs 0.702 and 0.661; V2 0.550 ± 0.017 and 0.503 ± 0.049 vs 0.374 and 0.389.
+     - Fiducial's not-past slope is flatter on lead II (0.795 vs 0.935) and steeper on V2 (0.783 vs 0.670).
 
 ### D. Inside gold-standard episodes (T15d)
 
@@ -109,7 +122,7 @@ Descriptive and hand-written. Each number is taken from the tables below. Baseli
     - **Credit by another criterion:** the scorer matches an alarm to an episode by overlap, whatever the alarm's criterion. Which alarm credited each episode is in T11 part 2c.
     - **Lead II ≥ +0.2 (s20201):**
       - Reference: past 3,410 s, longest run 1,180 s.
-      - No estimator has a single window past +0.2, in either condition.
+      - No estimator has a single window past +0.2 inside this episode, in either condition. Outside episodes some do (T15e).
       - The learned models are TP in 3 of 3 seeds through ≥ +0.1 mV · 10 min alarms; Fiducial is FN.
     - **V2 ≥ +0.2 (2 episodes, s20141):**
       - Learned: 0 s past in both episodes, TP in 3 of 3 seeds, again through ≥ +0.1 alarms.
@@ -127,7 +140,7 @@ Descriptive and hand-written. Each number is taken from the tables below. Baseli
 13. **Lead II, ≥ +0.1 mV:**
     - Learned-1L has 3.7 ± 0.6 outside alarm-capable runs (gated 3.7 ± 1.5), with a longest outside run of 1,373 ± 98 s.
     - Learned-2L, Fiducial and the reference have none; the reference's longest outside run is 270 s.
-    - In Learned-1L's alarm-capable runs the median share of reference windows past +0.1 is 0.00. This matches its 2.3 lead II ≥ +0.1 · 10 min false-positive alarms per seed (T11f).
+    - In Learned-1L's alarm-capable runs the median share of reference windows past +0.1 is 0.00. This is consistent with its 2.3 lead II ≥ +0.1 · 10 min false-positive alarms per seed (T11f). The counts differ (3.7 runs, 2.3 alarms) because several runs can fall into one alarm: alarm-capable runs are not alarms (sentence under T15e).
 14. **V2, ≤ −0.1 mV:**
     - Fiducial: 189 outside runs, 5 of them alarm-capable (gated 93 and 3).
     - Reference: 2 runs, none alarm-capable. Learned: at most 3.3 ± 2.1 runs, none alarm-capable.
@@ -141,8 +154,13 @@ Descriptive and hand-written. Each number is taken from the tables below. Baseli
     - Outside alarm-capable runs: Fiducial 134, Learned-1L 87.0 ± 18.7, Learned-2L 139.3 ± 65.5, reference 16.
     - Median reference share past in those runs: 0.00, 0.17 ± 0.05 and 0.12 ± 0.05.
 17. **V2, ≥ +0.2 mV:**
-    - Learned-1L has 2.0 outside alarm-capable runs in every seed (longest 110 s). Learned-2L, Fiducial and the reference have 0.
-    - The FSM produced no ≥ +0.2 alarm from them (T11f; correction 1 of the definitions). Why was not examined.
+    - Learned-1L has 2.0 outside alarm-capable runs in every seed (longest 110 s), both in s20231 V2: window centres 18,435–18,545 s, then 18,885/18,895–18,975 s. Learned-2L, Fiducial and the reference have none.
+    - At baseline, the first run starts a ≥ +0.2 mV · 1 min alarm at 18,500 s in every seed, and the second run falls inside it.
+      - The alarm lasts until 32,300 s (S1) or 31,740 s (S2, S3) and overlaps the V2 ≥ +0.1 episode that breaches at 20,706 s.
+      - The scorer credits it as the TP for that episode (T11 part 2c), so it is not a false positive. This is why T11f lists no ≥ +0.2 false-positive alarm.
+      - It is Learned-1L's only ≥ +0.2 alarm in each seed. Gated: no ≥ +0.2 alarm and no outside alarm-capable ≥ +0.2 run.
+    - This corrects correction 1 of the definitions ("this produced no ≥ +0.2 alarm (T11f)"): it produced one ≥ +0.2 alarm per seed, scored TP, and no false positive.
+
 18. **Nearly every false-positive alarm contains an outside alarm-capable run of its own criterion (T15e-x):**
     - Baseline: Fiducial 26/26, Learned-1L 113/113, Learned-2L 89/89 (seeds pooled), reference 9/9.
     - Gated: Learned-1L 72/72, Learned-2L 60/60, Fiducial 20/21.
@@ -169,9 +187,10 @@ Descriptive and hand-written. Each number is taken from the tables below. Baseli
 - **Gated Fiducial (report-only):** the difference from T11 part1 n_E is 0 in all six pairs. The gate decisions at the NeuroKit anchor and at the learned grid anchor (one sample apart) differ on only 7 of 238,490 NeuroKit windows.
 - **Independent check:** 0 differences.
   - A/B: 112 rows (max |MAE diff| 9.7e-17 mV).
+  - F (added after the writing chat's check; closed-form OLS): 56 rows, max |diff| 1.6e-15 (slope, intercept, r, fitted at t).
   - D: 1,414 episode rows.
   - E: 90 rows.
-  - Both fault injections are caught.
+  - All three fault injections are caught (a changed label changes B and F; a flipped window changes a run count).
 - **Fixed during the run:** the overlap test between FP alarms and runs is now inclusive at the boundary. Fiducial anchors sit on the window's end edge, so the alarm onset coincides with the run's last window edge. With the strict test, one baseline Fiducial alarm (s20101 II) had wrongly appeared as an exception.
 
 <!-- tables -->
@@ -337,6 +356,8 @@ Runs over each record–lead's full series (estimate: its FSM input windows, gat
 
 Span rule vs window rule (touching if any counted window's centre is inside an episode): the two disagree on 0 of 96,676 estimate runs (all conditions, estimators and seeds) and 0 of 3,298 reference runs.
 
+Alarm-capable run counts are not alarm counts: several runs can fall into one alarm (for example Learned-2L lead II ≤ −0.1 mV, baseline: 139.3 ± 65.5 outside alarm-capable runs against 21.3 ± 1.5 false-positive alarms per seed, T11 part 2b). The one-to-one result is only that every false-positive alarm contains such a run (T15e-x).
+
 ### T15e-x. False-positive alarms against the outside alarm-capable runs of their criterion
 
 FP alarms: T11 part 2b (estimators) and the reference-window benchmark's alarms (`step7_extra/ceiling_alarms_baseline.csv`, FP by the scorer's matcher). An alarm contains a run when the run's window span ([first centre − 5 s, last centre + 5 s]) overlaps the alarm span [onset_actual_s, end_actual_s], boundaries included, in the same record, lead and criterion threshold (combined criteria: ≥ +0.1). Boundaries are included because the alarm onset is the anchor of the window that completes the warm-up, and Fiducial anchors lie on the window's end edge. Counts pooled over seeds.
@@ -388,6 +409,8 @@ OLS of estimate on reference per set (np.polyfit, as T1). Fitted at t = slope ×
 |  |  | Learned-1L (pretrained) | 2,582 | 0.115 ± 0.043 | 0.161 ± 0.063 | +0.20 | 0.1126 ± 0.0033 |
 |  |  | Learned-2L (pretrained) | 2,582 | 0.101 ± 0.018 | 0.152 ± 0.020 | +0.20 | 0.1343 ± 0.0029 |
 
+Fiducial lead II slopes to six decimals: all 0.934880, ≥ +0.2 0.934585, past 0.878985, not past 0.794730 (all and ≥ +0.2 agree to three decimals only).
+
 ### T15g. Reference values inside vs outside episodes (baseline)
 
 All labelled set A windows (the reference does not depend on the estimator). Histogram (0.01 mV bins, left edge, −0.60 to +0.89 mV; values outside the range in the end bins): `docs/figdata/ref_hist_inside_outside.csv` (= `Tasks/final/runs/step7_t15/partG_ref_hist_inside_outside.csv`).
@@ -407,7 +430,7 @@ All labelled set A windows (the reference does not depend on the estimator). His
 
 ### H.1. T10d with Fiducial added: SQI threshold sweep (rodrigues2021 gate)
 
-Every 5 dB from −20 to +20 (as T10d) plus 6 (main), 8 and 9 dB. Learned rows: `step7_t10/T10_A4b_sweep.csv` (S1, as T10d); Fiducial rows: `step7_t14/T14_fiducial_sweep.csv` (= the Fiducial rows of `docs/figdata/sqi_sweep.csv`). Kept %: share of the labelled windows the gate keeps; learned rows at the learned grid anchor (sqi_grid), Fiducial rows with its own gate at the NeuroKit anchor (sqi_nk), so the two kept % columns are not computed on the same anchors (the gate decisions differ on 7 of 238,490 NeuroKit windows, T15 CHECKS). Fiducial gated MAE was never computed: –. Expected values confirmed (TP/FP/FN, F1): 6 dB 66/21/35, 0.702; 8 dB 71/13/30, 0.768; 10 dB 66/5/35, 0.767.
+Every 5 dB from −20 to +25 plus 6 (main), 8 and 9 dB (the existing T10d shows −20 to +20 and 6 dB; +25, 8 and 9 dB are added here). Learned rows: `step7_t10/T10_A4b_sweep.csv` (S1, as T10d); Fiducial rows: `step7_t14/T14_fiducial_sweep.csv` (= the Fiducial rows of `docs/figdata/sqi_sweep.csv`). Kept %: share of the labelled windows the gate keeps; learned rows at the learned grid anchor (sqi_grid), Fiducial rows with its own gate at the NeuroKit anchor (sqi_nk), so the two kept % columns are not computed on the same anchors (the gate decisions differ on 7 of 238,490 NeuroKit windows, T15 CHECKS). Fiducial gated MAE was never computed: –. Expected values confirmed (TP/FP/FN, F1): 6 dB 66/21/35, 0.702; 8 dB 71/13/30, 0.768; 10 dB 66/5/35, 0.767.
 
 | threshold (dB) | estimator | TP | FP | FN | F1 | II kept % | II MAE (mV) | V2 kept % | V2 MAE (mV) |
 |--:|---|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -447,10 +470,13 @@ Every 5 dB from −20 to +20 (as T10d) plus 6 (main), 8 and 9 dB. Learned rows: 
 | +20 | Learned-1L (pretrained), S1 | 3 | 0 | 98 | 0.058 | 2.5 | 0.0160 | 0.1 | 0.0275 |
 | +20 | Learned-2L (pretrained), S1 | 7 | 0 | 94 | 0.130 | 2.5 | 0.0253 | 0.1 | 0.0398 |
 | +20 | Fiducial | 4 | 0 | 97 | 0.076 | 2.5 | – | 0.1 | – |
+| +25 | Learned-1L (pretrained), S1 | 0 | 0 | 101 | 0.000 | 0.0 | – | 0.0 | – |
+| +25 | Learned-2L (pretrained), S1 | 0 | 0 | 101 | 0.000 | 0.0 | – | 0.0 | – |
+| +25 | Fiducial | 0 | 0 | 101 | 0.000 | 0.0 | – | 0.0 | – |
 
 ### H.2. T11c mean error by label distance (baseline), next to `t14_near_threshold` (a)
 
-New block (the t14 block stays unchanged). Source `step7_t11/part1_near_all.csv`, condition clean (= T11c baseline). Mean error = estimate − label (mV), on the windows of each bin with a value; n as in `t14_near_threshold` (a). Learned: mean ± SD over S1–S3.
+New block (the t14 block stays unchanged). Source `step7_t11/part1_near_all.csv`, condition clean (= T11c baseline). Mean error = estimate − label (mV), on the windows of each bin with a value; n as in `t14_near_threshold` (a). As in T11c: for ≥ conditions a positive error moves the estimate toward meeting the threshold; for ≤ −0.1 a negative error does. Learned: mean ± SD over S1–S3.
 
 | criterion | side | label distance (mV) | n (learned) | n (Fiducial) | Learned-1L (pretrained): mean error | Learned-2L (pretrained): mean error | Fiducial: mean error |
 |---|---|---|--:|--:|--:|--:|--:|
@@ -507,10 +533,12 @@ ALL PASS
 `INDEPENDENT_CHECKS.txt` (`check_t15_independent.py`):
 
 ```
+PASS  F per set (slope, intercept, r, fitted at t) recomputed with closed-form OLS: 56 rows; n identical; max |diff| slope 7.8e-16, intercept 1.4e-16, r 1.6e-15, fitted_at_t 1.9e-16 (tolerance 1e-9)
 PASS  A/B n and MAE recomputed: 112 rows; n differences 0; max |MAE diff| 9.7e-17 mV
 PASS  D per episode, estimate and reference: windows past, runs, time past, longest run, alarm-capable runs recomputed: 1414 episode rows, rows with a difference: 0
 PASS  E outside runs and outside alarm-capable runs (span rule) recomputed: 90 rows, differences: 0
 PASS  fault injection: one changed lead II label changes part-B values (56 rows differ)
+PASS  fault injection: the same changed label changes part-F values (28 rows differ)
 PASS  fault injection: one flipped reference window (s20011 II, k 53) changes the outside run count against the driver (521 -> 520)
 ALL PASS
 ```
