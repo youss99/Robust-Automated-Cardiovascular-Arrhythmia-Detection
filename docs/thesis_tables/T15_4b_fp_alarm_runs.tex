@@ -1,0 +1,24 @@
+% T15_4b_fp_alarm_runs: generated 2026-12-12 22:46:45 by src/scripts/final/fin_step7_t15_promote.py (VM). Needs \usepackage{booktabs}.
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{False-positive alarms and the outside alarm-capable runs of their criterion.}
+\label{tab:t15-fp-alarm-runs}
+\begin{tabular}{llrrrr}
+\toprule
+condition & series & FP alarms & with an outside alarm-capable run & with only a touching alarm-capable run & with no alarm-capable run \\
+\midrule
+baseline & Fiducial & 26 & 26 & 0 & 0 \\
+baseline & Learned-1L (pretrained) (3 seeds pooled) & 113 & 113 & 0 & 0 \\
+baseline & Learned-2L (pretrained) (3 seeds pooled) & 89 & 89 & 0 & 0 \\
+\midrule
+gated & Fiducial & 21 & 20 & 1 & 0 \\
+gated & Learned-1L (pretrained) (3 seeds pooled) & 72 & 72 & 0 & 0 \\
+gated & Learned-2L (pretrained) (3 seeds pooled) & 60 & 60 & 0 & 0 \\
+\midrule
+baseline & reference & 9 & 9 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\footnotesize FP alarms: T11 part 2b (estimators) and the reference-window benchmark's alarms (step7\_extra/ceiling\_alarms\_baseline.csv, FP by the scorer's matcher). An alarm contains a run when the run's window span ([first centre $-$ 5 s, last centre + 5 s]) overlaps the alarm span [onset\_actual\_s, end\_actual\_s], boundaries included, in the same record, lead and criterion threshold (combined criteria: $\geq$ +0.1). Boundaries are included because the alarm onset is the anchor of the window that completes the warm-up, and Fiducial anchors lie on the window's end edge. Counts pooled over seeds.
+\end{table}

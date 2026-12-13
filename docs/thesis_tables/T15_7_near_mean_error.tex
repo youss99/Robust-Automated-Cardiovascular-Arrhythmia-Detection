@@ -1,0 +1,28 @@
+% T15_7_near_mean_error: generated 2026-12-12 22:46:45 by src/scripts/final/fin_step7_t15_promote.py (VM). Needs \usepackage{booktabs}.
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Mean error by label distance from the threshold, baseline condition.}
+\label{tab:t15-near-mean-error}
+\begin{tabular}{lllrrrrr}
+\toprule
+criterion & side & label distance (mV) & n (learned) & n (Fiducial) & Learned-1L (pretrained): mean error & Learned-2L (pretrained): mean error & Fiducial: mean error \\
+\midrule
+lead II, $\leq$ $-$0.1 mV & past & 0--0.025 & 7{,}790 & 6{,}789 & 0.0054 $\pm$ 0.0008 & 0.0087 $\pm$ 0.0022 & $-$0.0416 \\
+lead II, $\leq$ $-$0.1 mV & past & 0.025--0.05 & 5{,}859 & 5{,}366 & 0.0209 $\pm$ 0.0051 & 0.0222 $\pm$ 0.0015 & $-$0.0416 \\
+lead II, $\leq$ $-$0.1 mV & past & $\geq$ 0.05 & 12{,}292 & 8{,}946 & 0.0780 $\pm$ 0.0055 & 0.0873 $\pm$ 0.0020 & $-$0.0264 \\
+lead II, $\leq$ $-$0.1 mV & not past & 0--0.025 & 11{,}411 & 9{,}639 & $-$0.0023 $\pm$ 0.0021 & $-$0.0019 $\pm$ 0.0034 & $-$0.0326 \\
+lead II, $\leq$ $-$0.1 mV & not past & 0.025--0.05 & 11{,}212 & 9{,}203 & $-$0.0070 $\pm$ 0.0011 & $-$0.0092 $\pm$ 0.0044 & $-$0.0325 \\
+lead II, $\leq$ $-$0.1 mV & not past & $\geq$ 0.05 & 62{,}219 & 49{,}429 & $-$0.0104 $\pm$ 0.0005 & $-$0.0149 $\pm$ 0.0030 & $-$0.0284 \\
+\midrule
+lead V2, $\geq$ +0.1 mV & past & 0--0.025 & 17{,}211 & 13{,}568 & 0.0033 $\pm$ 0.0022 & $-$0.0060 $\pm$ 0.0015 & $-$0.0444 \\
+lead V2, $\geq$ +0.1 mV & past & 0.025--0.05 & 10{,}637 & 8{,}394 & $-$0.0183 $\pm$ 0.0017 & $-$0.0272 $\pm$ 0.0020 & $-$0.0483 \\
+lead V2, $\geq$ +0.1 mV & past & $\geq$ 0.05 & 10{,}393 & 7{,}895 & $-$0.0589 $\pm$ 0.0016 & $-$0.0584 $\pm$ 0.0020 & $-$0.0817 \\
+lead V2, $\geq$ +0.1 mV & not past & 0--0.025 & 21{,}030 & 16{,}227 & 0.0175 $\pm$ 0.0005 & 0.0098 $\pm$ 0.0008 & $-$0.0351 \\
+lead V2, $\geq$ +0.1 mV & not past & 0.025--0.05 & 16{,}659 & 10{,}908 & 0.0219 $\pm$ 0.0012 & 0.0171 $\pm$ 0.0019 & $-$0.0373 \\
+lead V2, $\geq$ +0.1 mV & not past & $\geq$ 0.05 & 18{,}545 & 13{,}891 & 0.0403 $\pm$ 0.0013 & 0.0376 $\pm$ 0.0034 & $-$0.0224 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\footnotesize New block (the t14 block stays unchanged). Source step7\_t11/part1\_near\_all.csv, condition clean (= T11c baseline). Mean error = estimate $-$ label (mV), on the windows of each bin with a value; n as in t14\_near\_threshold (a). As in T11c: for $\geq$ conditions a positive error moves the estimate toward meeting the threshold; for $\leq$ $-$0.1 a negative error does. Learned: mean $\pm$ SD over S1--S3.
+\end{table}

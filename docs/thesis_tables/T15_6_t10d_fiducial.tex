@@ -1,0 +1,66 @@
+% T15_6_t10d_fiducial: generated 2026-12-12 22:46:45 by src/scripts/final/fin_step7_t15_promote.py (VM). Needs \usepackage{booktabs}.
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{SQI threshold sweep (rodrigues2021 gate) with Fiducial added.}
+\label{tab:t15-sqi-sweep-fiducial}
+\begin{tabular}{rlrrrrrrrr}
+\toprule
+threshold (dB) & estimator & TP & FP & FN & F1 & II kept \% & II MAE (mV) & V2 kept \% & V2 MAE (mV) \\
+\midrule
+$-$20 & Learned-1L (pretrained), S1 & 74 & 49 & 27 & 0.661 & 100.0 & 0.0352 & 100.0 & 0.0355 \\
+$-$20 & Learned-2L (pretrained), S1 & 75 & 86 & 26 & 0.573 & 100.0 & 0.0368 & 100.0 & 0.0315 \\
+$-$20 & Fiducial & 67 & 51 & 34 & 0.612 & 100.0 & -- & 100.0 & -- \\
+\midrule
+$-$15 & Learned-1L (pretrained), S1 & 74 & 49 & 27 & 0.661 & 100.0 & 0.0351 & 99.9 & 0.0355 \\
+$-$15 & Learned-2L (pretrained), S1 & 75 & 86 & 26 & 0.573 & 100.0 & 0.0368 & 99.9 & 0.0314 \\
+$-$15 & Fiducial & 67 & 51 & 34 & 0.612 & 100.0 & -- & 99.9 & -- \\
+\midrule
+$-$10 & Learned-1L (pretrained), S1 & 74 & 45 & 27 & 0.673 & 98.5 & 0.0344 & 99.9 & 0.0355 \\
+$-$10 & Learned-2L (pretrained), S1 & 75 & 84 & 26 & 0.577 & 98.5 & 0.0361 & 99.9 & 0.0314 \\
+$-$10 & Fiducial & 67 & 49 & 34 & 0.618 & 98.5 & -- & 99.9 & -- \\
+\midrule
+$-$5 & Learned-1L (pretrained), S1 & 74 & 39 & 27 & 0.692 & 91.7 & 0.0318 & 99.4 & 0.0355 \\
+$-$5 & Learned-2L (pretrained), S1 & 75 & 61 & 26 & 0.633 & 91.7 & 0.0339 & 99.4 & 0.0314 \\
+$-$5 & Fiducial & 68 & 29 & 33 & 0.687 & 91.7 & -- & 99.4 & -- \\
+\midrule
++0 & Learned-1L (pretrained), S1 & 76 & 35 & 25 & 0.717 & 86.2 & 0.0298 & 96.9 & 0.0353 \\
++0 & Learned-2L (pretrained), S1 & 75 & 41 & 26 & 0.691 & 86.2 & 0.0319 & 96.9 & 0.0312 \\
++0 & Fiducial & 66 & 24 & 35 & 0.691 & 86.2 & -- & 96.9 & -- \\
+\midrule
++5 & Learned-1L (pretrained), S1 & 77 & 29 & 24 & 0.744 & 81.7 & 0.0290 & 82.5 & 0.0360 \\
++5 & Learned-2L (pretrained), S1 & 76 & 25 & 25 & 0.752 & 81.7 & 0.0311 & 82.5 & 0.0314 \\
++5 & Fiducial & 67 & 22 & 34 & 0.705 & 81.7 & -- & 82.5 & -- \\
+\midrule
++6 (main) & Learned-1L (pretrained), S1 & 78 & 29 & 23 & 0.750 & 78.3 & 0.0291 & 77.0 & 0.0360 \\
++6 (main) & Learned-2L (pretrained), S1 & 75 & 22 & 26 & 0.758 & 78.3 & 0.0311 & 77.0 & 0.0314 \\
++6 (main) & Fiducial & 66 & 21 & 35 & 0.702 & 78.3 & -- & 77.0 & -- \\
+\midrule
++8 & Learned-1L (pretrained), S1 & 71 & 18 & 30 & 0.747 & 62.8 & 0.0272 & 64.1 & 0.0357 \\
++8 & Learned-2L (pretrained), S1 & 73 & 15 & 28 & 0.772 & 62.8 & 0.0275 & 64.1 & 0.0311 \\
++8 & Fiducial & 71 & 13 & 30 & 0.768 & 62.8 & -- & 64.1 & -- \\
+\midrule
++9 & Learned-1L (pretrained), S1 & 69 & 15 & 32 & 0.746 & 52.8 & 0.0274 & 57.1 & 0.0355 \\
++9 & Learned-2L (pretrained), S1 & 73 & 14 & 28 & 0.777 & 52.8 & 0.0269 & 57.1 & 0.0307 \\
++9 & Fiducial & 68 & 11 & 33 & 0.756 & 52.8 & -- & 57.1 & -- \\
+\midrule
++10 & Learned-1L (pretrained), S1 & 66 & 10 & 35 & 0.746 & 41.9 & 0.0278 & 49.6 & 0.0355 \\
++10 & Learned-2L (pretrained), S1 & 68 & 10 & 33 & 0.760 & 41.9 & 0.0265 & 49.6 & 0.0305 \\
++10 & Fiducial & 66 & 5 & 35 & 0.767 & 41.9 & -- & 49.6 & -- \\
+\midrule
++15 & Learned-1L (pretrained), S1 & 45 & 1 & 56 & 0.612 & 10.9 & 0.0237 & 12.6 & 0.0326 \\
++15 & Learned-2L (pretrained), S1 & 43 & 1 & 58 & 0.593 & 10.9 & 0.0247 & 12.6 & 0.0298 \\
++15 & Fiducial & 33 & 3 & 68 & 0.482 & 10.9 & -- & 12.6 & -- \\
+\midrule
++20 & Learned-1L (pretrained), S1 & 3 & 0 & 98 & 0.058 & 2.5 & 0.0160 & 0.1 & 0.0275 \\
++20 & Learned-2L (pretrained), S1 & 7 & 0 & 94 & 0.130 & 2.5 & 0.0253 & 0.1 & 0.0398 \\
++20 & Fiducial & 4 & 0 & 97 & 0.076 & 2.5 & -- & 0.1 & -- \\
+\midrule
++25 & Learned-1L (pretrained), S1 & 0 & 0 & 101 & 0.000 & 0.0 & -- & 0.0 & -- \\
++25 & Learned-2L (pretrained), S1 & 0 & 0 & 101 & 0.000 & 0.0 & -- & 0.0 & -- \\
++25 & Fiducial & 0 & 0 & 101 & 0.000 & 0.0 & -- & 0.0 & -- \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\footnotesize Every 5 dB from $-$20 to +25 plus 6 (main), 8 and 9 dB (the existing T10d shows $-$20 to +20 and 6 dB; +25, 8 and 9 dB are added here). Learned rows: step7\_t10/T10\_A4b\_sweep.csv (S1, as T10d); Fiducial rows: step7\_t14/T14\_fiducial\_sweep.csv (= the Fiducial rows of docs/figdata/sqi\_sweep.csv). Kept \%: share of the labelled windows the gate keeps; learned rows at the learned grid anchor (sqi\_grid), Fiducial rows with its own gate at the NeuroKit anchor (sqi\_nk), so the two kept \% columns are not computed on the same anchors (the gate decisions differ on 7 of 238{,}490 NeuroKit windows, T15 CHECKS). Fiducial gated MAE was never computed: --. Expected values confirmed (TP/FP/FN, F1): 6 dB 66/21/35, 0.702; 8 dB 71/13/30, 0.768; 10 dB 66/5/35, 0.767.
+\end{table}

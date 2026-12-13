@@ -1,0 +1,58 @@
+% T15_4a_outside_runs: generated 2026-12-12 22:46:45 by src/scripts/final/fin_step7_t15_promote.py (VM). Needs \usepackage{booktabs}.
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Runs past each threshold outside gold-standard episodes.}
+\label{tab:t15-outside-runs}
+\begin{tabular}{llllrrrrrrr}
+\toprule
+lead & threshold & condition & series & outside runs & outside alarm-capable runs & time past (s) & median run length (s) & max run length (s) & median ref share past in alarm-capable runs & touching runs \\
+\midrule
+II & $\leq$ $-$0.1 mV & both & reference & 521 & 16 & 12{,}200 & 10 & 140 & -- & 736 \\
+ &  & baseline & Fiducial & 1{,}435 & 134 & 44{,}430 & 0 & 1{,}330 & 0.00 & 799 \\
+ &  & baseline & Learned-1L (pretrained) & 1{,}501.7 $\pm$ 60.6 & 87.0 $\pm$ 18.7 & 38{,}817 $\pm$ 1{,}708 & 0 & 1{,}830 $\pm$ 357 & 0.17 $\pm$ 0.05 & 1{,}731.3 $\pm$ 263.7 \\
+ &  & baseline & Learned-2L (pretrained) & 1{,}386.7 $\pm$ 105.1 & 139.3 $\pm$ 65.5 & 46{,}500 $\pm$ 12{,}221 & 7 $\pm$ 6 & 2{,}700 $\pm$ 89 & 0.12 $\pm$ 0.05 & 1{,}554.7 $\pm$ 173.9 \\
+ &  & gated & Fiducial & 1{,}023 & 97 & 31{,}790 & 0 & 1{,}160 & 0.00 & 594 \\
+ &  & gated & Learned-1L (pretrained) & 1{,}012.7 $\pm$ 38.0 & 60.3 $\pm$ 14.0 & 27{,}073 $\pm$ 1{,}001 & 0 & 1{,}603 $\pm$ 619 & 0.13 $\pm$ 0.04 & 1{,}259.3 $\pm$ 201.5 \\
+ &  & gated & Learned-2L (pretrained) & 876.7 $\pm$ 94.0 & 86.0 $\pm$ 31.4 & 29{,}063 $\pm$ 7{,}235 & 3 $\pm$ 6 & 2{,}293 $\pm$ 78 & 0.10 $\pm$ 0.05 & 1{,}151.3 $\pm$ 138.6 \\
+II & $\geq$ +0.1 mV & both & reference & 291 & 0 & 9{,}900 & 10 & 270 & -- & 44 \\
+ &  & baseline & Fiducial & 138 & 0 & 1{,}680 & 0 & 40 & -- & 31 \\
+ &  & baseline & Learned-1L (pretrained) & 270.0 $\pm$ 69.5 & 3.7 $\pm$ 0.6 & 12{,}357 $\pm$ 3{,}199 & 0 & 1{,}373 $\pm$ 98 & 0.00 & 47.0 $\pm$ 21.9 \\
+ &  & baseline & Learned-2L (pretrained) & 23.0 $\pm$ 20.2 & 0.0 & 533 $\pm$ 353 & 0 & 210 & -- & 29.0 $\pm$ 3.6 \\
+ &  & gated & Fiducial & 111 & 0 & 1{,}290 & 0 & 40 & -- & 29 \\
+ &  & gated & Learned-1L (pretrained) & 218.0 $\pm$ 60.9 & 3.7 $\pm$ 1.5 & 10{,}210 $\pm$ 2{,}600 & 3 $\pm$ 6 & 1{,}227 $\pm$ 110 & 0.00 $\pm$ 0.00 & 31.7 $\pm$ 20.1 \\
+ &  & gated & Learned-2L (pretrained) & 19.7 $\pm$ 18.0 & 0.0 & 257 $\pm$ 273 & 0 & 20 $\pm$ 26 & -- & 15.3 $\pm$ 4.2 \\
+II & $\geq$ +0.2 mV & both & reference & 0 & 0 & 0 & -- & -- & -- & 19 \\
+ &  & baseline & Fiducial & 7 & 0 & 70 & 0 & 0 & -- & 0 \\
+ &  & baseline & Learned-1L (pretrained) & 3.7 $\pm$ 3.1 & 0.0 & 37 $\pm$ 31 & 0 & 0 & -- & 0.0 \\
+ &  & baseline & Learned-2L (pretrained) & 0.0 & 0.0 & 0 & -- & -- & -- & 0.0 \\
+ &  & gated & Fiducial & 4 & 0 & 40 & 0 & 0 & -- & 1 \\
+ &  & gated & Learned-1L (pretrained) & 3.3 $\pm$ 2.5 & 0.0 & 33 $\pm$ 25 & 0 & 0 & -- & 0.0 \\
+ &  & gated & Learned-2L (pretrained) & 0.0 & 0.0 & 0 & -- & -- & -- & 0.0 \\
+\midrule
+V2 & $\leq$ $-$0.1 mV & both & reference & 2 & 0 & 20 & 0 & 0 & -- & 1 \\
+ &  & baseline & Fiducial & 189 & 5 & 3{,}270 & 0 & 180 & 0.00 & 38 \\
+ &  & baseline & Learned-1L (pretrained) & 3.3 $\pm$ 2.1 & 0.0 & 33 $\pm$ 21 & 0 & 0 & -- & 0.0 \\
+ &  & baseline & Learned-2L (pretrained) & 0.0 & 0.0 & 0 & -- & -- & -- & 0.0 \\
+ &  & gated & Fiducial$^{1}$ & 93 & 3 & 1{,}610 & 0 & 160 & 0.00 & 20 \\
+ &  & gated & Learned-1L (pretrained) & 1.7 $\pm$ 0.6 & 0.0 & 17 $\pm$ 6 & 0 & 0 & -- & 0.0 \\
+ &  & gated & Learned-2L (pretrained) & 0.0 & 0.0 & 0 & -- & -- & -- & 0.0 \\
+V2 & $\geq$ +0.1 mV & both & reference & 887 & 7 & 50{,}630 & 10 & 1{,}030 & -- & 556 \\
+ &  & baseline & Fiducial & 532 & 0 & 15{,}660 & 0 & 540 & -- & 2{,}041 \\
+ &  & baseline & Learned-1L (pretrained) & 2{,}417.3 $\pm$ 173.9 & 53.3 $\pm$ 2.3 & 191{,}927 $\pm$ 12{,}883 & 10 & 7{,}020 $\pm$ 672 & 0.09 $\pm$ 0.02 & 2{,}176.3 $\pm$ 335.3 \\
+ &  & baseline & Learned-2L (pretrained) & 2{,}396.3 $\pm$ 626.4 & 41.3 $\pm$ 13.1 & 157{,}427 $\pm$ 5{,}696 & 10 & 4{,}317 $\pm$ 1{,}631 & 0.13 $\pm$ 0.10 & 2{,}509.3 $\pm$ 303.7 \\
+ &  & gated & Fiducial & 276 & 0 & 8{,}630 & 0 & 410 & -- & 1{,}757 \\
+ &  & gated & Learned-1L (pretrained) & 1{,}670.3 $\pm$ 125.1 & 37.7 $\pm$ 2.1 & 128{,}690 $\pm$ 8{,}504 & 7 $\pm$ 6 & 4{,}227 $\pm$ 944 & 0.10 $\pm$ 0.03 & 1{,}924.0 $\pm$ 298.7 \\
+ &  & gated & Learned-2L (pretrained) & 1{,}733.3 $\pm$ 434.5 & 29.7 $\pm$ 13.0 & 107{,}260 $\pm$ 3{,}483 & 10 & 3{,}223 $\pm$ 1{,}082 & 0.18 $\pm$ 0.12 & 2{,}195.0 $\pm$ 249.4 \\
+V2 & $\geq$ +0.2 mV & both & reference & 5 & 0 & 150 & 20 & 40 & -- & 236 \\
+ &  & baseline & Fiducial & 11 & 0 & 120 & 0 & 10 & -- & 13 \\
+ &  & baseline & Learned-1L (pretrained) & 110.7 $\pm$ 12.9 & 2.0 & 1{,}967 $\pm$ 283 & 0 & 110 & 0.00 & 475.3 $\pm$ 53.0 \\
+ &  & baseline & Learned-2L (pretrained) & 9.3 $\pm$ 4.2 & 0.0 & 137 $\pm$ 76 & 0 & 17 $\pm$ 6 & -- & 0.0 \\
+ &  & gated & Fiducial & 3 & 0 & 30 & 0 & 0 & -- & 23 \\
+ &  & gated & Learned-1L (pretrained) & 37.0 $\pm$ 5.6 & 0.0 & 570 $\pm$ 161 & 0 & 40 $\pm$ 17 & -- & 374.0 $\pm$ 35.8 \\
+ &  & gated & Learned-2L (pretrained) & 0.7 $\pm$ 0.6 & 0.0 & 7 $\pm$ 6 & 0 (2 seeds) & 0 (2 seeds) & -- & 0.3 $\pm$ 0.6 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\footnotesize Runs over each record--lead's full series (estimate: its FSM input windows, gated with its own FSM gate; reference: the labelled windows), then classified by span: touching if [first window centre, last window centre] overlaps an episode of the same lead ([onset\_breach\_s, end\_actual\_s]), else outside. Columns describe the outside runs only; touching runs are counted in the last column (they belong to T15d). Run length = 10 s $\times$ (windows $-$ 1); time past = 10 s $\times$ windows. Alarm-capable: $\geq$ 7 windows ($\leq$ $-$0.1, $\geq$ +0.2), $\geq$ 61 ($\geq$ +0.1). Ref share past = share of the run's labelled windows whose reference meets the threshold (median over the estimate's outside alarm-capable runs; as T11f). The reference rows use the baseline labels and are the same in both conditions. Learned: mean $\pm$ SD over S1--S3. $^{1}$ Gated Fiducial, s20141 V2: one false-positive alarm ($\leq$ $-$0.1 mV $\cdot$ 1 min, 34{,}170--34{,}930 s) comes from a run counted under touching runs, not outside. The 19-window run (window centres 34{,}105--34{,}425 s) touches the $\geq$ +0.2 mV $\cdot$ 1 min episode that ends at 34{,}109.8 s; the alarm starts after the episode end, once the warm-up completes, so the scorer counts it as a false positive. The span rule is kept (Youss 2026-12-12). Alarm-capable run counts are not alarm counts: several runs can fall into one alarm (for example Learned-2L lead II $\leq$ $-$0.1 mV, baseline: 139.3 $\pm$ 65.5 outside alarm-capable runs against 21.3 $\pm$ 1.5 false-positive alarms per seed, T11 part 2b). The one-to-one result is only that every false-positive alarm contains such a run (T15e-x).
+\end{table}

@@ -1,0 +1,40 @@
+% T15_2_fits: generated 2026-12-12 22:46:45 by src/scripts/final/fin_step7_t15_promote.py (VM). Needs \usepackage{booktabs}.
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{OLS fit of estimate on reference per window set, baseline condition.}
+\label{tab:t15-fits}
+\begin{tabular}{lllrrrrr}
+\toprule
+lead & set & estimator & n & slope & r & t (mV) & fitted at t (mV) \\
+\midrule
+II & all & Fiducial & 89{,}372 & 0.935 & 0.851 & $-$0.10 & $-$0.1273 \\
+ &  & Learned-1L (pretrained) & 110{,}783 & 0.702 $\pm$ 0.016 & 0.928 $\pm$ 0.002 & $-$0.10 & $-$0.0809 $\pm$ 0.0018 \\
+ &  & Learned-2L (pretrained) & 110{,}783 & 0.661 $\pm$ 0.011 & 0.931 $\pm$ 0.008 & $-$0.10 & $-$0.0800 $\pm$ 0.0017 \\
+II & $\leq$ $-$0.1 (past) & Fiducial & 21{,}101 & 0.879 & 0.746 & $-$0.10 & $-$0.1438 \\
+ &  & Learned-1L (pretrained) & 25{,}941 & 0.494 $\pm$ 0.067 & 0.835 $\pm$ 0.007 & $-$0.10 & $-$0.1011 $\pm$ 0.0044 \\
+ &  & Learned-2L (pretrained) & 25{,}941 & 0.418 $\pm$ 0.027 & 0.811 $\pm$ 0.024 & $-$0.10 & $-$0.1021 $\pm$ 0.0028 \\
+II & > $-$0.1 (not past) & Fiducial & 68{,}271 & 0.795 & 0.683 & $-$0.10 & $-$0.1101 \\
+ &  & Learned-1L (pretrained) & 84{,}842 & 0.813 $\pm$ 0.004 & 0.883 $\pm$ 0.010 & $-$0.10 & $-$0.0909 $\pm$ 0.0011 \\
+ &  & Learned-2L (pretrained) & 84{,}842 & 0.811 $\pm$ 0.015 & 0.915 $\pm$ 0.006 & $-$0.10 & $-$0.0942 $\pm$ 0.0045 \\
+II & $\geq$ +0.2 & Fiducial & 975 & 0.935 & 0.576 & +0.20 & $-$0.0333 \\
+ &  & Learned-1L (pretrained) & 1{,}005 & 0.064 $\pm$ 0.007 & 0.088 $\pm$ 0.012 & +0.20 & 0.1233 $\pm$ 0.0085 \\
+ &  & Learned-2L (pretrained) & 1{,}005 & $-$0.047 $\pm$ 0.060 & $-$0.047 $\pm$ 0.059 & +0.20 & 0.1526 $\pm$ 0.0024 \\
+\midrule
+V2 & all & Fiducial & 70{,}883 & 0.670 & 0.663 & +0.10 & 0.0560 \\
+ &  & Learned-1L (pretrained) & 94{,}475 & 0.374 $\pm$ 0.012 & 0.502 $\pm$ 0.006 & +0.10 & 0.1023 $\pm$ 0.0006 \\
+ &  & Learned-2L (pretrained) & 94{,}475 & 0.389 $\pm$ 0.037 & 0.659 $\pm$ 0.027 & +0.10 & 0.0967 $\pm$ 0.0005 \\
+V2 & $\geq$ +0.1 (past) & Fiducial & 29{,}857 & 0.465 & 0.336 & +0.10 & 0.0648 \\
+ &  & Learned-1L (pretrained) & 38{,}241 & 0.071 $\pm$ 0.054 & 0.068 $\pm$ 0.048 & +0.10 & 0.1149 $\pm$ 0.0030 \\
+ &  & Learned-2L (pretrained) & 38{,}241 & 0.265 $\pm$ 0.014 & 0.374 $\pm$ 0.021 & +0.10 & 0.1012 $\pm$ 0.0014 \\
+V2 & < +0.1 (not past) & Fiducial & 41{,}026 & 0.783 & 0.603 & +0.10 & 0.0599 \\
+ &  & Learned-1L (pretrained) & 56{,}234 & 0.550 $\pm$ 0.017 & 0.497 $\pm$ 0.011 & +0.10 & 0.1084 $\pm$ 0.0006 \\
+ &  & Learned-2L (pretrained) & 56{,}234 & 0.503 $\pm$ 0.049 & 0.574 $\pm$ 0.007 & +0.10 & 0.1014 $\pm$ 0.0010 \\
+V2 & $\geq$ +0.2 & Fiducial & 2{,}317 & 0.147 & 0.050 & +0.20 & 0.1154 \\
+ &  & Learned-1L (pretrained) & 2{,}582 & 0.115 $\pm$ 0.043 & 0.161 $\pm$ 0.063 & +0.20 & 0.1126 $\pm$ 0.0033 \\
+ &  & Learned-2L (pretrained) & 2{,}582 & 0.101 $\pm$ 0.018 & 0.152 $\pm$ 0.020 & +0.20 & 0.1343 $\pm$ 0.0029 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\footnotesize OLS of estimate on reference per set (np.polyfit, as T1). Fitted at t = slope $\times$ t + intercept, with t = the lead's main threshold (II $-$0.1, V2 +0.1) for all / past / not past and +0.2 mV for $\geq$ +0.2. A cut on the reference does not bias the slope but lowers r, so r is not comparable across sets. Learned: mean $\pm$ SD over S1--S3. Intercepts are in partF\_fit\_all.csv.
+\end{table}

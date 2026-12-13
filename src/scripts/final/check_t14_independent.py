@@ -13,7 +13,9 @@
     FSM and own episode matching (written for the T13 check, threshold made a parameter; self-test first: it reproduces the stored gated alarms);
     kept % recomputed from the T13 per-window file; figure-data copies byte-identical.
 (5) Fault injection: each comparison above must fail on one corrupted value.
-Usage: python check_t14_independent.py <old all_thesis_tables.tex> <rebuilt all_thesis_tables.tex>"""
+Usage: python check_t14_independent.py <old all_thesis_tables.tex> <rebuilt all_thesis_tables.tex>
+T15 (2026-12-12): the t15_* blocks appended after the t14 blocks and the T15_*.tex tables are not T14 content and are ignored here (they are checked
+by fin_step7_t15_promote.py); everything else is checked exactly as before."""
 import hashlib
 import re
 import subprocess
@@ -450,7 +452,7 @@ def norm_exp(t):
 
 
 # ---------------------------------------------------------------- (1) MD blocks
-md = MDF.read_text()
+md = MDF.read_text().split("\n\n<!-- t15_", 1)[0].rstrip("\n") + "\n"  # T15 blocks (appended after the t14 blocks) ignored
 blocks = dict(re.findall(r"<!-- (t14_\w+) -->\n(.*?)<!-- /\1 -->", md, flags=re.S))
 rep(sorted(blocks) == sorted(["t14_accuracy", "t14_artifact_mae", "t14_inside_outside", "t14_near_threshold", "t14_tp_fn", "t14_fp", "t14_text",
                               "t14_appendix_gating", "t14_appendix_records"]), f"9 t14 blocks present: {sorted(blocks)}")
@@ -577,7 +579,8 @@ tracked = subprocess.run(["git", "-C", str(REPO), "ls-tree", "--name-only", BASE
 same = [gshow(BASE, f) == (REPO / f).read_bytes() for f in tracked]
 rep(all(same) and len(tracked) == 19, f"docs/thesis_tables: all {len(tracked)} tables of {BASE} (before T14) byte-identical")
 t14t = [f"docs/thesis_tables/{k}.tex" for k in TEXMAP]
-hd = subprocess.run(["git", "-C", str(REPO), "ls-tree", "--name-only", "HEAD", "docs/thesis_tables/"], capture_output=True, text=True, check=True).stdout.split()
+hd = [f for f in subprocess.run(["git", "-C", str(REPO), "ls-tree", "--name-only", "HEAD", "docs/thesis_tables/"], capture_output=True, text=True, check=True).stdout.split()
+      if not Path(f).name.startswith("T15_")]  # T15 tables ignored
 rep(set(hd) == set(tracked) | set(t14t) and all(gshow("HEAD", f) == (REPO / f).read_bytes() for f in t14t), "docs/thesis_tables: the 19 T14 tables byte-identical to HEAD, no other table")
 if len(sys.argv) == 3:
     sec = lambda t: dict(re.findall(r"^% ===== (\S+) =====\n(.*?)(?=^% ===== |\Z)", t, flags=re.S | re.M))
@@ -585,7 +588,7 @@ if len(sys.argv) == 3:
     so, sn = sec(old), sec(new)
     order_new = re.findall(r"^% ===== (\S+) =====", new, flags=re.M)
     ok = all(sn.get(k) == v for k, v in so.items()) and order_new[:len(so)] == re.findall(r"^% ===== (\S+) =====", old, flags=re.M) and \
-        order_new[len(so):] == sorted(f"{k}.tex" for k in TEXMAP) and all(sn[f"{k}.tex"] == (TEXD / f"{k}.tex").read_text() + "\n" for k in TEXMAP)
+        order_new[len(so):len(so) + len(TEXMAP)] == sorted(f"{k}.tex" for k in TEXMAP) and all(x.startswith("T15_") for x in order_new[len(so) + len(TEXMAP):]) and all(sn[f"{k}.tex"] == (TEXD / f"{k}.tex").read_text() + "\n" for k in TEXMAP)
     rep(ok, f"all_thesis_tables.tex: the {len(so)} old sections byte-identical and in the old order; the {len(TEXMAP)} T14 tables appended after them, each = its file")
 else:
     rep(False, "all_thesis_tables.tex: old / rebuilt paths not given")

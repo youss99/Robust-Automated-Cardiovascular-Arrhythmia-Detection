@@ -23,8 +23,8 @@ Updated 2026-12-12 by the T15 chat (VM). Read with `~/GIT/handover_t15_2026-12-1
 3. DONE 2026-12-12: report state committed (scripts, report, figdata, definitions, this file, run_t15.sh). Nothing promoted.
 4. DONE 2026-12-12: the writing chat checked every number (all match). Fixes 1–7 and obs 17 applied (report section "Revisions after the writing chat's check");
    part F added to the independent check (ALL PASS). Obs 17 contradicts correction 1 of the definitions (the definitions file is not edited; flagged to Youss).
-5. IN PROGRESS: commit the fixes, then `fin_step7_t15_promote.py <that commit>` -> t15_* blocks (appended after the t14 blocks) + T15_*.tex; check_t14_independent.py
-   ignores T15 content (patched); sync_thesis.sh appends T15 tables after T14 in all_thesis_tables.tex. Commit, list files, sync, push command.
+5. DONE 2026-12-12: `fin_step7_t15_promote.py 8d28d28` -> 7 t15_* blocks appended after the t14 blocks + 9 T15_*.tex (PROMOTE_CHECKS.txt ALL PASS);
+   check_t14_independent.py patched to ignore T15 content; sync_thesis.sh appends T15 tables after T14. Committed with this file; synced; push command given.
 
 ## Rerun everything
 `setsid nohup bash /home/student/GIT/Robust-Automated-Cardiovascular-Arrhythmia-Detection/src/scripts/final/run_t15.sh > /dev/null 2>&1 < /dev/null &` writes `CHAIN_DONE` with the exit codes when finished. The hand-written report head is kept on rerun.
